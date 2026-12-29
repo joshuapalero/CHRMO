@@ -1,6 +1,6 @@
 # City Government of Meycauayan — HRIS
 
-A full-stack Human Resource Information System built for the City Human Resource Management Office (CHRMO) of the City Government of Meycauayan, Bulacan as Capstone 1 & 2.
+A Human Resource Information System built for the City Human Resource Management Office (CHRMO) of the City Government of Meycauayan, Bulacan as Capstone 1 & 2.
 
 Its goal is simple: **replace slow, error-prone manual paperwork across attendance, employee records, hiring, leave tracking, and government reporting—while keeping daily work moving smoothly even when physical biometric hardware fails.**
 

@@ -2,7 +2,7 @@ import { Request, Response } from 'express';
 import { InferSelectModel } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/mysql-core';
 import { db } from '../db/index.js';
-import { departments, authentication, plantillaPositions, bioEnrolledUsers } from '../db/schema.js';
+import { departments, authentication, plantillaPositions } from '../db/schema.js';
 import { eq, asc, sql, or, isNull, ne, and, like, getTableColumns } from 'drizzle-orm';
 import { DepartmentApiResponse, DepartmentDetailedApiResponse, DepartmentDbModel } from '../types/org.js';
 import { EmployeeApiResponse } from '../types/employee.js';
@@ -124,13 +124,11 @@ export const getDepartmentById = async (req: Request, res: Response): Promise<vo
         (SELECT CONCAT(TIME_FORMAT(start_time, '%h:%i %p'), ' - ', TIME_FORMAT(end_time, '%h:%i %p')) FROM schedules WHERE schedules.employee_id = auth.employee_id AND (start_date IS NULL OR start_date <= CURDATE()) ORDER BY start_date DESC LIMIT 1),
         (SELECT CONCAT(TIME_FORMAT(start_time, '%h:%i %p'), ' - ', TIME_FORMAT(end_time, '%h:%i %p')) FROM shift_templates WHERE is_default = 1 LIMIT 1),
         '08:00 AM - 05:00 PM'
-      )`,
-      isBiometricEnrolled: sql<boolean>`CASE WHEN ${bioEnrolledUsers.employeeId} IS NOT NULL THEN true ELSE false END`
+      )`
     })
     .from(auth)
     .leftJoin(pdsHrDetails, eq(auth.id, pdsHrDetails.employeeId))
     .leftJoin(departments, eq(pdsHrDetails.departmentId, departments.id))
-    .leftJoin(bioEnrolledUsers, eq(auth.employeeId, bioEnrolledUsers.employeeId))
     .where(eq(pdsHrDetails.departmentId, Number(id)));
 
     const mappedEmployees: EmployeeApiResponse[] = employees.map(mapToEmployeeApi);

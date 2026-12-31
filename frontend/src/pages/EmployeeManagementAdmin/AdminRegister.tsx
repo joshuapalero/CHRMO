@@ -12,7 +12,6 @@ import {
 
 import { z } from "zod";
 import { RegisterSchema } from "@/schemas/authSchema";
-import { useBiometricDevice } from "@/hooks/useBiometricDevice";
 import { useRegisterMutation } from "@/hooks/useAuthQueries";
 import { useAuth } from "@hooks/useAuth";
 import { useBarangaysQuery, useDepartmentsQuery, usePositionsQuery, useNextEmployeeIdQuery, useEmploymentMetadataQuery } from "@/hooks/useCommonQueries";
@@ -258,12 +257,8 @@ export default function AdminRegister() {
   const actualEmployeeId = nextEmployeeId || ""; 
   
   const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
-  const [bioEnrolled, setBioEnrolled] = useState(false);
-  const [isResetModalOpen, setResetModalOpen] = useState(false);
   const [isVerifyModalOpen, setIsVerifyModalOpen] = useState(false);
   const [verificationEmail, setVerificationEmail] = useState("");
-  const [enrollStep, setEnrollStep] = useState(0);
-  const [enrollError, setEnrollError] = useState<string | null>(null);
   const [showDuplicateModal, setShowDuplicateModal] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [createdEmployeeDbId, setCreatedEmployeeDbId] = useState<number | undefined>(undefined);
@@ -499,35 +494,6 @@ export default function AdminRegister() {
   const [_unusedAddress, _setIsAddressPrefilled] = useState(false);
   const [prefilledAddress, setPrefilledAddress] = useState("");
   const [prefilledPermanentAddress, setPrefilledPermanentAddress] = useState("");
-
-  const { status: bioStatus, deviceConnected, enroll } = useBiometricDevice({
-    onEnrollSuccess: () => {
-         toast.success("Biometrics enrolled successfully!");
-         setEnrollError(null);
-         setBioEnrolled(true);
-         setEnrollStep(2);
-    },
-    onEnrollFail: (msg) => {
-        const errorMsg = msg || "Unknown error";
-        setEnrollError(errorMsg);
-        toast.error(`Enrollment failed: ${errorMsg}`);
-        setTimeout(() => {
-            setEnrollStep(0);
-            setEnrollError(null);
-        }, 3000);
-    },
-    onEnrollProgress: (step) => {
-        setEnrollError(null); 
-        if (step === 1) {
-          setEnrollStep(1);
-          toast("Remove finger...", { icon: '👆' });
-        }
-        if (step === 2) {
-          setEnrollStep(2);
-          toast("Place finger again...", { icon: '👇' });
-        }
-    }
-  });
 
   const isMeycauayan = watch("isMeycauayan") === "true";
   const avatarRef = useRef<HTMLInputElement>(null);
@@ -1173,7 +1139,6 @@ export default function AdminRegister() {
   }, [isFinalizingSetup, authUser, setValue, positions]);
 
   const onSubmit: SubmitHandler<RegisterFormValues> = async (data) => {
-    // 100% Zero-Validation: Biometric enrollment check removed for automated flow
 
     const formData = new FormData();
     const finalData = {
@@ -1680,88 +1645,8 @@ export default function AdminRegister() {
               )}
           </div>
 
-        {/* Right Column: Biometrics & Submit */}
+        {/* Right Column: Submit */}
         <div className="w-full lg:w-[420px] shrink-0 space-y-6 lg:sticky lg:top-8">
-          
-          {/* Biometrics Enroll */}
-          <div id="biometrics-section" className="bg-white rounded-lg border border-gray-100 p-6 flex flex-col items-center justify-center gap-6 shadow-sm relative">
-              <button 
-                  type="button"
-                  onClick={() => setResetModalOpen(true)}
-                  className="absolute top-4 right-4 text-[10px] text-gray-400 hover:text-red-500 font-bold tracking-wider transition-colors"
-                  title="Reset device and database"
-              >
-                  Reset scanner
-              </button>
-
-              <div className="flex-1 text-left md:pr-8">
-                  <h3 className="font-black text-xl text-gray-900 flex items-center gap-3 mb-2 tracking-tight">
-                      {bioEnrolled ? "Biometric captured" : "Fingerprint setup"}
-                  </h3>
-                  <p className="text-sm font-medium text-gray-500 mb-6">
-                      Secure this account by registering the employee's fingerprint for attendance tracking.
-                  </p>
-                  
-                  <div className="flex gap-4 mb-6">
-                      <div className="flex items-center gap-2 bg-gray-50 px-3 py-1.5 rounded-lg border border-gray-200 flex-1">
-                          <div className={`w-5 h-5 rounded-full border flex items-center justify-center transition-colors ${
-                              enrollStep >= 1 || bioEnrolled ? 'bg-slate-500 border-slate-500 text-white' : 
-                              enrollError && enrollStep === 0 ? 'bg-rose-500 border-rose-500 text-white' : 'border-gray-300 text-gray-300'
-                          }`}>
-                              {(enrollStep >= 1 || bioEnrolled) && <span className="text-[10px] font-bold">Ok</span>}
-                          </div>
-                          <span className="text-xs font-bold text-gray-700">Initial Scan</span>
-                      </div>
-                      <div className="flex items-center gap-2 bg-gray-50 px-3 py-1.5 rounded-lg border border-gray-200 flex-1">
-                          <div className={`w-5 h-5 rounded-full border flex items-center justify-center transition-colors ${
-                              enrollStep >= 2 || bioEnrolled ? 'bg-slate-500 border-slate-500 text-white' : 
-                              enrollError && enrollStep === 1 ? 'bg-rose-500 border-rose-500 text-white' : 'border-gray-300 text-gray-300'
-                          }`}>
-                              {(enrollStep >= 2 || bioEnrolled) && <span className="text-[10px] font-bold">Ok</span>}
-                          </div>
-                          <span className="text-xs font-bold text-gray-700">Verification</span>
-                      </div>
-                  </div>
-
-                  {!bioEnrolled && (
-                      <button 
-                          type="button"
-                          onClick={() => {
-                              if (enrollStep === 0) {
-                                   setEnrollStep(0.5);
-                                   enroll(actualEmployeeId, `${watch("firstName")} ${watch("lastName")}`.trim() || "User", watch("department") || "Unassigned");
-                              }
-                          }}
-                          disabled={bioStatus !== 'CONNECTED' || !deviceConnected || enrollStep > 0}
-                          className="px-8 h-12 bg-gray-900 border border-gray-800 text-white text-sm font-bold rounded-xl disabled:opacity-50 disabled:bg-gray-400 hover:bg-gray-800 hover:shadow-lg transition-all active:scale-95 shadow-md flex items-center gap-2"
-                      >
-                          {enrollStep > 0 && enrollStep < 1 ? "Scanner starting..." : "Initialize scanner"}
-                      </button>
-                  )}
-              </div>
-
-              <div className="flex flex-col items-center justify-center w-full mt-6 pt-6 border-t border-gray-100">
-                  <div className={`w-28 h-28 rounded-full flex items-center justify-center transition-all duration-300 ${
-                      enrollError ? 'bg-rose-50 text-rose-500 shadow-sm border-2 border-rose-200' :
-                      bioEnrolled ? 'bg-slate-50 text-slate-500 shadow-sm border-2 border-slate-200' : 
-                      bioStatus === 'CONNECTED' ? 'bg-slate-50 text-slate-400 shadow-sm border-2 border-slate-200' : 'bg-gray-50 text-gray-400 shadow-sm border border-gray-200'
-                  }`}>
-                      <div className="text-[11px] font-black">{bioEnrolled ? "ID OK" : "SCAN"}</div>
-                  </div>
-                  
-                  <p className={`text-xs font-bold mt-4 text-center rounded-full px-4 py-1.5 ${
-                      enrollError ? 'text-rose-700 bg-rose-100' : 
-                      bioEnrolled ? 'text-slate-700 bg-slate-100' : 
-                      'text-gray-700 bg-gray-100'
-                  }`}>
-                      {enrollError ? `Failed: ${enrollError}` :
-                       bioEnrolled ? "Stored Successfully" : 
-                       enrollStep === 1 ? "Now remove finger" :
-                       bioStatus === 'CONNECTED' ? "Ready to Scan" : "Scanner Disconnected"}
-                  </p>
-              </div>
-          </div>
-
           <div className="bg-white p-5 rounded-lg border border-gray-200 shadow-sm mt-2 flex flex-col gap-4">
               <label className="flex items-start gap-3 cursor-pointer group">
                   <input 

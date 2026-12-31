@@ -44,7 +44,6 @@ import chatRoutes from './routes/chatRoutes.js';
 import policyRoutes from './routes/policyRoutes.js';
 import complianceRoutes from './routes/complianceRoutes.js';
 import devRoutes from './routes/devRoutes.js';
-import biometricRoutes from './routes/biometricRoutes.js';
 import commonRoutes from './routes/commonRoutes.js';
 import { waitForDatabase, runMigrations, closeDatabase } from './db/index.js';
 import { namingMiddleware } from './middleware/namingMiddleware.js';
@@ -52,7 +51,6 @@ import { namingMiddleware } from './middleware/namingMiddleware.js';
 
 dotenv.config();
 import { checkForNewApplications } from './services/emailReceiverService.js';
-import { startPollingService, stopPollingService } from './services/pollingService.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -85,9 +83,6 @@ const startServices = async () => {
     initCronJobs();
     initLeaveAccrualJob();
     startForcedLeaveCron();
-
-    // Initialize Attendance Log Polling (syncs external biometric scanner data)
-    startPollingService(5000);
 
     cron.schedule('*/5 * * * *', async () => {
         console.warn('[CRON] Checking for email applications...');
@@ -241,7 +236,6 @@ import pdsRoutes from './routes/pdsRoutes.js';
 app.use('/api/pds', pdsRoutes);
 app.use('/api/dev', devRoutes);
 app.use('/api/common', commonRoutes);
-app.use('/api/biometric', biometricRoutes);
 
 
 // Root route
@@ -269,9 +263,6 @@ server.on('error', (e: any) => {
 
 const gracefulShutdown = (signal: string) => {
   console.warn(`[${signal}] Received. Shutting down gracefully...`);
-  
-  // Stop background tasks
-  stopPollingService();
   
   // Close the Express server to stop accepting new connections and release the port
   server.close(async () => {

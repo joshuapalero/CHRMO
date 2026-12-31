@@ -147,7 +147,7 @@ const MetricsSummary: React.FC<MetricsSummaryProps> = ({ metrics, employeeInfo }
           <div className="bg-gray-50 p-1.5 rounded-lg border border-gray-100 mt-0.5">
             <Info size={12} className="text-gray-400" />
           </div>
-          <span>These metrics are automatically fetched from the <b>Office Order 158-2025 compliance engine</b>. Results are finalized based on biometric data and approved leave entries.</span>
+          <span>These metrics are automatically fetched from the <b>Office Order 158-2025 compliance engine</b>. Results are finalized based on attendance records and approved leave entries.</span>
         </div>
       </div>
     </div>

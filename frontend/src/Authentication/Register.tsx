@@ -3,7 +3,6 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Loader2, ArrowLeft } from "lucide-react";
 import AuthLayout from "@components/Custom/Auth/AuthLayout";
 import EmailVerificationModal from './EmailVerificationModal';
-import { useBiometricDevice } from "@/hooks/useBiometricDevice";
 import { useForm, SubmitHandler, Path, get, FieldError as RHFFieldError } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { RegisterSchema } from "@/schemas/authSchema";
@@ -51,10 +50,7 @@ export default function Register() {
 
   const [isVerifyModalOpen, setIsVerifyModalOpen] = useState(false);
   const [verificationEmail, setVerificationEmail] = useState("");
-  const [enrollStep, setEnrollStep] = useState(0);
   const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
-  const [bioEnrolled, setBioEnrolled] = useState(false);
-  const [enrollError, setEnrollError] = useState<string | null>(null);
   const [isParsingPds, setIsParsingPds] = useState(false);
   const [pdsFileName, setPdsFileName] = useState<string | null>(null);
   const [pdsExtracted, setPdsExtracted] = useState(false);
@@ -62,23 +58,6 @@ export default function Register() {
   const { data: nextIdData, isLoading: isNextIdLoading } = useNextEmployeeIdQuery();
   const actualEmployeeId = nextIdData || ""; 
   const avatarRef = useRef<HTMLInputElement>(null);
-
-  const { status: bioStatus, deviceConnected, enroll, resetDevice } = useBiometricDevice({
-      onEnrollSuccess: () => {
-           toast.success("Biometrics enrolled successfully!");
-           setBioEnrolled(true);
-           setEnrollStep(2);
-      },
-      onEnrollFail: (msg) => {
-          setEnrollError(msg || "Enrollment failed");
-          setEnrollStep(0);
-      },
-      onEnrollProgress: (step) => {
-          setEnrollStep(step);
-          if (step === 1) toast("Remove finger...", { icon: '👆' });
-          if (step === 2) toast("Place finger again...", { icon: '👇' });
-      }
-  });
 
   const handlePdsUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -203,7 +182,6 @@ export default function Register() {
   };
 
   const onSubmit: SubmitHandler<RegisterFormValues> = async (data) => {
-    // 100% Zero-Validation: Biometric enrollment check removed for automated flow
     const formData = new FormData();
     const finalData = { ...data, employeeId: actualEmployeeId };
 
@@ -284,7 +262,7 @@ export default function Register() {
             )}
         </div>
 
-        {/* Dynamic Summary/Biometrics Slot */}
+        {/* Dynamic Summary Slot */}
         {pdsExtracted ? (
             <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
                 {/* Visible Identity Card (Restored) */}
@@ -342,33 +320,6 @@ export default function Register() {
                         </div>
                     </div>
                 </div>
-
-            {/* BIOMETRICS SECTION */}
-            <div className="bg-white rounded-xl border border-gray-100 p-6 md:p-8 flex flex-col items-center gap-5 shadow-sm relative overflow-hidden">
-                <div className="w-16 h-16 bg-gray-900 rounded-full flex items-center justify-center">
-                    <div className="text-white font-black text-xs">BIO</div>
-                </div>
-                <div className="text-center">
-                    <h4 className="text-sm font-black text-gray-900 tracking-tight">Biometric identity link</h4>
-                    <p className="text-[11px] text-gray-500 mt-1 max-w-[220px] font-medium leading-relaxed">Secure your presence by scanning your fingerprint for entry.</p>
-                </div>
-
-                {!bioEnrolled && (
-                    <button 
-                        type="button" 
-                        onClick={() => {
-                            setBioEnrolled(false); // 100% FIX: Reset state before starting new scan
-                            enroll(actualEmployeeId, `${watch("firstName")} ${watch("lastName")}`, watch("department") || "Staff");
-                        }}
-                        disabled={!deviceConnected || enrollStep > 0}
-                        className="bg-gray-900 h-12 text-white px-8 rounded-xl text-sm font-black hover:bg-black transition-all shadow-xl active:scale-95 disabled:opacity-50 flex items-center justify-center"
-                    >
-                        {enrollStep > 0 ? "Scanner initializing..." : "Start fingerprint scan"}
-                    </button>
-                )}
-                
-                {enrollError && <p className="text-[11px] text-rose-600 font-bold mt-2">{enrollError}</p>}
-            </div>
 
             {/* EMPLOYMENT PLACEMENT SECTION */}
             <div className="bg-white rounded-xl border border-gray-100 p-6 md:p-8 shadow-sm space-y-6">
@@ -449,7 +400,7 @@ export default function Register() {
 
                 <button 
                   type="submit" 
-                  disabled={!bioEnrolled || isSubmitting}
+                  disabled={isSubmitting}
                   className="w-full h-14 bg-gray-900 text-white rounded-xl text-sm font-black shadow-2xl hover:bg-black transition-all active:scale-95 disabled:opacity-50 flex items-center justify-center gap-3"
                 >
                   {isSubmitting ? <Loader2 className="animate-spin" size={20} /> : null}

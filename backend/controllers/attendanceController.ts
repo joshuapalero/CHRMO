@@ -4,7 +4,6 @@ import {
   attendanceLogs, 
   dailyTimeRecords, 
   authentication, 
-  bioEnrolledUsers,
   departments,
   pdsHrDetails,
   leaveApplications
@@ -96,8 +95,7 @@ export const getLogs = async (req: Request, res: Response): Promise<void> => {
       lastName: authentication.lastName,
       middleName: authentication.middleName,
       suffix: authentication.suffix,
-      department: sql<string>`COALESCE(${departments.name}, ${bioEnrolledUsers.department}, 'N/A')`,
-      bioFullName: bioEnrolledUsers.fullName,
+      department: sql<string>`COALESCE(${departments.name}, 'N/A')`,
       dutyType: sql<string>`COALESCE(${pdsHrDetails.dutyType}, 'Standard')`,
       shift: sql<string>`COALESCE(
         (SELECT CONCAT(TIME_FORMAT(start_time, '%h:%i %p'), ' - ', TIME_FORMAT(end_time, '%h:%i %p')) 
@@ -114,8 +112,7 @@ export const getLogs = async (req: Request, res: Response): Promise<void> => {
     .from(dailyTimeRecords)
     .leftJoin(authentication, compareIds(dailyTimeRecords.employeeId, authentication.employeeId))
     .leftJoin(pdsHrDetails, eq(authentication.id, pdsHrDetails.employeeId))
-    .leftJoin(departments, eq(pdsHrDetails.departmentId, departments.id))
-    .leftJoin(bioEnrolledUsers, compareIds(bioEnrolledUsers.employeeId, dailyTimeRecords.employeeId));
+    .leftJoin(departments, eq(pdsHrDetails.departmentId, departments.id));
 
     const conditions = [];
     conditions.push(between(dailyTimeRecords.date, startStr, endStr));
@@ -127,7 +124,7 @@ export const getLogs = async (req: Request, res: Response): Promise<void> => {
     // 100% SUCCESS: Apply department filter even if employeeId is specified (though usually redundant)
     // but critical if effectiveEmployeeId is 'all'
     if (department && department !== 'all' && department !== 'All Departments' && department !== '') {
-        conditions.push(like(sql`LOWER(COALESCE(${departments.name}, ${bioEnrolledUsers.department}, 'N/A'))`, `%${department.toLowerCase()}%`));
+        conditions.push(like(sql`LOWER(COALESCE(${departments.name}, 'N/A'))`, `%${department.toLowerCase()}%`));
     }
     
     if (effectiveEmployeeId === 'all' && search && search !== '') {
@@ -146,7 +143,7 @@ export const getLogs = async (req: Request, res: Response): Promise<void> => {
     let totalUndertime = 0;
     let totalSecondsWorked = 0;
 
-    existingDtrs.forEach(({ dtr, firstName, lastName, middleName, suffix, department, bioFullName, dutyType, shift }) => {
+    existingDtrs.forEach(({ dtr, firstName, lastName, middleName, suffix, department, dutyType, shift }) => {
       const empId = dtr.employeeId;
       totalLate += (dtr.lateMinutes || 0);
       totalUndertime += (dtr.undertimeMinutes || 0);
@@ -158,7 +155,7 @@ export const getLogs = async (req: Request, res: Response): Promise<void> => {
 
       const fullName = (firstName && lastName) 
         ? `${toTitleCase(lastName)}, ${toTitleCase(firstName)}${middleName ? ' ' + toTitleCase(middleName) : ''}`
-        : (bioFullName || `Employee ${empId}`);
+        : `Employee ${empId}`;
 
       fullList.push({
         id: dtr.id,
@@ -244,12 +241,10 @@ export const getRecentActivity = async (req: Request, res: Response): Promise<vo
       firstName: authentication.firstName,
       lastName: authentication.lastName,
       middleName: authentication.middleName,
-      suffix: authentication.suffix,
-      bioFullName: bioEnrolledUsers.fullName
+      suffix: authentication.suffix
     })
     .from(dailyTimeRecords)
     .leftJoin(authentication, compareIds(dailyTimeRecords.employeeId, authentication.employeeId))
-    .leftJoin(bioEnrolledUsers, compareIds(bioEnrolledUsers.employeeId, dailyTimeRecords.employeeId))
     .where(whereConditions.length > 0 ? and(...whereConditions) : undefined)
     .orderBy(desc(dailyTimeRecords.updatedAt))
     .limit(20);
@@ -259,7 +254,7 @@ export const getRecentActivity = async (req: Request, res: Response): Promise<vo
       employeeId: normalizeIdJs(log.employeeId),
       employeeName: log.firstName && log.lastName 
         ? formatFullName(log.lastName, log.firstName, log.middleName, log.suffix) 
-        : (log.bioFullName || `Employee ${normalizeIdJs(log.employeeId)}`),
+        : `Employee ${normalizeIdJs(log.employeeId)}`,
       timeIn: log.timeIn ? formatToManilaDateTime(log.timeIn) : null,
       timeOut: log.timeOut ? formatToManilaDateTime(log.timeOut) : null,
     }));
@@ -303,7 +298,7 @@ export const getRawLogs = async (req: Request, res: Response): Promise<void> => 
     }
 
     if (department && department !== 'all' && department !== 'All Departments' && department !== '') {
-        whereConditions.push(like(sql`LOWER(COALESCE(${departments.name}, ${bioEnrolledUsers.department}, 'N/A'))`, `%${String(department).toLowerCase()}%`));
+        whereConditions.push(like(sql`LOWER(COALESCE(${departments.name}, 'N/A'))`, `%${String(department).toLowerCase()}%`));
     }
 
     const logs = await db.select({
@@ -316,8 +311,7 @@ export const getRawLogs = async (req: Request, res: Response): Promise<void> => 
       lastName: authentication.lastName,
       middleName: authentication.middleName,
       suffix: authentication.suffix,
-      bioFullName: bioEnrolledUsers.fullName,
-      department: sql<string>`COALESCE(${departments.name}, ${bioEnrolledUsers.department}, 'N/A')`,
+      department: sql<string>`COALESCE(${departments.name}, 'N/A')`,
       shift: sql<string>`COALESCE(
         (SELECT CONCAT(TIME_FORMAT(start_time, '%h:%i %p'), ' - ', TIME_FORMAT(end_time, '%h:%i %p')) 
          FROM schedules 
@@ -334,7 +328,6 @@ export const getRawLogs = async (req: Request, res: Response): Promise<void> => 
     .leftJoin(authentication, compareIds(attendanceLogs.employeeId, authentication.employeeId))
     .leftJoin(pdsHrDetails, eq(authentication.id, pdsHrDetails.employeeId))
     .leftJoin(departments, eq(pdsHrDetails.departmentId, departments.id))
-    .leftJoin(bioEnrolledUsers, compareIds(attendanceLogs.employeeId, bioEnrolledUsers.employeeId))
     .where(whereConditions.length > 0 ? and(...whereConditions) : undefined)
     .orderBy(desc(attendanceLogs.scanTime))
     .limit(Number(limit));
@@ -344,7 +337,7 @@ export const getRawLogs = async (req: Request, res: Response): Promise<void> => 
       employeeId: normalizeIdJs(log.employeeId),
       employeeName: log.firstName && log.lastName 
         ? formatFullName(log.lastName, log.firstName, log.middleName, log.suffix) 
-        : (log.bioFullName || `Employee ${normalizeIdJs(log.employeeId)}`)
+        : `Employee ${normalizeIdJs(log.employeeId)}`
     }));
 
     res.status(200).json({ success: true, data: formattedLogs });

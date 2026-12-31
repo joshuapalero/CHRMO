@@ -56,15 +56,9 @@ export const EMPLOYEE_ROLES = {
     EMPLOYEE: 'Employee',
 } as const;
 
-export const BIOMETRIC_STATUS = {
-    CONNECTED: 'CONNECTED',
-    DISCONNECTED: 'DISCONNECTED',
-} as const;
-
 export type LeaveStatus = typeof LEAVE_STATUS[keyof typeof LEAVE_STATUS];
 export type AttendanceStatus = typeof ATTENDANCE_STATUS[keyof typeof ATTENDANCE_STATUS];
 export type PerformanceStatus = typeof PERFORMANCE_STATUS[keyof typeof PERFORMANCE_STATUS];
 export type RecruitmentStatus = typeof RECRUITMENT_STATUS[keyof typeof RECRUITMENT_STATUS];
 export type RecordStatus = typeof RECORD_STATUS[keyof typeof RECORD_STATUS];
 export type EmployeeRole = typeof EMPLOYEE_ROLES[keyof typeof EMPLOYEE_ROLES];
-export type BiometricStatus = typeof BIOMETRIC_STATUS[keyof typeof BIOMETRIC_STATUS];

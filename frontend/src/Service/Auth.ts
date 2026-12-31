@@ -25,11 +25,6 @@ export const findHiredApplicant = async (firstName: string, lastName: string) =>
   return response.data;
 };
 
-export const verifyEnrollment = async (employeeId: string) => {
-  const response = await api.get(`/auth/verify-enrollment/${employeeId}`);
-  return response.data;
-};
-
 export const checkEmailUniqueness = async (email: string, applicantId?: string | number) => {
   const response = await api.get(`/auth/check-email`, {
     params: { email, applicantId }

@@ -1,7 +1,6 @@
 import { Router } from 'express';
 import {
   login,
-  verifyEnrollment,
   getUsers,
   getUserById,
   logout,
@@ -49,7 +48,6 @@ const router: Router = Router();
 
 router.post('/login', authLimiter, login as never);
 router.post('/register', upload.single('avatar'), register as never);
-router.get('/verify-enrollment/:employeeId', verifyEnrollment as never);
 router.post('/verify-otp', verifyRegistrationOTP as never);
 router.post('/resend-verification', resendVerificationEmail as never);
 router.post('/google-login', googleLogin as never);

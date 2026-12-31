@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 
 import { db } from '../db/index.js';
-import { dailyTimeRecords, authentication, dtrCorrections, departments, schedules, bioEnrolledUsers, attendanceLogs, bioAttendanceLogs, shiftTemplates, pdsHrDetails } from '../db/schema.js';
+import { dailyTimeRecords, authentication, dtrCorrections, departments, schedules, attendanceLogs, shiftTemplates, pdsHrDetails } from '../db/schema.js';
 import { eq, and, desc, gte, lte, count, sql, between, like } from 'drizzle-orm';
 import { UpdateDTRSchema, RequestCorrectionSchema } from '../schemas/dtrSchema.js';
 import { AuthenticatedRequest } from '../types/index.js';
@@ -126,7 +126,7 @@ export const getAllRecords = async (req: Request, res: Response): Promise<void> 
         }
 
         if (department && department !== 'all' && department !== 'All Departments') {
-            conditions.push(like(sql`LOWER(COALESCE(${departments.name}, ${bioEnrolledUsers.department}, 'N/A'))`, `%${department.toLowerCase()}%`));
+            conditions.push(like(sql`LOWER(COALESCE(${departments.name}, 'N/A'))`, `%${department.toLowerCase()}%`));
         }
 
         if (normStartDate && normEndDate) {
@@ -152,8 +152,7 @@ export const getAllRecords = async (req: Request, res: Response): Promise<void> 
             lastName: authentication.lastName,
             middleName: authentication.middleName,
             suffix: authentication.suffix,
-            bioFullName: bioEnrolledUsers.fullName,
-            department: sql<string>`COALESCE(${departments.name}, ${bioEnrolledUsers.department}, 'N/A')`,
+            department: sql<string>`COALESCE(${departments.name}, 'N/A')`,
             dutyType: sql<string>`COALESCE(${pdsHrDetails.dutyType}, 'Standard')`,
             duties: sql<string>`COALESCE(
                 (SELECT schedule_title FROM schedules WHERE employee_id = ${dailyTimeRecords.employeeId} AND (start_date IS NULL OR start_date <= ${dailyTimeRecords.date}) AND (end_date IS NULL OR end_date >= ${dailyTimeRecords.date}) ORDER BY updated_at DESC LIMIT 1),
@@ -177,7 +176,6 @@ export const getAllRecords = async (req: Request, res: Response): Promise<void> 
         .leftJoin(authentication, compareIds(dailyTimeRecords.employeeId, authentication.employeeId))
         .leftJoin(pdsHrDetails, eq(authentication.id, pdsHrDetails.employeeId))
         .leftJoin(departments, eq(pdsHrDetails.departmentId, departments.id))
-        .leftJoin(bioEnrolledUsers, compareIds(bioEnrolledUsers.employeeId, dailyTimeRecords.employeeId))
         .leftJoin(
             dtrCorrections,
             eq(dtrCorrections.id, sql`(
@@ -197,7 +195,6 @@ export const getAllRecords = async (req: Request, res: Response): Promise<void> 
             .leftJoin(authentication, compareIds(dailyTimeRecords.employeeId, authentication.employeeId))
             .leftJoin(pdsHrDetails, eq(authentication.id, pdsHrDetails.employeeId))
             .leftJoin(departments, eq(pdsHrDetails.departmentId, departments.id))
-            .leftJoin(bioEnrolledUsers, compareIds(bioEnrolledUsers.employeeId, dailyTimeRecords.employeeId))
             .where(conditions.length > 0 ? and(...conditions) : undefined);
 
         const [totalsResult] = await db.select({
@@ -218,7 +215,6 @@ export const getAllRecords = async (req: Request, res: Response): Promise<void> 
         .leftJoin(authentication, compareIds(dailyTimeRecords.employeeId, authentication.employeeId))
         .leftJoin(pdsHrDetails, eq(authentication.id, pdsHrDetails.employeeId))
         .leftJoin(departments, eq(pdsHrDetails.departmentId, departments.id))
-        .leftJoin(bioEnrolledUsers, compareIds(bioEnrolledUsers.employeeId, dailyTimeRecords.employeeId))
         .where(conditions.length > 0 ? and(...conditions) : undefined);
             
         const total = countResult.total;
@@ -226,7 +222,7 @@ export const getAllRecords = async (req: Request, res: Response): Promise<void> 
         const formattedRecords = records.map((r) => {
           const fullName = r.firstName && r.lastName 
             ? formatFullName(r.lastName, r.firstName, r.middleName, r.suffix)
-            : (r.bioFullName || `Employee ${normalizeIdJs(r.employeeId)}`);
+            : `Employee ${normalizeIdJs(r.employeeId)}`;
 
           return mapToDtrApi({
             ...r,
@@ -375,30 +371,12 @@ export const updateRecord = async (req: Request, res: Response): Promise<void> =
             eq(sql`DATE(${attendanceLogs.scanTime})`, dateStr)
         ));
 
-        await db.delete(bioAttendanceLogs).where(and(
-            compareIds(bioAttendanceLogs.employeeId, existing.employeeId),
-            eq(bioAttendanceLogs.logDate, dateStr)
-        ));
-
-        const getTimeOnly = (dt: string | null): string | null => {
-            if (!dt) return null;
-            if (dt.includes(' ')) return dt.split(' ')[1];
-            return dt;
-        };
-
         if (mysqlTimeIn) {
             await db.insert(attendanceLogs).values({
                 employeeId: existing.employeeId,
                 scanTime: mysqlTimeIn,
                 type: 'IN',
                 source: 'MANUAL_EDIT'
-            });
-
-            await db.insert(bioAttendanceLogs).values({
-                employeeId: existing.employeeId,
-                cardType: 'IN',
-                logDate: dateStr,
-                logTime: getTimeOnly(mysqlTimeIn) || '00:00:00'
             });
         }
 
@@ -409,16 +387,9 @@ export const updateRecord = async (req: Request, res: Response): Promise<void> =
                 type: 'OUT',
                 source: 'MANUAL_EDIT'
             });
-
-            await db.insert(bioAttendanceLogs).values({
-                employeeId: existing.employeeId,
-                cardType: 'OUT',
-                logDate: dateStr,
-                logTime: getTimeOnly(mysqlTimeOut) || '00:00:00'
-            });
         }
     } catch (syncErr) {
-        console.error('[DTR-SYNC] Failed to sync manual update to biometrics:', syncErr);
+        console.error('[DTR-SYNC] Failed to sync manual update to attendance logs:', syncErr);
     }
 
     await updateTardinessSummary(existing.employeeId, existing.date);
@@ -549,7 +520,6 @@ export const getCorrectionRequests = async (req: Request, res: Response): Promis
         employeeId: dtrCorrections.employeeId,
         firstName: authentication.firstName,
         lastName: authentication.lastName,
-        bioFullName: bioEnrolledUsers.fullName,
         date: dtrCorrections.dateTime,
         originalTimeIn: dtrCorrections.originalTimeIn,
         originalTimeOut: dtrCorrections.originalTimeOut,
@@ -562,7 +532,6 @@ export const getCorrectionRequests = async (req: Request, res: Response): Promis
     })
     .from(dtrCorrections)
     .leftJoin(authentication, compareIds(dtrCorrections.employeeId, authentication.employeeId))
-    .leftJoin(bioEnrolledUsers, compareIds(bioEnrolledUsers.employeeId, dtrCorrections.employeeId))
     .where(and(...conditions))
     .orderBy(desc(dtrCorrections.createdAt));
     
@@ -570,8 +539,6 @@ export const getCorrectionRequests = async (req: Request, res: Response): Promis
         let name = "Unknown Employee";
         if (req.firstName && req.lastName) {
             name = `${toTitleCase(req.lastName)}, ${toTitleCase(req.firstName)}`;
-        } else if (req.bioFullName) {
-            name = req.bioFullName;
         } else {
             name = `Employee ${req.employeeId}`;
         }
@@ -707,18 +674,6 @@ export const updateCorrectionStatus = async (req: Request, res: Response): Promi
                     eq(sql`DATE(${attendanceLogs.scanTime})`, dateStr)
                 ));
 
-                await db.delete(bioAttendanceLogs).where(and(
-                    compareIds(bioAttendanceLogs.employeeId, request.employeeId),
-                    eq(bioAttendanceLogs.logDate, dateStr)
-                ));
-
-                const getCorrectedTime = (val: string | Date | null): string | null => {
-                    if (!val) return null;
-                    if (typeof val === 'string' && val.includes(' ')) return val.split(' ')[1];
-                    const dateObj = new Date(val);
-                    return isNaN(dateObj.getTime()) ? null : dateObj.toTimeString().split(' ')[0];
-                };
-
                 if (finalTimeIn) {
                     const timeInVal = typeof finalTimeIn === 'string' ? finalTimeIn : formatToManilaDateTime(finalTimeIn);
                     await db.insert(attendanceLogs).values({
@@ -726,13 +681,6 @@ export const updateCorrectionStatus = async (req: Request, res: Response): Promi
                         scanTime: timeInVal,
                         type: 'IN',
                         source: 'CORRECTION'
-                    });
-
-                    await db.insert(bioAttendanceLogs).values({
-                        employeeId: request.employeeId,
-                        cardType: 'IN',
-                        logDate: dateStr,
-                        logTime: getCorrectedTime(finalTimeIn) || '00:00:00'
                     });
                 }
 
@@ -744,16 +692,9 @@ export const updateCorrectionStatus = async (req: Request, res: Response): Promi
                         type: 'OUT',
                         source: 'CORRECTION'
                     });
-
-                    await db.insert(bioAttendanceLogs).values({
-                        employeeId: request.employeeId,
-                        cardType: 'OUT',
-                        logDate: dateStr,
-                        logTime: getCorrectedTime(finalTimeOut) || '00:00:00'
-                    });
                 }
             } catch (syncErr: unknown) {
-                console.error('[DTR-SYNC] Failed to sync correction to biometrics:', syncErr);
+                console.error('[DTR-SYNC] Failed to sync correction to attendance logs:', syncErr);
             }
 
             await db.update(dtrCorrections)

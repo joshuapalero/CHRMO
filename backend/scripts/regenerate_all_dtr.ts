@@ -1,5 +1,5 @@
 import { db } from '../db/index.js';
-import { authentication, bioAttendanceLogs, attendanceLogs } from '../db/schema.js';
+import { authentication, attendanceLogs } from '../db/schema.js';
 import { sql, eq } from 'drizzle-orm';
 import { processDailyAttendance } from '../services/attendanceProcessor.js';
 
@@ -13,8 +13,6 @@ async function regenerateAll() {
             SELECT employee_id FROM attendance_logs
             UNION
             SELECT employee_id FROM authentication WHERE employee_id IS NOT NULL
-            UNION
-            SELECT employee_id FROM bio_attendance_logs
         ) as all_emps WHERE employee_id LIKE 'Emp-%'
     `)) as any;
     

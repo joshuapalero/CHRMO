@@ -177,7 +177,7 @@ const EmployeeInfoCard: React.FC<EmployeeInfoCardProps> = ({
           
           <div className="mt-3 flex items-center gap-2 text-[10px] text-gray-400 italic">
             <Info size={10} />
-            <span>Metrics are automatically synchronized with Biometric Logs and Policy Enforcement service.</span>
+            <span>Metrics are automatically synchronized with Attendance Logs and Policy Enforcement service.</span>
           </div>
         </div>
       )}

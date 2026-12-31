@@ -3,7 +3,6 @@ import {
   authentication, 
   attendanceLogs, 
   dailyTimeRecords, 
-  bioAttendanceLogs,
   leaveApplications,
   leaveBalances,
   leaveLedger,
@@ -49,7 +48,6 @@ async function removeUsersData() {
     console.log('Cleaning attendance and DTR tables...');
     await db.delete(attendanceLogs).where(or(...EMP_IDS.map(id => compareIds(attendanceLogs.employeeId, id))));
     await db.delete(dailyTimeRecords).where(or(...EMP_IDS.map(id => compareIds(dailyTimeRecords.employeeId, id))));
-    await db.delete(bioAttendanceLogs).where(or(...EMP_IDS.map(id => compareIds(bioAttendanceLogs.employeeId, id))));
     await db.delete(dtrCorrections).where(or(...EMP_IDS.map(id => compareIds(dtrCorrections.employeeId, id))));
     await db.delete(tardinessSummary).where(or(...EMP_IDS.map(id => compareIds(tardinessSummary.employeeId, id))));
     await db.delete(schedules).where(or(...EMP_IDS.map(id => compareIds(schedules.employeeId, id))));

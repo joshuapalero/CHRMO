@@ -19,7 +19,6 @@ const DTRCorrections = lazy(() => import("./pages/TimekeepingAdmin/adminDTRCorre
 
 
 //Settings Admin Pages
-const BiometricsLogsUI = lazy(() => import("./pages/SettingsAdmin/BiometricsLogs"));
 
 const DepartmentList = lazy(() => import("./pages/EmployeeManagementAdmin/DepartmentListPage"));
 const DepartmentDetail = lazy(() => import("./pages/EmployeeManagementAdmin/DepartmentDetail"));
@@ -81,7 +80,6 @@ const SetupPortal = lazy(() => import("./Authentication/SetupPortal"));
 const VerifyAccount = lazy(() => import("./Authentication/VerifyAccount"));
 const ForgotPassword = lazy(() => import("./Authentication/ForgotPassword"));
 const VerifyApplicant = lazy(() => import("./Authentication/VerifyApplicant"));
-const TestBio = lazy(() => import("./pages/TestBio"));
 
 /** ProtectedRoute — restricts access to allowed roles */
 /** ProtectedRoute — restricts access to allowed roles */
@@ -338,10 +336,6 @@ export default function App() {
             }
           />
           <Route
-            path="biometrics-monitor"
-            element={<Navigate to="/admin-dashboard/biometrics-logs" replace />}
-          />
-          <Route
             path="calendar"
             element={
               <Suspense fallback={<PageLoader />}>
@@ -371,15 +365,6 @@ export default function App() {
             element={<LeaveRequestHR />}
           />
 
-
-          <Route
-            path="biometrics-logs"
-            element={
-              <Suspense fallback={<PageLoader />}>
-                <BiometricsLogsUI/>
-              </Suspense>
-            }
-          />
 
           <Route
             path="departments"
@@ -681,7 +666,6 @@ export default function App() {
         </Route>
 
         {/* Fallback */}
-        <Route path="/test-bio" element={<TestBio />} /> 
         <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
 

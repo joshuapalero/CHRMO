@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.bioAttendanceLogsRelations = exports.bioEnrolledUsersRelations = exports.schedulesRelations = exports.eventsRelations = exports.syncedEventsRelations = exports.stepIncrementTrackerRelations = exports.socialConnectionsRelations = exports.recruitmentJobsRelations = exports.recruitmentApplicantsRelations = exports.positionPublicationsRelations = exports.qualificationStandardsRelations = exports.performanceCriteriaRelations = exports.performanceReviewItemsRelations = exports.performanceImprovementPlansRelations = exports.performanceReviewCyclesRelations = exports.performanceGoalsRelations = exports.performanceReviewsRelations = exports.performanceAuditLogRelations = exports.pdsWorkExperienceRelations = exports.pdsVoluntaryWorkRelations = exports.pdsReferencesRelations = exports.pdsOtherInfoRelations = exports.pdsLearningDevelopmentRelations = exports.pdsFamilyRelations = exports.pdsEligibilityRelations = exports.pdsEducationRelations = exports.nepotismRelationshipsRelations = exports.googleCalendarTokensRelations = exports.employeeSkillsRelations = exports.employeeNotesRelations = exports.employeeMemosRelations = exports.employeeEmploymentHistoryRelations = exports.employeeEmergencyContactsRelations = exports.employeeEducationRelations = exports.employeeDocumentsRelations = exports.employeeCustomFieldsRelations = exports.chatConversationsRelations = exports.chatMessagesRelations = exports.plantillaPositionsRelations = exports.departmentsRelations = exports.authenticationRelations = void 0;
+exports.schedulesRelations = exports.eventsRelations = exports.syncedEventsRelations = exports.stepIncrementTrackerRelations = exports.socialConnectionsRelations = exports.recruitmentJobsRelations = exports.recruitmentApplicantsRelations = exports.positionPublicationsRelations = exports.qualificationStandardsRelations = exports.performanceCriteriaRelations = exports.performanceReviewItemsRelations = exports.performanceImprovementPlansRelations = exports.performanceReviewCyclesRelations = exports.performanceGoalsRelations = exports.performanceReviewsRelations = exports.performanceAuditLogRelations = exports.pdsWorkExperienceRelations = exports.pdsVoluntaryWorkRelations = exports.pdsReferencesRelations = exports.pdsOtherInfoRelations = exports.pdsLearningDevelopmentRelations = exports.pdsFamilyRelations = exports.pdsEligibilityRelations = exports.pdsEducationRelations = exports.nepotismRelationshipsRelations = exports.googleCalendarTokensRelations = exports.employeeSkillsRelations = exports.employeeNotesRelations = exports.employeeMemosRelations = exports.employeeEmploymentHistoryRelations = exports.employeeEmergencyContactsRelations = exports.employeeEducationRelations = exports.employeeDocumentsRelations = exports.employeeCustomFieldsRelations = exports.chatConversationsRelations = exports.chatMessagesRelations = exports.plantillaPositionsRelations = exports.departmentsRelations = exports.authenticationRelations = void 0;
 var drizzle_orm_1 = require("drizzle-orm");
 var auth_js_1 = require("./tables/auth.js");
 var hr_js_1 = require("./tables/hr.js");
@@ -515,22 +515,6 @@ exports.schedulesRelations = (0, drizzle_orm_1.relations)(attendance_js_1.schedu
         authentication: one(auth_js_1.authentication, {
             fields: [attendance_js_1.schedules.employeeId],
             references: [auth_js_1.authentication.employeeId]
-        }),
-    });
-});
-// C# Biometric Tables Relations
-exports.bioEnrolledUsersRelations = (0, drizzle_orm_1.relations)(attendance_js_1.bioEnrolledUsers, function (_a) {
-    var many = _a.many;
-    return ({
-        bioAttendanceLogs: many(attendance_js_1.bioAttendanceLogs),
-    });
-});
-exports.bioAttendanceLogsRelations = (0, drizzle_orm_1.relations)(attendance_js_1.bioAttendanceLogs, function (_a) {
-    var one = _a.one;
-    return ({
-        bioEnrolledUser: one(attendance_js_1.bioEnrolledUsers, {
-            fields: [attendance_js_1.bioAttendanceLogs.employeeId],
-            references: [attendance_js_1.bioEnrolledUsers.employeeId]
         }),
     });
 });

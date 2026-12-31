@@ -34,7 +34,6 @@ export interface EmployeeMapperInput {
   barangay?: string | null;
   startTime?: string | null;
   endTime?: string | null;
-  isBiometricEnrolled?: boolean | null;
   dutyType?: string | null;
   isMeycauayan?: boolean | null;
   avatarUrl?: string | null;
@@ -127,7 +126,6 @@ export interface EmployeeApiResponse {
   originalAppointmentDate: string | null;
   lastPromotionDate: string | null;
   religion: string | null;
-  isBiometricEnrolled: boolean;
   startTime: string | null;
   endTime: string | null;
   isMeycauayan: boolean;

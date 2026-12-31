@@ -116,30 +116,6 @@ export interface AttendanceHeader {
   sortable?: boolean;
 }
 
-// Biometrics Log (Merged DTR & Raw)
-export interface BiometricsLog {
-  id: string | number;
-  employeeId: string;
-  // Raw fields
-  scanTime?: string;
-  type?: 'IN' | 'OUT';
-  source: string;
-  // DTR fields
-  date?: string;
-  timeIn?: string;
-  timeOut?: string;
-  // Common
-  firstName?: string;
-  lastName?: string;
-  name?: string;
-  department?: string;
-  duties?: string;
-  shift?: string;
-  dutyType?: string;
-  status?: string;
-  scanDate?: Date; // Frontend helper for sorting/filtering
-}
-
 export interface MonitorLogData {
   id: number;
   employeeId: string;

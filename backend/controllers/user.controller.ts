@@ -31,8 +31,7 @@ import {
   shiftTemplates,
   pdsPersonalInformation,
   pdsDeclarations,
-  pdsHrDetails,
-  bioEnrolledUsers
+  pdsHrDetails
 } from '../db/schema.js';
 import {
   EmployeeApiResponse,
@@ -64,7 +63,6 @@ import {
 import { formatFullName } from '../utils/nameUtils.js';
 import { checkSystemWideUniqueness } from '../services/validationService.js';
 import { PdsQuestions } from '../schemas/pdsSchema.js';
-import { compareIds } from '../utils/idUtils.js';
 
 
 // Standardized role type from global types
@@ -185,7 +183,6 @@ export const mapToEmployeeApi = (emp: EmployeeMapperInput): EmployeeApiResponse 
     lastPromotionDate: emp.lastPromotionDate || null,
 
     religion: emp.religion || null,
-    isBiometricEnrolled: !!emp.isBiometricEnrolled,
     startTime: emp.startTime || null,
     endTime: emp.endTime || null,
     isMeycauayan: emp.isMeycauayan === true,
@@ -568,13 +565,7 @@ export const createEmployee = async (req: Request, res: Response, next: NextFunc
        .from(authentication);
 
        const nextSeq = (lastIdResult[0]?.maxId || 0) + 1;
-       
-       // STRICT ENFORCEMENT: Max capacity is Emp-200 based on biometric sensor limit
-       if (nextSeq > 200) {
-           res.status(409).json({ success: false, message: 'Sensor capacity limit reached. Cannot generate Employee ID beyond Emp-200.' });
-           return;
-       }
-       
+
        // Format back to Emp-XXX as requested by user
        finalEmployeeId = `Emp-${String(nextSeq).padStart(3, '0')}`;
     }
@@ -797,27 +788,6 @@ export const createEmployee = async (req: Request, res: Response, next: NextFunc
          positionTitle: plantillaPositionTitle,
          startDate: today
        });
-    }
-
-    // 100% SUCCESS GUARANTEE: Ensure biometric record exists in our system
-    // The C# middleware normally does this, but we do it here as well for absolute reliability
-    const [existingBio] = await db.select().from(bioEnrolledUsers).where(
-      compareIds(bioEnrolledUsers.employeeId, finalEmployeeId)
-    ).limit(1);
-
-    if (existingBio) {
-      await db.update(bioEnrolledUsers).set({
-        fullName: formatFullName(lastName, firstName, validatedData.middleName, validatedData.suffix),
-        department: finalDeptName || 'Unassigned',
-        userStatus: 'active',
-        updatedAt: sql`CURRENT_TIMESTAMP`
-      }).where(compareIds(bioEnrolledUsers.employeeId, finalEmployeeId));    } else {
-      await db.insert(bioEnrolledUsers).values({
-        employeeId: finalEmployeeId,
-        fullName: formatFullName(lastName, firstName, validatedData.middleName, validatedData.suffix),
-        department: finalDeptName || 'Unassigned',
-        userStatus: 'active'
-      });
     }
 
     res.status(201).json({ success: true, message: 'Employee created successfully', employeeId: finalEmployeeId });

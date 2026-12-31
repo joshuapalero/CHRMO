@@ -187,7 +187,7 @@ const InternalPoliciesPage: React.FC<InternalPoliciesPageProps> = ({ hideHeader 
 
                                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                                     {[
-                                        { title: "Time Tracking", desc: "Official biometric machines" },
+                                        { title: "Time Tracking", desc: "Official Daily Time Records" },
                                         { title: "Business Slips", desc: "Required for outside movements" },
                                         { title: "Leave Filing", desc: "Via Employee Portal" },
                                         { title: "Professionalism", desc: "Punctuality is mandatory" }

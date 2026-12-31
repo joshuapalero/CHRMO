@@ -257,7 +257,6 @@ export interface PDSFormData {
   declarationAgreed: boolean;
   
   // HR Details
-  isBiometricEnrolled: boolean;
   itemNumber: string;
   salaryGrade: string;
   stepIncrement: string;
@@ -461,7 +460,6 @@ const initialData: PDSFormData = {
   surname: "", firstName: "", middleName: "", nameExtension: "", dob: "", pob: "",
   sex: "", civilStatus: "", height: "", weight: "", bloodType: "", citizenship: "", citizenshipType: "", dualCountry: "",
   umidId: "", pagibigId: "", philhealthNo: "", philsysNo: "", tinNo: "", gsisId: "", agencyEmployeeNo: "",
-  isBiometricEnrolled: false,
   resHouseStreet: "", resSubdivision: "", resBarangay: "", resCityMunicipality: "", resProvince: "", resZip: "",
   resRegion: "", resHouseBlockLot: "", resStreet: "",
   sameAddress: false,
@@ -1030,12 +1028,6 @@ const StepHRDetails = ({ data, set, metadata }: { data: PDSFormData; set: PDSSet
       <Divider label="Promotion Tracking" />
       <Field label="Next Step Increment"><Input value={data.nextStepDate} readOnly className="bg-gray-50 cursor-not-allowed font-black text-amber-600" /></Field>
       <Field label="Accumulated LWOP Days"><Input value={data.totalLwopDays} readOnly className="bg-gray-50 cursor-not-allowed" /></Field>
-      <Field label="Biometric Enrollment">
-        <div className={`flex items-center gap-2 h-11 px-4 rounded-xl border font-bold text-xs ${data.isBiometricEnrolled ? 'bg-green-50 border-green-200 text-green-700' : 'bg-amber-50 border-amber-200 text-amber-700'}`}>
-          <div className={`w-2 h-2 rounded-full ${data.isBiometricEnrolled ? 'bg-green-500' : 'bg-amber-500'} animate-pulse`} />
-          {data.isBiometricEnrolled ? 'BIO ENROLLED' : 'NOT ENROLLED'}
-        </div>
-      </Field>
     </Grid>
   </SectionCard>
 );
@@ -1404,7 +1396,6 @@ const PDSFormWizard: React.FC<PDSFormWizardProps> = ({ employeeId }) => {
             
             nextStepDate: stepRes.nextStepDate ? new Date(stepRes.nextStepDate).toLocaleDateString() : "N/A", 
             totalLwopDays: stepRes.totalLwopDays || 0,
-            isBiometricEnrolled: !!p.isBiometricEnrolled,
           }));
         }
       } catch (err) { console.error("Failed to load employee PDS:", err); } finally { setIsSubmitting(false); }

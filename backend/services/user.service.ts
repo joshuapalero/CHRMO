@@ -10,7 +10,6 @@ import {
   pdsWorkExperience, 
   pdsOtherInfo, 
   pdsReferences, 
-  bioEnrolledUsers, 
   pdsEducation, 
   pdsEligibility, 
   pdsHrDetails, 
@@ -147,13 +146,6 @@ export class UserService {
     ))
     .orderBy(desc(schedules.updatedAt));
 
-    // BATCH FETCH: Get biometric enrollment status
-    const enrolledUsers = await db.select({ employeeId: bioEnrolledUsers.employeeId })
-      .from(bioEnrolledUsers)
-      .where(inArray(bioEnrolledUsers.employeeId, employeeIds));
-    
-    const enrolledSet = new Set(enrolledUsers.map(u => u.employeeId));
-
     // Map schedules to a lookup object
     const scheduleMap = new Map<string, { duties: string; shift: string }>();
     activeSchedules.forEach(s => {
@@ -172,8 +164,7 @@ export class UserService {
         return {
           ...emp,
           duties: sched?.duties || defaultName,
-          shift: sched?.shift || defaultTime,
-          isBiometricEnrolled: emp.employeeId ? enrolledSet.has(emp.employeeId) : false
+          shift: sched?.shift || defaultTime
         };
       }),
       total,
@@ -284,23 +275,17 @@ export class UserService {
         .orderBy(desc(schedules.updatedAt))
         .limit(1);
 
-        const [isEnrolled] = await db.select({ count: sql<number>`COUNT(*)` })
-          .from(bioEnrolledUsers)
-          .where(eq(bioEnrolledUsers.employeeId, emp.employeeId));
-
         return {
           ...emp,
           duties: activeSched?.scheduleTitle || defaultName,
-          shift: activeSched ? `${activeSched.startTime} - ${activeSched.endTime}` : defaultTime,
-          isBiometricEnrolled: isEnrolled.count > 0
+          shift: activeSched ? `${activeSched.startTime} - ${activeSched.endTime}` : defaultTime
         };
     }
 
     return {
       ...emp,
       duties: defaultName,
-      shift: defaultTime,
-      isBiometricEnrolled: false
+      shift: defaultTime
     };
   }
 

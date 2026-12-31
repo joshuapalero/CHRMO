@@ -6,9 +6,7 @@ type SqlInput = SQL | AnyMySqlColumn | string | number | null | undefined;
 
 /**
  * NORMALIZATION LOGIC:
- * Matches what the C# Biometric Middleware expects and how it's stored.
- * If the ID is '1', it becomes 'Emp-001'.
- * We use 3-digit padding because the sensor capacity is 1-200.
+ * Standardizes employee IDs to 'Emp-XXX' format (e.g. '1' -> 'Emp-001').
  */
 
 export const normalizeIdSql = (column: SQL | AnyMySqlColumn) => {

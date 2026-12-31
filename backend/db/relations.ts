@@ -7,7 +7,7 @@ import { pdsEducation, pdsEligibility, pdsFamily, pdsLearningDevelopment, pdsOth
 import { performanceReviews, performanceAuditLog, performanceGoals, performanceReviewCycles, performanceImprovementPlans, performanceCriteria, performanceReviewItems } from "./tables/performance.js";
 import { stepIncrementTracker } from "./tables/payroll.js";
 import { events, syncedEvents } from "./tables/common.js";
-import { schedules, bioEnrolledUsers, bioAttendanceLogs } from "./tables/attendance.js";
+import { schedules } from "./tables/attendance.js";
 
 export const authenticationRelations = relations(authentication, ({one, many}) => ({
 	hrDetails: one(pdsHrDetails, {
@@ -457,18 +457,6 @@ export const schedulesRelations = relations(schedules, ({one}) => ({
 	authentication: one(authentication, {
 		fields: [schedules.employeeId],
 		references: [authentication.employeeId]
-	}),
-}));
-
-// C# Biometric Tables Relations
-export const bioEnrolledUsersRelations = relations(bioEnrolledUsers, ({many}) => ({
-	bioAttendanceLogs: many(bioAttendanceLogs),
-}));
-
-export const bioAttendanceLogsRelations = relations(bioAttendanceLogs, ({one}) => ({
-	bioEnrolledUser: one(bioEnrolledUsers, {
-		fields: [bioAttendanceLogs.employeeId],
-		references: [bioEnrolledUsers.employeeId]
 	}),
 }));
 

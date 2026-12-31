@@ -4,10 +4,7 @@ import { sql } from 'drizzle-orm';
 const tables = [
   'attendance_logs',
   'daily_time_records',
-  'bio_enrolled_users',
-  'bio_attendance_logs',
   'dtr_corrections',
-  'fingerprints',
   'schedules',
   'authentication',
   'leave_applications',

@@ -296,7 +296,6 @@ export default function HDashboard(): React.ReactElement {
       action: "settings",
       children: [
         { name: "User Profile", action: "profile" },
-        { name: "Biometrics", action: "biometrics-logs" },
       ],
     },
   ], [pendingInquiriesCount, pendingChatCount]);

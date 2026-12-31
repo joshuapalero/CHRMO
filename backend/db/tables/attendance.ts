@@ -1,4 +1,4 @@
-import { mysqlTable, varchar, int, bigint, date, timestamp, decimal, mysqlEnum, datetime, unique, longtext, primaryKey, text, index, time, boolean } from 'drizzle-orm/mysql-core';
+import { mysqlTable, varchar, int, date, timestamp, decimal, mysqlEnum, datetime, unique, primaryKey, text, index, time, boolean } from 'drizzle-orm/mysql-core';
 import { sql } from 'drizzle-orm';
 
 export const attendanceLogs = mysqlTable("attendance_logs", {
@@ -6,8 +6,7 @@ export const attendanceLogs = mysqlTable("attendance_logs", {
 	employeeId: varchar("employee_id", { length: 50 }).notNull(),
 	scanTime: datetime("scan_time", { mode: 'string'}).notNull(),
 	type: mysqlEnum("type", ['IN','OUT']).notNull(),
-	source: varchar("source", { length: 50 }).default('BIOMETRIC'),
-	bioLogId: bigint("bio_log_id", { mode: 'number' }), // 100% Tracking for Middleware Logs
+	source: varchar("source", { length: 50 }).default('MANUAL'),
 	createdAt: timestamp("created_at", { mode: 'string' }).defaultNow(),
 },
 (table) => [
@@ -50,17 +49,6 @@ export const dtrCorrections = mysqlTable("dtr_corrections", {
 },
 (table) => [
 	primaryKey({ columns: [table.id], name: "dtr_corrections_id"}),
-]);
-
-export const fingerprints = mysqlTable("fingerprints", {
-	fingerprintId: int("fingerprint_id").notNull(),
-	employeeId: varchar("employee_id", { length: 50 }).notNull(),
-	template: longtext("template"),
-	createdAt: timestamp("created_at", { mode: 'string' }).defaultNow(),
-},
-(table) => [
-	primaryKey({ columns: [table.fingerprintId], name: "fingerprints_fingerprint_id"}),
-	unique("employee_id").on(table.employeeId),
 ]);
 
 export const schedules = mysqlTable("schedules", {
@@ -122,32 +110,4 @@ export const shiftTemplates = mysqlTable("shift_templates", {
 },
 (table) => [
 	primaryKey({ columns: [table.id], name: "shift_templates_id"}),
-]);
-
-// =============================================================================
-// C# Biometric Middleware Tables (READ-ONLY from Node.js side)
-// These tables are managed by the external C# biometric enrollment program.
-// Node.js only READS from these tables to sync into attendance_logs.
-// =============================================================================
-
-export const bioEnrolledUsers = mysqlTable("bio_enrolled_users", {
-	employeeId: varchar("employee_id", { length: 50 }).primaryKey().notNull(),
-	fullName: varchar("full_name", { length: 150 }).notNull(),
-	department: varchar("department", { length: 100 }),
-	userStatus: mysqlEnum("user_status", ['active', 'inactive']).notNull().default('active'),
-	enrolledAt: datetime("enrolled_at", { mode: 'string' }).default(sql`(CURRENT_TIMESTAMP)`),
-	updatedAt: datetime("updated_at", { mode: 'string' }).default(sql`(CURRENT_TIMESTAMP)`),
-});
-
-export const bioAttendanceLogs = mysqlTable("bio_attendance_logs", {
-	id: bigint("id", { mode: 'number' }).primaryKey().autoincrement().notNull(),
-	employeeId: varchar("employee_id", { length: 50 }).notNull(),
-	cardType: mysqlEnum("card_type", ['IN', 'OUT']).notNull(),
-	logDate: date("log_date", { mode: 'string' }).notNull(),
-	logTime: time("log_time").notNull(),
-	createdAt: datetime("created_at", { mode: 'string' }).default(sql`(CURRENT_TIMESTAMP)`),
-},
-(table) => [
-	index("idx_emp_date").on(table.employeeId, table.logDate),
-	index("idx_date_time").on(table.logDate, table.logTime),
 ]);

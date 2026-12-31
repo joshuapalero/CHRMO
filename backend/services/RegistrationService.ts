@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import { db } from '../db/index.js';
-import { authentication, bioEnrolledUsers, pdsHrDetails, departments, plantillaPositions } from '../db/schema.js';
+import { authentication, pdsHrDetails, departments, plantillaPositions } from '../db/schema.js';
 import {
   pdsPersonalInformation,
   pdsFamily,
@@ -16,11 +16,11 @@ import {
   employeeDocuments,
 } from '../db/tables/pds.js';
 import { applicantDocuments, recruitmentApplicants } from '../db/tables/recruitment.js';
-import { eq, or, and, sql, ne } from 'drizzle-orm';
+import { eq, or, sql, ne } from 'drizzle-orm';
 import { RegisterSchema } from '../schemas/authSchema.js';
 import { z } from 'zod';
 import bcrypt from 'bcryptjs';
-import { normalizeIdSql, normalizeIdJs } from '../utils/idUtils.js';
+import { normalizeIdJs } from '../utils/idUtils.js';
 import { generateOTP } from '../utils/emailUtils.js';
 import { UserRole } from '../types/index.js';
 import {
@@ -47,19 +47,6 @@ export class RegistrationService {
 
     if (!inputEmployeeId) {
         throw new Error('Employee ID is required and must contain valid numeric digits.');
-    }
-
-    // 1. Biometric enrollment check
-    const [enrolled] = await db.select().from(bioEnrolledUsers).where(
-      and(
-        sql`${normalizeIdSql(bioEnrolledUsers.employeeId)} = ${inputEmployeeId}`,
-        eq(bioEnrolledUsers.userStatus, 'active')
-      )
-    ).limit(1);
-
-    // FIX: Biometric check MUST be blocking for public registration to prevent fake accounts.
-    if (!enrolled && !options.isFinalizingSetup) {
-      throw new Error('Biometric enrollment is required before registration. Please use the biometric scanner first.');
     }
 
     // Always use the normalized version to ensure 'Emp-XXX' format in DB
@@ -147,7 +134,7 @@ export class RegistrationService {
     const itemNumber = posMatch ? posMatch[2].trim() : null;
 
     const posTitleLower = positionTitle.toLowerCase();
-    const department = typedData.department || enrolled?.department || 'Unassigned';
+    const department = typedData.department || 'Unassigned';
     const deptLower = (department || '').toLowerCase();
 
     // FIX: Broadened Role Inference must be carefully applied.

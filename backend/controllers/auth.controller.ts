@@ -1,9 +1,8 @@
-import { compareIds } from '../utils/idUtils.js';
 import { Request, Response, NextFunction } from 'express';
 import type { AuthenticatedRequest, AuthenticatedHandler, AsyncHandler } from '../types/index.js';
 import { z } from 'zod';
 import { db } from '../db/index.js';
-import { authentication, bioEnrolledUsers, schedules, recruitmentApplicants, departments, plantillaPositions, recruitmentJobs, pdsHrDetails, pdsEducation, pdsEligibility, pdsWorkExperience, pdsLearningDevelopment, pdsVoluntaryWork, pdsReferences, employeeEmergencyContacts, pdsOtherInfo, pdsFamily } from '../db/schema.js';
+import { authentication, schedules, recruitmentApplicants, departments, plantillaPositions, recruitmentJobs, pdsHrDetails, pdsEducation, pdsEligibility, pdsWorkExperience, pdsLearningDevelopment, pdsVoluntaryWork, pdsReferences, employeeEmergencyContacts, pdsOtherInfo, pdsFamily } from '../db/schema.js';
 import { pdsPersonalInformation, pdsDeclarations } from '../db/tables/pds.js';
 import { eq, or, and, sql, getTableColumns, desc, InferSelectModel, inArray } from 'drizzle-orm';
 import { AuthService } from '../services/auth.service.js';
@@ -323,37 +322,6 @@ export const googleLogin: AsyncHandler = async (req, res, next) => {
       return;
     }
 
-    // BIOMETRIC ENFORCEMENT: Check bio_enrolled_users (C# biometric data)
-    const deptName = user.hrDetails?.department?.name || '';
-      
-    const isCHRMO = typeof deptName === 'string' && (
-      deptName.toUpperCase().includes('CHRMO') || 
-      deptName.toUpperCase().includes('HUMAN RESOURCE')
-    );
-
-
-    if (user.role !== 'Administrator' && user.role !== 'Human Resource') {
-      const normalizedEmployeeId = user.employeeId || '0';
-
-      const [enrolled] = await db.select().from(bioEnrolledUsers).where(
-        and(
-          compareIds(bioEnrolledUsers.employeeId, normalizedEmployeeId),
-          eq(bioEnrolledUsers.userStatus, 'active')
-        )
-      ).limit(1);
-
-      if (!enrolled) {
-        res.status(403).json({
-          success: false,
-          message: 'Access Denied: You are not yet registered in the biometric system. Please contact your Human Resource or Administrator to complete your enrollment.',
-          code: 'BIOMETRIC_NOT_ENROLLED'
-        });
-        return;
-      }
-    } else if (isCHRMO) {
-      /* empty */
-    }
-
     // Link Google ID if missing
     if (!user.googleId) {
       await db.update(authentication)
@@ -394,50 +362,6 @@ export const googleLogin: AsyncHandler = async (req, res, next) => {
       req
     });
 
-  } catch (err: unknown) {
-    next(err);
-  }
-};
-
-export const verifyEnrollment: AsyncHandler = async (req, res, next) => {
-  try {
-    const employeeId = String(req.params.employeeId);
-    
-    // Check bio_enrolled_users
-    const [enrolled] = await db.select().from(bioEnrolledUsers).where(
-      and(
-        compareIds(bioEnrolledUsers.employeeId, employeeId),
-        eq(bioEnrolledUsers.userStatus, 'active')
-      )
-    ).limit(1);
-
-    if (!enrolled) {
-      res.status(404).json({
-        success: false,
-        message: `Employee ID ${employeeId} not found in biometric enrollment. Please contact Human Resource to enroll first.`,
-        code: 'NOT_ENROLLED'
-      });
-      return;
-    }
-
-    // Check if already registered in the web system
-    const [existingAccount] = await db.select({ employeeId: authentication.employeeId })
-      .from(authentication)
-      .where(compareIds(authentication.employeeId, employeeId))
-      .limit(1);
-
-    res.status(200).json({
-      success: true,
-      message: 'Employee is enrolled in biometrics.',
-      data: {
-        bioEmployeeId: enrolled.employeeId,
-        systemEmployeeId: enrolled.employeeId,
-        fullName: enrolled.fullName,
-        department: enrolled.department,
-        enrolledAt: enrolled.enrolledAt,
-        alreadyRegistered: !!existingAccount
-      }
-    });
   } catch (err: unknown) {
     next(err);
   }
@@ -787,37 +711,6 @@ export const login: AsyncHandler = async (req, res, next) => {
         data: null
       });
       return;
-    }
-
-    // BIOMETRIC ENFORCEMENT: Check bio_enrolled_users (C# biometric data)
-    const deptName = user.hrDetails?.department?.name || '';
-      
-    const isCHRMO = typeof deptName === 'string' && (
-      deptName.toUpperCase().includes('CHRMO') || 
-      deptName.toUpperCase().includes('HUMAN RESOURCE')
-    );
-
-    if (user.role !== 'Administrator' && user.role !== 'Human Resource') {
-      const normalizedEmployeeId = user.employeeId || '0';
-
-      const [enrolled] = await db.select().from(bioEnrolledUsers).where(
-        and(
-          compareIds(bioEnrolledUsers.employeeId, normalizedEmployeeId),
-          eq(bioEnrolledUsers.userStatus, 'active')
-        )
-      ).limit(1);
-
-      if (!enrolled) {
-        res.status(403).json({
-          success: false,
-          message: 'Access Denied: You are not yet registered in the biometric system. Please contact your Human Resource administrator to complete your enrollment.',
-          code: 'BIOMETRIC_NOT_ENROLLED',
-          data: null
-        });
-        return;
-      }
-    } else if (isCHRMO) {
-      /* empty */
     }
 
     const passwordMatch = await bcrypt.compare(password, user.passwordHash || '');
@@ -1547,20 +1440,10 @@ export const getNextId: AsyncHandler = async (_req, res, next) => {
     const [result] = await db.select({
       maxId: sql<number | null>`MAX(CAST(REGEXP_REPLACE(employee_id, '[^0-9]', '') AS UNSIGNED))`
     })
-    .from(authentication)
-    .where(sql`CAST(REGEXP_REPLACE(employee_id, '[^0-9]', '') AS UNSIGNED) <= 200`);
+    .from(authentication);
 
     const maxId = result?.maxId || 0;
     const nextId = maxId + 1;
-
-    // STRICT ENFORCEMENT: Max capacity is Emp-200 based on biometric sensor limit
-    if (nextId > 200) {
-       res.status(409).json({ 
-         success: false, 
-         message: 'Sensor capacity limit reached. Cannot generate Employee ID beyond Emp-200. Please contact administrator to clear inactive biometric records.' 
-       });
-       return;
-    }
 
     // Format back to Emp-XXX as requested by user
     const formattedNextId = `Emp-${String(nextId).padStart(3, '0')}`;

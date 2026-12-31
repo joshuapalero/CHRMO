@@ -95,7 +95,6 @@ export interface Employee {
   firstDayOfService: string | null;
   originalAppointmentDate: string | null;
   lastPromotionDate: string | null;
-  isBiometricEnrolled: boolean;
 
   // Section IX: Declarations
   relatedThirdDegree: string | null;

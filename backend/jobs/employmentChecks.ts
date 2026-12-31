@@ -1,53 +1,62 @@
 import cron from 'node-cron';
-import db from '../db/index.js';
-import { RowDataPacket } from 'mysql2';
-// import { sendEmailNotification } from '../controllers/recruitmentController.js'; // Assuming we can export this or move to utils
-
-// Define interfaces for query results
-interface EmployeeDateRow extends RowDataPacket {
-  id: number;
-  first_name: string;
-  last_name: string;
-  email: string;
-  contract_end_date?: string;
-  regularization_date?: string;
-  department: string;
-}
+import { db } from '../db/index.js';
+import { authentication, pdsHrDetails } from '../db/schema.js';
+import { eq, and, between, inArray, isNotNull } from 'drizzle-orm';
 
 const checkEmploymentStatus = async () => {
   console.warn('Running daily employment status check...');
-  
+
   try {
+    const now = new Date();
+    const todayStr = now.toISOString().split('T')[0];
+    const in30Days = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+
     // 1. Check for Regularization (Probationary employees nearing 6 months)
-    const [probationary] = await db.query<EmployeeDateRow[]>(
-      `SELECT id, first_name, last_name, email, regularization_date, department 
-       FROM authentication 
-       WHERE employment_type = 'Probationary' 
-       AND regularization_date IS NOT NULL 
-       AND regularization_date BETWEEN NOW() AND DATE_ADD(NOW(), INTERVAL 30 DAY)
-       AND is_regular = FALSE`
-    );
+    const probationary = await db
+      .select({
+        id: authentication.id,
+        firstName: authentication.firstName,
+        lastName: authentication.lastName,
+        email: authentication.email,
+        regularizationDate: pdsHrDetails.regularizationDate,
+      })
+      .from(authentication)
+      .innerJoin(pdsHrDetails, eq(authentication.id, pdsHrDetails.employeeId))
+      .where(
+        and(
+          eq(pdsHrDetails.employmentStatus, 'Probationary'),
+          isNotNull(pdsHrDetails.regularizationDate),
+          between(pdsHrDetails.regularizationDate, todayStr, in30Days),
+          eq(pdsHrDetails.isRegular, false)
+        )
+      );
 
     if (probationary.length > 0) {
       console.warn(`Found ${probationary.length} employees due for regularization.`);
-      // TODO: Send notification Logic
-      // await sendEmailNotification(...)
     }
 
     // 2. Check for Contract Expiry (Job Order/Contractual)
-    const [expiring] = await db.query<EmployeeDateRow[]>(
-      `SELECT id, first_name, last_name, email, contract_end_date, department 
-       FROM authentication 
-       WHERE employment_type IN ('Job Order', 'Contractual') 
-       AND contract_end_date IS NOT NULL 
-       AND contract_end_date BETWEEN NOW() AND DATE_ADD(NOW(), INTERVAL 30 DAY)`
-    );
+    const expiring = await db
+      .select({
+        id: authentication.id,
+        firstName: authentication.firstName,
+        lastName: authentication.lastName,
+        email: authentication.email,
+        contractEndDate: pdsHrDetails.contractEndDate,
+      })
+      .from(authentication)
+      .innerJoin(pdsHrDetails, eq(authentication.id, pdsHrDetails.employeeId))
+      .where(
+        and(
+          inArray(pdsHrDetails.appointmentType, ['Job Order', 'Contractual']),
+          isNotNull(pdsHrDetails.contractEndDate),
+          between(pdsHrDetails.contractEndDate, todayStr, in30Days)
+        )
+      );
 
     if (expiring.length > 0) {
       console.warn(`Found ${expiring.length} contracts expiring soon.`);
-      // TODO: Send notification Logic
     }
-
   } catch (error) {
     console.error('Error in employment status check:', error);
   }
@@ -59,6 +68,6 @@ export const initCronJobs = () => {
   cron.schedule('0 8 * * *', () => {
     checkEmploymentStatus();
   });
-  
+
   console.warn('Employment Check Cron Job initialized (Daily at 8:00 AM)');
 };

@@ -304,7 +304,7 @@ export const checkPolicyViolations = async (
             severity: penalty.severity,
             effectiveDate: effectiveDateStr,
             createdAt: createdAtStr
-          });
+          }).returning({ id: employeeMemos.id });
 
           await tx.insert(policyViolations).values({
             employeeId: employeeId,
@@ -316,7 +316,7 @@ export const checkPolicyViolations = async (
             offenseLevel: offense.offenseNumber,
             triggeredMonths: JSON.stringify(offense.triggeredMonths),
             fingerprint: offense.fingerprint,
-            memoId: memo.insertId,
+            memoId: memo.id,
             details: JSON.stringify({
               penaltyIssued: penalty.penalty,
               employeeType: employeeTypeStr,

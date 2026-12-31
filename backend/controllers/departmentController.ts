@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { InferSelectModel } from 'drizzle-orm';
-import { alias } from 'drizzle-orm/mysql-core';
+import { alias } from 'drizzle-orm/sqlite-core';
 import { db } from '../db/index.js';
 import { departments, authentication, plantillaPositions } from '../db/schema.js';
 import { eq, asc, sql, or, isNull, ne, and, like, getTableColumns } from 'drizzle-orm';
@@ -114,15 +114,15 @@ export const getDepartmentById = async (req: Request, res: Response): Promise<vo
       dateHired: pdsHrDetails.dateHired,
       department: departments.name,
       duties: sql<string>`COALESCE(
-        (SELECT schedule_title FROM schedules WHERE schedules.employee_id = auth.employee_id AND (start_date IS NULL OR start_date <= CURDATE()) AND (end_date IS NULL OR end_date >= CURDATE()) ORDER BY updated_at DESC LIMIT 1),
-        (SELECT schedule_title FROM schedules WHERE schedules.employee_id = auth.employee_id AND (start_date IS NULL OR start_date <= CURDATE()) ORDER BY start_date DESC LIMIT 1),
+        (SELECT schedule_title FROM schedules WHERE schedules.employee_id = auth.employee_id AND (start_date IS NULL OR start_date <= date('now')) AND (end_date IS NULL OR end_date >= date('now')) ORDER BY updated_at DESC LIMIT 1),
+        (SELECT schedule_title FROM schedules WHERE schedules.employee_id = auth.employee_id AND (start_date IS NULL OR start_date <= date('now')) ORDER BY start_date DESC LIMIT 1),
         (SELECT name FROM shift_templates WHERE is_default = 1 LIMIT 1),
         'Standard Shift'
       )`,
       shift: sql<string>`COALESCE(
-        (SELECT CONCAT(TIME_FORMAT(start_time, '%h:%i %p'), ' - ', TIME_FORMAT(end_time, '%h:%i %p')) FROM schedules WHERE schedules.employee_id = auth.employee_id AND (start_date IS NULL OR start_date <= CURDATE()) AND (end_date IS NULL OR end_date >= CURDATE()) ORDER BY updated_at DESC LIMIT 1),
-        (SELECT CONCAT(TIME_FORMAT(start_time, '%h:%i %p'), ' - ', TIME_FORMAT(end_time, '%h:%i %p')) FROM schedules WHERE schedules.employee_id = auth.employee_id AND (start_date IS NULL OR start_date <= CURDATE()) ORDER BY start_date DESC LIMIT 1),
-        (SELECT CONCAT(TIME_FORMAT(start_time, '%h:%i %p'), ' - ', TIME_FORMAT(end_time, '%h:%i %p')) FROM shift_templates WHERE is_default = 1 LIMIT 1),
+        (SELECT (start_time || ' - ' || end_time) FROM schedules WHERE schedules.employee_id = auth.employee_id AND (start_date IS NULL OR start_date <= date('now')) AND (end_date IS NULL OR end_date >= date('now')) ORDER BY updated_at DESC LIMIT 1),
+        (SELECT (start_time || ' - ' || end_time) FROM schedules WHERE schedules.employee_id = auth.employee_id AND (start_date IS NULL OR start_date <= date('now')) ORDER BY start_date DESC LIMIT 1),
+        (SELECT (start_time || ' - ' || end_time) FROM shift_templates WHERE is_default = 1 LIMIT 1),
         '08:00 AM - 05:00 PM'
       )`
     })

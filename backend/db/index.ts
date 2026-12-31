@@ -1,43 +1,63 @@
-import mysql, { Pool, PoolOptions } from 'mysql2/promise';
-import { drizzle } from 'drizzle-orm/mysql2';
+import { createClient, type Client } from '@libsql/client';
+import { drizzle } from 'drizzle-orm/libsql';
+import { migrate } from 'drizzle-orm/libsql/migrator';
 import * as schema from './schema.js';
 import * as relations from './relations.js';
-import { migrate } from 'drizzle-orm/mysql2/migrator';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { MySQLError } from '../types/index.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const backendRoot = path.resolve(__dirname, '..');
 
 const combinedSchema = { ...schema, ...relations };
 
-const poolConfig: PoolOptions = {
-  host: process.env.DB_HOST || 'localhost',
-  user: process.env.DB_USER || 'root',
-  password: process.env.DB_PASSWORD || '',
-  database: process.env.DB_NAME || 'chrmo_db',
-  waitForConnections: true,
-  connectionLimit: 10,
-  queueLimit: 0,
-  multipleStatements: true,
-  charset: 'utf8mb4'
+const resolveDatabaseUrl = (): string => {
+  const rawUrl = process.env.DATABASE_URL || 'file:./data/chrmo.db';
+  if (!rawUrl.startsWith('file:')) {
+    return rawUrl;
+  }
+
+  const filePathPart = rawUrl.slice('file:'.length);
+  if (filePathPart === ':memory:') {
+    return rawUrl;
+  }
+
+  const absolutePath = path.isAbsolute(filePathPart)
+    ? filePathPart
+    : path.resolve(backendRoot, filePathPart);
+
+  const dir = path.dirname(absolutePath);
+  if (!fs.existsSync(dir)) {
+    fs.mkdirSync(dir, { recursive: true });
+  }
+
+  return `file:${absolutePath.replace(/\\/g, '/')}`;
 };
 
-const pool: Pool = mysql.createPool(poolConfig);
+const databaseUrl = resolveDatabaseUrl();
 
-// Initialize Drizzle
-export const db = drizzle(pool, { schema: combinedSchema, mode: 'default' });
+export const client: Client = createClient({
+  url: databaseUrl,
+  ...(process.env.DATABASE_AUTH_TOKEN ? { authToken: process.env.DATABASE_AUTH_TOKEN } : {}),
+});
+
+// Initialize Drizzle with libSQL / SQLite
+export const db = drizzle(client, { schema: combinedSchema });
 
 /**
- * Retries database connection until successful or max attempts reached.
+ * Verifies SQLite/libSQL connectivity and enables WAL + foreign keys for local files.
  */
-export const waitForDatabase = async (maxAttempts = 10, delayMs = 3000): Promise<boolean> => {
+export const waitForDatabase = async (maxAttempts = 10, delayMs = 1000): Promise<boolean> => {
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
-      const connection = await pool.getConnection();
-      console.warn('Database connected successfully');
-      connection.release();
+      await client.execute('SELECT 1');
+      if (databaseUrl.startsWith('file:') && !databaseUrl.includes(':memory:')) {
+        await client.execute('PRAGMA foreign_keys = ON;');
+        await client.execute('PRAGMA journal_mode = WAL;');
+      }
+      console.warn(`Database connected successfully (${databaseUrl})`);
       return true;
     } catch (error) {
       const err = error as Error;
@@ -51,85 +71,35 @@ export const waitForDatabase = async (maxAttempts = 10, delayMs = 3000): Promise
   return false;
 };
 
-// Initial connection check
-waitForDatabase(1); // Non-blocking initial check for logs
-
 /**
- * Runs pending migrations to ensure database schema is up-to-date.
+ * Runs pending Drizzle SQLite migrations.
  */
-export const runMigrations = async () => {
-  console.warn('Running migrations...');
+export const runMigrations = async (): Promise<void> => {
+  console.warn('Running SQLite migrations...');
   try {
     await migrate(db, {
       migrationsFolder: path.join(__dirname, '../drizzle'),
     });
     console.warn('Migrations completed successfully');
   } catch (error) {
-    const err = error as MySQLError;
-    // Check if the error is "Table already exists" (MySQL error code 1050 / sqlState 42S01)
-    if (
-      err.sqlState === '42S01' || 
-      err.code === 'ER_TABLE_EXISTS_ERROR' || 
-      err.code === 'ER_DUP_FIELDNAME' ||
-      err.message.includes("already exists") ||
-      (err.sqlMessage && err.sqlMessage.includes("already exists")) ||
-      err.toString().includes("already exists")
-    ) {
-      console.warn('Database schema is already partially or fully initialized. Skipping creation steps.');
+    const err = error as Error;
+    if (err.message?.toLowerCase().includes('already exists')) {
+      console.warn('Database schema is already initialized. Skipping creation steps.');
       return;
     }
-    
-    // Deeper check for wrapped Drizzle/MySQL errors
-    const errorString = err.toString().toLowerCase();
-    const sqlMessage = (err.sqlMessage || err.message || '').toLowerCase();
-    const errorCode = String(err.code || '');
-
-    // Check in 'cause' property if it exists (common in Drizzle errors)
-    const cause = err.cause;
-    const causeMessage = (cause?.sqlMessage || cause?.message || '').toLowerCase();
-    const causeCode = String(cause?.code || cause?.errno || '');
-    const causeSqlState = String(cause?.sqlState || '');
-    
-    if (
-      errorString.includes("already exists") || 
-      errorString.includes("duplicate column") ||
-      sqlMessage.includes("already exists") ||
-      sqlMessage.includes("duplicate column") ||
-      errorCode === '1050' || // ER_TABLE_EXISTS_ERROR
-      errorCode === '1060' || // ER_DUP_FIELDNAME
-      err.sqlState === '42S01' || // Table already exists
-      err.sqlState === '42S21' ||   // Duplicate column name
-      causeMessage.includes("already exists") ||
-      causeMessage.includes("duplicate column") ||
-      causeCode === '1050' ||
-      causeCode === '1060' ||
-      causeSqlState === '42S01' ||
-      causeSqlState === '42S21'
-    ) {
-      console.warn('Database schema conflict detected (already existing). Skipping.');
-      return;
-    }
-    
-    console.error('Migration failed!');
-    console.error('Error Details:', {
-      code: err.code,
-      errno: err.errno,
-      sqlState: err.sqlState,
-      message: err.message,
-      sqlMessage: err.sqlMessage
-    });
-    if (err.sql) console.error('Failed SQL:', err.sql);
+    console.error('Migration failed:', err.message);
+    throw err;
   }
 };
 
 export const closeDatabase = async (): Promise<void> => {
   try {
-    await pool.end();
-    console.warn('Database pool closed successfully.');
+    client.close();
+    console.warn('Database client closed successfully.');
   } catch (err: unknown) {
     const error = err as Error;
-    console.error('Error closing database pool:', error.message);
+    console.error('Error closing database client:', error.message);
   }
 };
 
-export default pool;
+export default client;

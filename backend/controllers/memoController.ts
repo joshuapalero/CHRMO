@@ -2,7 +2,7 @@ import { Request, Response } from 'express';
 import { db } from '../db/index.js';
 import { employeeMemos, authentication, memoSequences, plantillaPositions, departments, pdsHrDetails } from '../db/schema.js';
 import { eq, and, sql, desc, or, like, count } from 'drizzle-orm';
-import { alias } from 'drizzle-orm/mysql-core';
+import { alias } from 'drizzle-orm/sqlite-core';
 import { createNotification, updateNotificationsByReference } from './notificationController.js';
 import type { AuthenticatedRequest, MemoType, MemoStatus, MemoPriority, EmploymentStatus } from '../types/index.js';
 import { formatFullName } from '../utils/nameUtils.js';
@@ -337,15 +337,15 @@ export const createMemo = async (req: Request, res: Response): Promise<void> => 
       effectiveDate: effectiveDate || null,
       acknowledgmentRequired: acknowledgmentRequired ? true : false,
       status: status as MemoStatus
-    });
+    }).returning({ id: employeeMemos.id });
 
     if (status === 'Sent') { 
       const newStatus = getStatusFromMemoType(memoType as MemoType); 
       if (newStatus) await updateEmployeeStatus(employeeId, newStatus); 
-      await notifyEmployeeOfMemo(employeeId, authorId, memoType, subject, result.insertId); 
+      await notifyEmployeeOfMemo(employeeId, authorId, memoType, subject, result.id); 
     }
     
-    res.status(201).json({ success: true, message: 'Memo created successfully', memo: { id: result.insertId, memoNumber } });
+    res.status(201).json({ success: true, message: 'Memo created successfully', memo: { id: result.id, memoNumber } });
   } catch (_error) { 
 
     res.status(500).json({ success: false, message: 'Failed to create memo' }); 

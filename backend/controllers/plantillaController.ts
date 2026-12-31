@@ -324,7 +324,7 @@ export const createPosition = async (req: Request, res: Response): Promise<void>
       columns: { name: true }
     });
 
-    const result = await db.insert(plantillaPositions).values({
+    const [result] = await db.insert(plantillaPositions).values({
       itemNumber: validatedData.itemNumber,
       positionTitle: validatedData.positionTitle,
       salaryGrade: validatedData.salaryGrade,
@@ -336,9 +336,9 @@ export const createPosition = async (req: Request, res: Response): Promise<void>
       areaType: validatedData.areaType || null,
       areaLevel: validatedData.areaLevel || null,
       isVacant: validatedData.isVacant ? true : false
-    });
+    }).returning({ id: plantillaPositions.id });
 
-    const insertId = result[0].insertId;
+    const insertId = result.id;
     await logAudit(insertId, 'created', authReq.user.id, null, validatedData);
     
     res.status(201).json({ success: true, message: 'Position created successfully', id: insertId });
@@ -843,10 +843,10 @@ export const createTranche = async (req: Request, res: Response): Promise<void> 
             dateIssued: new Date().toISOString(),
             applicableTo: 'Civilian Government Personnel',
             isActive: false
-        });
+        }).returning({ id: salaryTranches.id });
 
         const newTranche = await db.query.salaryTranches.findFirst({
-            where: eq(salaryTranches.id, result.insertId)
+            where: eq(salaryTranches.id, result.id)
         });
 
         res.status(201).json({ success: true, tranche: newTranche });
@@ -945,12 +945,14 @@ export const deleteSalaryScheduleByTranche = async (req: Request, res: Response)
   try {
     const { tranche } = req.params;
 
-    const result = await db.delete(salarySchedule).where(eq(salarySchedule.tranche, Number(tranche)));
+    const deleted = await db.delete(salarySchedule)
+      .where(eq(salarySchedule.tranche, Number(tranche)))
+      .returning({ id: salarySchedule.id });
 
     res.json({ 
       success: true, 
       message: `Deleted salary entries for Tranche ${tranche}`,
-      deletedCount: result[0].affectedRows
+      deletedCount: deleted.length
     });
   } catch (_error) {
 

@@ -1,63 +1,58 @@
-import { mysqlTable, varchar, int, timestamp, decimal, text, mysqlEnum, foreignKey, primaryKey, index, unique } from 'drizzle-orm/mysql-core';
+import { sqliteTable, text, integer, foreignKey, index, unique } from 'drizzle-orm/sqlite-core';
 import { sql } from 'drizzle-orm';
 
-export const departments = mysqlTable("departments", {
-	id: int("id").autoincrement().notNull(),
-	name: varchar("name", { length: 100 }).notNull(),
+export const departments = sqliteTable("departments", {
+	id: integer("id").primaryKey({ autoIncrement: true }),
+	name: text("name").notNull(),
 	description: text("description"),
-	headOfDepartment: varchar("head_of_department", { length: 100 }),
-	createdAt: timestamp("created_at", { mode: 'string' }).defaultNow(),
-	updatedAt: timestamp("updated_at", { mode: 'string' }).defaultNow().onUpdateNow(),
-	budget: decimal("budget", { precision: 15, scale: 2 }).default('0.00'),
-	parentDepartmentId: int("parent_department_id"),
-	location: varchar("location", { length: 255 }),
+	headOfDepartment: text("head_of_department"),
+	createdAt: text("created_at").default(sql`(CURRENT_TIMESTAMP)`),
+	updatedAt: text("updated_at").default(sql`(CURRENT_TIMESTAMP)`),
+	budget: text("budget").default('0.00'),
+	parentDepartmentId: integer("parent_department_id"),
+	location: text("location"),
 },
 (table) => [
 	foreignKey({
-			columns: [table.parentDepartmentId],
-			foreignColumns: [table.id],
-			name: "fk_parent_dept"
-		}).onDelete("set null"),
-	primaryKey({ columns: [table.id], name: "departments_id"}),
-	unique("name").on(table.name),
+		columns: [table.parentDepartmentId],
+		foreignColumns: [table.id],
+		name: "fk_parent_dept"
+	}).onDelete("set null"),
+	unique("unique_departments_name").on(table.name),
 ]);
 
-export const budgetAllocation = mysqlTable("budget_allocation", {
-	id: int("id").autoincrement().notNull(),
-	year: int("year").notNull(),
-	department: varchar("department", { length: 255 }).notNull(),
-	totalBudget: decimal("total_budget", { precision: 15, scale: 2 }).notNull(),
-	utilizedBudget: decimal("utilized_budget", { precision: 15, scale: 2 }).default('0.00'),
-	remainingBudget: decimal("remaining_budget", { precision: 15, scale: 2 }).generatedAlwaysAs(sql`total_budget - utilized_budget`, { mode: "stored" }),
-	utilizationRate: decimal("utilization_rate", { precision: 5, scale: 2 }).generatedAlwaysAs(sql`(utilized_budget / NULLIF(total_budget, 0)) * 100`, { mode: "stored" }),
+export const budgetAllocation = sqliteTable("budget_allocation", {
+	id: integer("id").primaryKey({ autoIncrement: true }),
+	year: integer("year").notNull(),
+	department: text("department").notNull(),
+	totalBudget: text("total_budget").notNull(),
+	utilizedBudget: text("utilized_budget").default('0.00'),
+	remainingBudget: text("remaining_budget").generatedAlwaysAs(sql`CAST((CAST("total_budget" AS REAL) - CAST("utilized_budget" AS REAL)) AS TEXT)`, { mode: "stored" }),
+	utilizationRate: text("utilization_rate").generatedAlwaysAs(sql`CAST(((CAST("utilized_budget" AS REAL) / NULLIF(CAST("total_budget" AS REAL), 0)) * 100) AS TEXT)`, { mode: "stored" }),
 	notes: text("notes"),
-	createdAt: timestamp("created_at", { mode: 'string' }).defaultNow(),
-	updatedAt: timestamp("updated_at", { mode: 'string' }).defaultNow().onUpdateNow(),
+	createdAt: text("created_at").default(sql`(CURRENT_TIMESTAMP)`),
+	updatedAt: text("updated_at").default(sql`(CURRENT_TIMESTAMP)`),
 },
 (table) => [
-	index("idx_year").on(table.year),
-	index("idx_department").on(table.department),
-	primaryKey({ columns: [table.id], name: "budget_allocation_id"}),
+	index("idx_budget_allocation_year").on(table.year),
+	index("idx_budget_allocation_department").on(table.department),
 	unique("unique_year_dept").on(table.year, table.department),
 ]);
 
-export const nepotismRelationships = mysqlTable("nepotism_relationships", {
-	id: int("id").autoincrement().notNull(),
-	employeeId1: int("employee_id_1").notNull(),
-	employeeId2: int("employee_id_2").notNull(),
-	relationshipType: mysqlEnum("relationship_type", ['Parent','Child','Sibling','Spouse','Uncle/Aunt','Nephew/Niece','Cousin','Grandparent','Grandchild','In-Law']).notNull(),
-	degree: int("degree").notNull(),
-	verifiedBy: int("verified_by"),
-	verifiedAt: timestamp("verified_at", { mode: 'string' }),
+export const nepotismRelationships = sqliteTable("nepotism_relationships", {
+	id: integer("id").primaryKey({ autoIncrement: true }),
+	employeeId1: integer("employee_id_1").notNull(),
+	employeeId2: integer("employee_id_2").notNull(),
+	relationshipType: text("relationship_type", { enum: ['Parent', 'Child', 'Sibling', 'Spouse', 'Uncle/Aunt', 'Nephew/Niece', 'Cousin', 'Grandparent', 'Grandchild', 'In-Law'] }).notNull(),
+	degree: integer("degree").notNull(),
+	verifiedBy: integer("verified_by"),
+	verifiedAt: text("verified_at"),
 	notes: text("notes"),
-	createdAt: timestamp("created_at", { mode: 'string' }).defaultNow(),
+	createdAt: text("created_at").default(sql`(CURRENT_TIMESTAMP)`),
 },
 (table) => [
-	index("idx_employee_1").on(table.employeeId1),
-	index("idx_employee_2").on(table.employeeId2),
-	index("idx_degree").on(table.degree),
-	index("verified_by").on(table.verifiedBy),
-	primaryKey({ columns: [table.id], name: "nepotism_relationships_id"}),
+	index("idx_nepotism_employee_1").on(table.employeeId1),
+	index("idx_nepotism_employee_2").on(table.employeeId2),
+	index("idx_nepotism_degree").on(table.degree),
+	index("idx_nepotism_verified_by").on(table.verifiedBy),
 ]);
-
-

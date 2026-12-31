@@ -61,7 +61,8 @@ export const updateMonthlyTardinessSummary = async (
       totalUndertimeCount: undertimeCount,
       totalAbsenceCount: absenceCount,
       processedBy: 'SYSTEM'
-    }).onDuplicateKeyUpdate({
+    }).onConflictDoUpdate({
+      target: [tardinessSummary.employeeId, tardinessSummary.year, tardinessSummary.month],
       set: {
         totalLateMinutes,
         totalUndertimeMinutes,

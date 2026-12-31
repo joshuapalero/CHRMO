@@ -27,6 +27,15 @@ obj/
 !.env.example
 
 # ==============================
+# Local SQLite databases
+# ==============================
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+backend/data/*.db*
+
+# ==============================
 # Logs & debug files
 # ==============================
 *.log

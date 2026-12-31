@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import { db } from '../db/index.js';
 import { sql } from 'drizzle-orm';
-import { MySqlTable } from 'drizzle-orm/mysql-core';
+import { SQLiteTable } from 'drizzle-orm/sqlite-core';
 import { AuthenticatedRequest } from '../types/index.js';
 import type { PdsParserOutput } from '../types/pds.js';
 import { PDSParserService } from '../services/PDSParserService.js';
@@ -30,7 +30,7 @@ import { PDSUpdateSchema } from '../schemas/employeeSchema.js';
  */
 // PdsTableWithEmployeeId removed
  
-const PDS_TABLES: Record<string, MySqlTable> = {
+const PDS_TABLES: Record<string, SQLiteTable> = {
   'family': pdsFamily,
   'education': pdsEducation,
   'eligibility': pdsEligibility,

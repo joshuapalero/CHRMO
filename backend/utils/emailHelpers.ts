@@ -1,7 +1,7 @@
 import { eq } from 'drizzle-orm';
 import { SendMailOptions } from 'nodemailer';
 import { recruitmentEmailTemplates } from '../db/schema.js';
-import type { MySql2Database } from 'drizzle-orm/mysql2';
+import type { LibSQLDatabase } from 'drizzle-orm/libsql';
 import { sendEmail } from './emailUtils.js';
 
 /**
@@ -43,7 +43,7 @@ type TemplateVariables = Record<string, string | undefined>;
  * @returns Template object or null if not found
  */
 export const getTemplateForStage = async <TSchema extends Record<string, unknown>>(
-  db: MySql2Database<TSchema>,
+  db: LibSQLDatabase<TSchema>,
   stageName: string
 ): Promise<EmailTemplate | null> => {
   try {

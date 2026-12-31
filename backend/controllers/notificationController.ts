@@ -43,8 +43,8 @@ export const createNotification = async ({
     status: 'unread',
     link: link || null,
     metadata: metadata || null
-  });
-  return result.insertId;
+  }).returning({ notificationId: notifications.notificationId });
+  return result.notificationId;
 };
 
 /**
@@ -85,19 +85,20 @@ export const updateNotificationsByReference = async ({
   }
 
   console.log(`[NOTIF] Updating notifications for referenceId: ${referenceId}, types: ${JSON.stringify(types)}`);
-  const [result] = await db.update(notifications)
+  const updated = await db.update(notifications)
     .set(updateData)
     .where(and(
       inArray(notifications.type, types),
       eq(notifications.referenceId, referenceId)
-    ));
+    ))
+    .returning({ notificationId: notifications.notificationId });
 
-  if (result.affectedRows === 0) {
+  if (updated.length === 0) {
     console.warn(`[NOTIF] No notifications found to update for referenceId: ${referenceId}, types: ${JSON.stringify(types)}`);
   } else {
-    console.log(`[NOTIF] Updated ${result.affectedRows} notifications for referenceId: ${referenceId}`);
+    console.log(`[NOTIF] Updated ${updated.length} notifications for referenceId: ${referenceId}`);
   }
-  return result.affectedRows;
+  return updated.length;
 };
 
 /**

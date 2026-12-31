@@ -3,7 +3,7 @@
  * Based on CSC Omnibus Rules on Leave (Rule XVI)
  */
 
-import type { RowDataPacket } from 'mysql2/promise';
+import type { RowDataPacket } from './index.js';
 
 // ============================================================================
 // Enums (matching database ENUM types)

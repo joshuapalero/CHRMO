@@ -65,7 +65,8 @@ export const updateTardinessSummary = async (
       totalAbsenceCount: totalAbsenceCount,
       daysEquivalent: daysEquivalent,
       processedAt: currentManilaDateTime()
-    }).onDuplicateKeyUpdate({
+    }).onConflictDoUpdate({
+      target: [tardinessSummary.employeeId, tardinessSummary.year, tardinessSummary.month],
       set: {
         totalLateMinutes: totalLateMinutes,
         totalUndertimeMinutes: totalUndertimeMinutes,

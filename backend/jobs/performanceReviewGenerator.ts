@@ -105,9 +105,9 @@ export const generateReviewsForCycle = async (cycleId: number, actorId?: number)
         evaluationMode: evaluationMode,
         ratingPeriod: cycle.ratingPeriod,
         createdAt: formatToManilaDateTime(new Date())
-      });
+      }).returning({ id: performanceReviews.id });
 
-      const reviewId = reviewResult.insertId;
+      const reviewId = reviewResult.id;
 
       // Add Criteria Items
       if (criteria.length > 0) {

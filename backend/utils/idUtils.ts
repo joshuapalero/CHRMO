@@ -1,15 +1,15 @@
 import { sql, type SQL } from 'drizzle-orm';
-import { AnyMySqlColumn } from 'drizzle-orm/mysql-core';
+import { AnySQLiteColumn } from 'drizzle-orm/sqlite-core';
 
 type IdInput = string | number | null | undefined;
-type SqlInput = SQL | AnyMySqlColumn | string | number | null | undefined;
+type SqlInput = SQL | AnySQLiteColumn | string | number | null | undefined;
 
 /**
  * NORMALIZATION LOGIC:
  * Standardizes employee IDs to 'Emp-XXX' format (e.g. '1' -> 'Emp-001').
  */
 
-export const normalizeIdSql = (column: SQL | AnyMySqlColumn) => {
+export const normalizeIdSql = (column: SQL | AnySQLiteColumn) => {
   // 100% PRECISION: Direct column access.
   // Since we normalized the entire database, we no longer need expensive REGEXP_REPLACE on every query.
   return column;
@@ -26,7 +26,7 @@ export const normalizeIdJs = (id: IdInput): string => {
  * The Optimized 'Absolute Lockdown' Comparison.
  * Since data is pre-normalized, we can use simple equality for indexed lookups.
  */
-export function compareIds(col1: SQL | AnyMySqlColumn, col2: SqlInput) {
+export function compareIds(col1: SQL | AnySQLiteColumn, col2: SqlInput) {
   if (!col1 || !col2) return sql`1=0`;
 
   if (typeof col2 === 'string' || typeof col2 === 'number') {

@@ -686,9 +686,9 @@ export const applyJob = async (req: Request, res: Response): Promise<void> => {
             verificationToken: null,
             isEmailVerified: true,
             createdAt: currentManilaDateTime()
-        });
+        }).returning({ id: recruitmentApplicants.id });
 
-        const applicantId = header.insertId;
+        const applicantId = header.id;
 
         // 100% DATA PROPAGATION: Insert into Relational Tables
         if (education) {
@@ -817,7 +817,7 @@ export const applyJob = async (req: Request, res: Response): Promise<void> => {
 
     // Drizzle for MySQL returns [ResultSetHeader, fields]
     // The insertId is the ID of the new record
-    const applicantId = insertHeader.insertId;
+    const applicantId = insertHeader.id;
     
     if (!applicantId) {
         throw new Error("Failed to retrieve applicant ID after insertion.");

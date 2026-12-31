@@ -104,12 +104,12 @@ export const createQualificationStandard = async (req: Request, res: Response): 
       eligibilityRequired: validatedData.eligibilityRequired,
       competencyRequirements: validatedData.competencyRequirements || null,
       isActive: validatedData.isActive ? true : false
-    });
+    }).returning({ id: qualificationStandards.id });
 
     res.status(201).json({
       success: true,
       message: 'Qualification standard created successfully',
-      id: result.insertId
+      id: result.id
     });
   } catch (error) {
 
@@ -227,9 +227,11 @@ export const deleteQualificationStandard = async (req: Request, res: Response): 
       return;
     }
 
-    const [result] = await db.delete(qualificationStandards).where(eq(qualificationStandards.id, Number(id)));
+    const deleted = await db.delete(qualificationStandards)
+      .where(eq(qualificationStandards.id, Number(id)))
+      .returning({ id: qualificationStandards.id });
 
-    if (result.affectedRows === 0) {
+    if (deleted.length === 0) {
       res.status(404).json({
         success: false,
         message: 'Qualification standard not found'

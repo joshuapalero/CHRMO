@@ -71,12 +71,12 @@ export const createBudgetAllocation = async (req: Request, res: Response): Promi
       department: validatedData.department,
       totalBudget: String(validatedData.totalBudget),
       notes: validatedData.notes || null
-    });
+    }).returning({ id: budgetAllocation.id });
 
     res.status(201).json({
       success: true,
       message: 'Budget allocation created successfully',
-      id: result.insertId
+      id: result.id
     });
   } catch (error) {
 

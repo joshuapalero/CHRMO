@@ -1,57 +1,53 @@
-import { mysqlTable, varchar, int, date, timestamp, decimal, text, mysqlEnum, boolean, primaryKey, index, unique } from 'drizzle-orm/mysql-core';
+import { sqliteTable, text, integer, index, unique } from 'drizzle-orm/sqlite-core';
+import { sql } from 'drizzle-orm';
 import { authentication } from './auth.js';
 
-export const salarySchedule = mysqlTable("salary_schedule", {
-	id: int("id").autoincrement().notNull(),
-	salaryGrade: int("salary_grade").notNull(),
-	step: int("step").notNull(),
-	monthlySalary: decimal("monthly_salary", { precision: 12, scale: 2 }).notNull(),
-	tranche: int("tranche").default(2).notNull(),
+export const salarySchedule = sqliteTable("salary_schedule", {
+	id: integer("id").primaryKey({ autoIncrement: true }),
+	salaryGrade: integer("salary_grade").notNull(),
+	step: integer("step").notNull(),
+	monthlySalary: text("monthly_salary").notNull(),
+	tranche: integer("tranche").default(2).notNull(),
 },
 (table) => [
-	index("idx_grade").on(table.salaryGrade),
+	index("idx_salary_schedule_grade").on(table.salaryGrade),
 	index("idx_salary_schedule_tranche").on(table.tranche),
-	primaryKey({ columns: [table.id], name: "salary_schedule_id"}),
 	unique("unique_grade_step_tranche").on(table.salaryGrade, table.step, table.tranche),
 ]);
 
-export const salaryTranches = mysqlTable("salary_tranches", {
-	id: int("id").autoincrement().notNull(),
-	trancheNumber: int("tranche_number").notNull(),
-	name: varchar("name", { length: 100 }).notNull(),
-	circularNumber: varchar("circular_number", { length: 100 }),
-	effectiveDate: date("effective_date", { mode: 'string' }),
-	dateIssued: date("date_issued", { mode: 'string' }),
-	applicableTo: varchar("applicable_to", { length: 255 }),
-	isActive: boolean("is_active").default(false),
-	createdAt: timestamp("created_at", { mode: 'string' }).defaultNow(),
-	updatedAt: timestamp("updated_at", { mode: 'string' }).defaultNow().onUpdateNow(),
+export const salaryTranches = sqliteTable("salary_tranches", {
+	id: integer("id").primaryKey({ autoIncrement: true }),
+	trancheNumber: integer("tranche_number").notNull(),
+	name: text("name").notNull(),
+	circularNumber: text("circular_number"),
+	effectiveDate: text("effective_date"),
+	dateIssued: text("date_issued"),
+	applicableTo: text("applicable_to"),
+	isActive: integer("is_active", { mode: 'boolean' }).default(false),
+	createdAt: text("created_at").default(sql`(CURRENT_TIMESTAMP)`),
+	updatedAt: text("updated_at").default(sql`(CURRENT_TIMESTAMP)`),
 },
 (table) => [
-	primaryKey({ columns: [table.id], name: "salary_tranches_id"}),
-	unique("tranche_number").on(table.trancheNumber),
+	unique("unique_tranche_number").on(table.trancheNumber),
 ]);
 
-export const stepIncrementTracker = mysqlTable("step_increment_tracker", {
-	id: int("id").autoincrement().notNull(),
-	employeeId: int("employee_id").notNull().references(() => authentication.id, { onDelete: "cascade" } ),
-	positionId: int("position_id").notNull(),
-	currentStep: int("current_step").notNull(),
-	previousStep: int("previous_step"),
-	eligibleDate: date("eligible_date", { mode: 'string' }).notNull(),
-	status: mysqlEnum("status", ['Pending','Approved','Denied','Processed']).default('Pending'),
-	processedAt: timestamp("processed_at", { mode: 'string' }),
-	processedBy: int("processed_by").references(() => authentication.id, { onDelete: "set null" } ),
+export const stepIncrementTracker = sqliteTable("step_increment_tracker", {
+	id: integer("id").primaryKey({ autoIncrement: true }),
+	employeeId: integer("employee_id").notNull().references(() => authentication.id, { onDelete: "cascade" }),
+	positionId: integer("position_id").notNull(),
+	currentStep: integer("current_step").notNull(),
+	previousStep: integer("previous_step"),
+	eligibleDate: text("eligible_date").notNull(),
+	status: text("status", { enum: ['Pending', 'Approved', 'Denied', 'Processed'] }).default('Pending'),
+	processedAt: text("processed_at"),
+	processedBy: integer("processed_by").references(() => authentication.id, { onDelete: "set null" }),
 	remarks: text("remarks"),
-	createdAt: timestamp("created_at", { mode: 'string' }).defaultNow(),
-	updatedAt: timestamp("updated_at", { mode: 'string' }).defaultNow().onUpdateNow(),
+	createdAt: text("created_at").default(sql`(CURRENT_TIMESTAMP)`),
+	updatedAt: text("updated_at").default(sql`(CURRENT_TIMESTAMP)`),
 },
 (table) => [
-	index("idx_employee").on(table.employeeId),
-	index("idx_status").on(table.status),
-	index("idx_eligible_date").on(table.eligibleDate),
-	index("processed_by").on(table.processedBy),
-	primaryKey({ columns: [table.id], name: "step_increment_tracker_id"}),
+	index("idx_step_increment_employee").on(table.employeeId),
+	index("idx_step_increment_status").on(table.status),
+	index("idx_step_increment_eligible_date").on(table.eligibleDate),
+	index("idx_step_increment_processed_by").on(table.processedBy),
 ]);
-
-

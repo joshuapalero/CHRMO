@@ -55,11 +55,10 @@ export const createAnnouncement = async (req: Request, res: Response): Promise<v
       endDate: formattedEndDate,
       startTime: formattedStartTime,
       endTime: formattedEndTime
-      // createdAt handled by DB default
-    });
+    }).returning({ id: announcements.id });
 
     const newAnnouncement = { 
-      id: result.insertId, 
+      id: result.id, 
       title, 
       content, 
       priority: priority || 'normal', 
@@ -80,7 +79,7 @@ export const createAnnouncement = async (req: Request, res: Response): Promise<v
         title: `${priorityText}New Announcement`,
         message: `${title}: ${content.substring(0, 100)}${content.length > 100 ? '...' : ''}`,
         type: 'announcement_created',
-        referenceId: result.insertId
+        referenceId: result.id
       });
     } catch (_notificationError) {
       /* empty */

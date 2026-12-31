@@ -98,13 +98,13 @@ export const getLogs = async (req: Request, res: Response): Promise<void> => {
       department: sql<string>`COALESCE(${departments.name}, 'N/A')`,
       dutyType: sql<string>`COALESCE(${pdsHrDetails.dutyType}, 'Standard')`,
       shift: sql<string>`COALESCE(
-        (SELECT CONCAT(TIME_FORMAT(start_time, '%h:%i %p'), ' - ', TIME_FORMAT(end_time, '%h:%i %p')) 
+        (SELECT (start_time || ' - ' || end_time) 
          FROM schedules 
          WHERE employee_id = ${dailyTimeRecords.employeeId} 
          AND (start_date IS NULL OR start_date <= ${dailyTimeRecords.date}) 
          AND (end_date IS NULL OR end_date >= ${dailyTimeRecords.date}) 
          ORDER BY updated_at DESC LIMIT 1),
-        (SELECT CONCAT(TIME_FORMAT(start_time, '%h:%i %p'), ' - ', TIME_FORMAT(end_time, '%h:%i %p')) 
+        (SELECT (start_time || ' - ' || end_time) 
          FROM shift_templates WHERE is_default = 1 LIMIT 1),
         '08:00 AM - 05:00 PM'
       )`
@@ -313,13 +313,13 @@ export const getRawLogs = async (req: Request, res: Response): Promise<void> => 
       suffix: authentication.suffix,
       department: sql<string>`COALESCE(${departments.name}, 'N/A')`,
       shift: sql<string>`COALESCE(
-        (SELECT CONCAT(TIME_FORMAT(start_time, '%h:%i %p'), ' - ', TIME_FORMAT(end_time, '%h:%i %p')) 
+        (SELECT (start_time || ' - ' || end_time) 
          FROM schedules 
          WHERE employee_id = ${attendanceLogs.employeeId} 
          AND (start_date IS NULL OR start_date <= DATE(${attendanceLogs.scanTime})) 
          AND (end_date IS NULL OR end_date >= DATE(${attendanceLogs.scanTime})) 
          ORDER BY updated_at DESC LIMIT 1),
-        (SELECT CONCAT(TIME_FORMAT(start_time, '%h:%i %p'), ' - ', TIME_FORMAT(end_time, '%h:%i %p')) 
+        (SELECT (start_time || ' - ' || end_time) 
          FROM shift_templates WHERE is_default = 1 LIMIT 1),
         '08:00 AM - 05:00 PM'
       )`

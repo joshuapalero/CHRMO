@@ -1,13 +1,11 @@
-import { mysqlTable, varchar, int, timestamp, text, mysqlEnum, primaryKey } from 'drizzle-orm/mysql-core';
+import { sqliteTable, text, integer } from 'drizzle-orm/sqlite-core';
+import { sql } from 'drizzle-orm';
 
-export const internalPolicies = mysqlTable("internal_policies", {
-    id: int("id").autoincrement().notNull(),
-    category: mysqlEnum('category', ['hours', 'tardiness', 'penalties', 'csc', 'leave', 'plantilla']).notNull(),
-    title: varchar("title", { length: 255 }).notNull(),
-    content: text("content").notNull(), // JSON content
-    versionLabel: varchar("version_label", { length: 50 }),
-    updatedAt: timestamp("updated_at", { mode: 'string' }).defaultNow().onUpdateNow(),
-},
-(table) => [
-    primaryKey({ columns: [table.id], name: "internal_policies_id"}),
-]);
+export const internalPolicies = sqliteTable("internal_policies", {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    category: text('category', { enum: ['hours', 'tardiness', 'penalties', 'csc', 'leave', 'plantilla'] }).notNull(),
+    title: text("title").notNull(),
+    content: text("content").notNull(),
+    versionLabel: text("version_label"),
+    updatedAt: text("updated_at").default(sql`(CURRENT_TIMESTAMP)`),
+});

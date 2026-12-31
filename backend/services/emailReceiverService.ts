@@ -195,9 +195,9 @@ const saveApplication = async (applicantData: ApplicantData): Promise<boolean> =
       source: 'email',
       emailSubject: emailSubject,
       emailReceivedAt: new Date().toISOString().slice(0, 19).replace('T', ' ')
-    });
+    }).returning({ id: recruitmentApplicants.id });
 
-    const applicantId = insertHeader.insertId;
+    const applicantId = insertHeader?.id;
 
     if (!applicantId) {
       console.error('Failed to get applicantId for email application');

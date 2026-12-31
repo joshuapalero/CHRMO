@@ -1,21 +1,21 @@
-import { mysqlTable, varchar, int, timestamp, text, mysqlEnum, primaryKey, index, unique } from 'drizzle-orm/mysql-core';
+import { sqliteTable, text, integer, index, unique } from 'drizzle-orm/sqlite-core';
+import { sql } from 'drizzle-orm';
 
-export const policyViolations = mysqlTable("policy_violations", {
-    id: int("id").autoincrement().notNull(),
-    employeeId: varchar("employee_id", { length: 50 }).notNull(),
-    type: mysqlEnum('type', ['habitual_tardiness', 'habitual_undertime', 'consecutive_lateness', 'loafing', 'absence', 'misconduct', 'others']).notNull(),
-    violationSubtype: varchar("violation_subtype", { length: 50 }),
-    offenseLevel: int("offense_level").default(1), // Legacy tracking, but keeping it
-    offenseNumber: int("offense_number").default(1).notNull(),
-    triggeredMonths: text("triggered_months"), // JSON array of YYYY-MM
-    fingerprint: varchar("fingerprint", { length: 255 }), // Hash to prevent duplicate penalties
-    details: text("details").notNull(), // JSON with dates, counts, or remarks
-    memoId: int("memo_id"), // Link to employee_memos.id
-    status: mysqlEnum('status', ['pending', 'notified', 'resolved', 'cancelled']).default('pending'),
-    createdAt: timestamp("created_at", { mode: 'string' }).defaultNow(),
+export const policyViolations = sqliteTable("policy_violations", {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    employeeId: text("employee_id").notNull(),
+    type: text('type', { enum: ['habitual_tardiness', 'habitual_undertime', 'consecutive_lateness', 'loafing', 'absence', 'misconduct', 'others'] }).notNull(),
+    violationSubtype: text("violation_subtype"),
+    offenseLevel: integer("offense_level").default(1),
+    offenseNumber: integer("offense_number").default(1).notNull(),
+    triggeredMonths: text("triggered_months"),
+    fingerprint: text("fingerprint"),
+    details: text("details").notNull(),
+    memoId: integer("memo_id"),
+    status: text('status', { enum: ['pending', 'notified', 'resolved', 'cancelled'] }).default('pending'),
+    createdAt: text("created_at").default(sql`(CURRENT_TIMESTAMP)`),
 },
 (table) => [
-    primaryKey({ columns: [table.id], name: "policy_violations_id"}),
-    index("idx_employee_violation").on(table.employeeId, table.type, table.memoId),
+    index("idx_policy_violations_employee").on(table.employeeId, table.type, table.memoId),
     unique("unique_fingerprint_violation").on(table.fingerprint),
 ]);

@@ -1,75 +1,12 @@
 {
   "version": "7",
-  "dialect": "mysql",
+  "dialect": "sqlite",
   "entries": [
     {
       "idx": 0,
-      "version": "5",
-      "when": 1772941354574,
-      "tag": "0000_graceful_hobgoblin",
-      "breakpoints": true
-    },
-    {
-      "idx": 1,
-      "version": "5",
-      "when": 1772943441631,
-      "tag": "0001_talented_exiles",
-      "breakpoints": true
-    },
-    {
-      "idx": 2,
-      "version": "5",
-      "when": 1772943804122,
-      "tag": "0002_common_zemo",
-      "breakpoints": true
-    },
-    {
-      "idx": 3,
-      "version": "5",
-      "when": 1772944697104,
-      "tag": "0003_sturdy_mulholland_black",
-      "breakpoints": true
-    },
-    {
-      "idx": 4,
-      "version": "5",
-      "when": 1773281965740,
-      "tag": "0004_harsh_nighthawk",
-      "breakpoints": true
-    },
-    {
-      "idx": 5,
-      "version": "5",
-      "when": 1773415617165,
-      "tag": "0005_glamorous_risque",
-      "breakpoints": true
-    },
-    {
-      "idx": 6,
-      "version": "5",
-      "when": 1774318195899,
-      "tag": "0006_white_famine",
-      "breakpoints": true
-    },
-    {
-      "idx": 7,
-      "version": "5",
-      "when": 1775488892315,
-      "tag": "0007_exotic_hex",
-      "breakpoints": true
-    },
-    {
-      "idx": 8,
-      "version": "5",
-      "when": 1775968468163,
-      "tag": "0008_ambitious_doomsday",
-      "breakpoints": true
-    },
-    {
-      "idx": 9,
-      "version": "5",
-      "when": 1776103089953,
-      "tag": "0009_plain_devos",
+      "version": "6",
+      "when": 1798683960946,
+      "tag": "0000_silent_adam_destine",
       "breakpoints": true
     }
   ]

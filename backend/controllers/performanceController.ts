@@ -11,7 +11,7 @@ import { performanceReviews,
   departments
 } from '../db/schema.js';
 import { eq, and, sql, desc, or, max, count, inArray, isNull, gte, lte, ne } from 'drizzle-orm';
-import { alias } from 'drizzle-orm/mysql-core';
+import { alias } from 'drizzle-orm/sqlite-core';
 import type { AuthenticatedRequest, ReviewStatus, PerformanceCriteriaType } from '../types/index.js';
 import { calculateAttendanceScore } from '../services/attendanceRatingService.js';
 import { formatToManilaDateTime } from '../utils/dateUtils.js';
@@ -69,7 +69,7 @@ const getStats = async () => {
     .from(performanceReviews)
     .where(and(
       eq(performanceReviews.status, 'Draft'),
-      sql`${performanceReviews.reviewPeriodEnd} < CURDATE()`
+      sql`${performanceReviews.reviewPeriodEnd} < date('now')`
     ));
 
   return {
@@ -160,15 +160,15 @@ export const getEvaluationSummary = async (_req: Request, res: Response): Promis
       selfRatingScore: performanceReviews.selfRatingScore,
       calculatedScore: calculatedScoreSubquery,
       duties: sql<string>`COALESCE(
-        (SELECT schedule_title FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= CURDATE()) AND (end_date IS NULL OR end_date >= CURDATE()) ORDER BY updated_at DESC LIMIT 1),
-        (SELECT schedule_title FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= CURDATE()) ORDER BY start_date DESC LIMIT 1),
+        (SELECT schedule_title FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= date('now')) AND (end_date IS NULL OR end_date >= date('now')) ORDER BY updated_at DESC LIMIT 1),
+        (SELECT schedule_title FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= date('now')) ORDER BY start_date DESC LIMIT 1),
         (SELECT name FROM shift_templates WHERE is_default = 1 LIMIT 1),
         'Standard Shift'
       )`,
       shift: sql<string>`COALESCE(
-        (SELECT CONCAT(TIME_FORMAT(start_time, '%h:%i %p'), ' - ', TIME_FORMAT(end_time, '%h:%i %p')) FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= CURDATE()) AND (end_date IS NULL OR end_date >= CURDATE()) ORDER BY updated_at DESC LIMIT 1),
-        (SELECT CONCAT(TIME_FORMAT(start_time, '%h:%i %p'), ' - ', TIME_FORMAT(end_time, '%h:%i %p')) FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= CURDATE()) ORDER BY start_date DESC LIMIT 1),
-        (SELECT CONCAT(TIME_FORMAT(start_time, '%h:%i %p'), ' - ', TIME_FORMAT(end_time, '%h:%i %p')) FROM shift_templates WHERE is_default = 1 LIMIT 1),
+        (SELECT (start_time || ' - ' || end_time) FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= date('now')) AND (end_date IS NULL OR end_date >= date('now')) ORDER BY updated_at DESC LIMIT 1),
+        (SELECT (start_time || ' - ' || end_time) FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= date('now')) ORDER BY start_date DESC LIMIT 1),
+        (SELECT (start_time || ' - ' || end_time) FROM shift_templates WHERE is_default = 1 LIMIT 1),
         '08:00 AM - 05:00 PM'
       )`,
       birthDate: pdsPersonalInformation.birthDate
@@ -605,9 +605,9 @@ export const createReview = async (req: Request, res: Response): Promise<void> =
       status: 'Draft',
       evaluationMode: evaluationMode,
       createdAt: formatDateForMySQL(new Date())
-    });
+    }).returning({ id: performanceReviews.id });
 
-    const reviewId = result.insertId;
+    const reviewId = result.id;
 
     const criteria = await db.select().from(performanceCriteria).where(or(
       eq(performanceCriteria.isActive, true),
@@ -1072,14 +1072,14 @@ export const addItemToReview = async (req: Request, res: Response): Promise<void
       category: category || 'General',
       selfScore: '0',
       actualAccomplishments: ''
-    });
+    }).returning({ id: performanceReviewItems.id });
 
     const totalScore = await calculateReviewScore(reviewId);
     await db.update(performanceReviews)
       .set({ totalScore })
       .where(eq(performanceReviews.id, reviewId));
 
-    res.status(201).json({ success: true, message: 'Item added', itemId: result.insertId, totalScore });
+    res.status(201).json({ success: true, message: 'Item added', itemId: result.id, totalScore });
   } catch (_error) {
     res.status(500).json({ success: false, message: 'Failed to add item' });
   }
@@ -1210,9 +1210,9 @@ export const createCriteria = async (req: Request, res: Response): Promise<void>
       ratingDefinition2,
       ratingDefinition1,
       evidenceRequirements
-    });
+    }).returning({ id: performanceCriteria.id });
     
-    const insertId = result.insertId;
+    const insertId = result.id;
     
     await logAudit(null, 'criteria_created', authReq.user.id, { 
       criteriaId: insertId,
@@ -1314,8 +1314,8 @@ export const createReviewCycle = async (req: Request, res: Response): Promise<vo
       endDate: end,
       ratingPeriod: (ratingPeriod as any) || 'annual',
       status: (req.body.status as any) || 'Draft'
-    });
-    const insertId = result.insertId;
+    }).returning({ id: performanceReviewCycles.id });
+    const insertId = result.id;
     
     // Auto-generate reviews if created as Active
     if (req.body.status === 'Active') {

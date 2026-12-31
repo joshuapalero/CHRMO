@@ -286,7 +286,8 @@ export const processDailyAttendance = async (
         overtimeMinutes: totalOvertimeMinutes,
         status: finalStatus,
         updatedAt: sql`CURRENT_TIMESTAMP`
-      }).onDuplicateKeyUpdate({
+      }).onConflictDoUpdate({
+        target: [dailyTimeRecords.employeeId, dailyTimeRecords.date],
         set: {
           timeIn: timeIn ? formatToManilaDateTime(timeIn) : null,
           timeOut: timeOut ? formatToManilaDateTime(timeOut) : null,
@@ -314,7 +315,8 @@ export const processDailyAttendance = async (
           lateMinutes: 0, undertimeMinutes: 0, overtimeMinutes: 0,
           status: statusForNoLogs,
           updatedAt: sql`CURRENT_TIMESTAMP`
-        }).onDuplicateKeyUpdate({
+        }).onConflictDoUpdate({
+          target: [dailyTimeRecords.employeeId, dailyTimeRecords.date],
           set: {
             timeIn: null, timeOut: null,
             lateMinutes: 0, undertimeMinutes: 0, overtimeMinutes: 0,

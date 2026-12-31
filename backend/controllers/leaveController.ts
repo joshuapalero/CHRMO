@@ -150,7 +150,7 @@ const processDeemedApprovedLeaves = async (): Promise<void> => {
                     const dayOfWeek = dtrCur.getDay();
                     if (dayOfWeek !== 0 && dayOfWeek !== 6) {
                         await db.insert(dailyTimeRecords).values({ employeeId: application.employeeId, date: dateStr, status: 'Leave' })
-                            .onDuplicateKeyUpdate({ set: { status: 'Leave', updatedAt: sql`CURRENT_TIMESTAMP` } });
+                            .onConflictDoUpdate({ target: [dailyTimeRecords.employeeId, dailyTimeRecords.date], set: { status: 'Leave', updatedAt: sql`CURRENT_TIMESTAMP` } });
                     }
                     dtrCur.setDate(dtrCur.getDate() + 1);
                 }
@@ -412,7 +412,7 @@ export const applyLeave: AuthenticatedHandler = async (req, res) => {
       reason,
       attachmentPath: multerReq.file?.filename || null,
       status: 'Pending'
-    });
+    }).returning({ id: leaveApplications.id });
 
     try {
       const userRole = req.user.role;
@@ -430,7 +430,7 @@ export const applyLeave: AuthenticatedHandler = async (req, res) => {
         title: 'New Leave Request',
         message: `${applicantName} requested ${leaveType}.`,
         type: 'leave_request',
-        referenceId: result.insertId,
+        referenceId: result.id,
         excludeId: employeeId
       });
 
@@ -440,13 +440,13 @@ export const applyLeave: AuthenticatedHandler = async (req, res) => {
         title: 'Leave Request Submitted',
         message: `Your ${leaveType} request has been submitted.`,
         type: 'leave_request',
-        referenceId: result.insertId,
+        referenceId: result.id,
       });
     } catch (_notifyError) { /* empty */ }
 
     res.status(201).json({
       message: 'Leave application submitted successfully',
-      id: result.insertId,
+      id: result.id,
       workingDays,
       actualPaymentStatus,
       daysWithPay,

@@ -384,8 +384,8 @@ export class UserService {
         passwordHash: data.password ? await bcrypt.hash(data.password, 10) : undefined,
       };
 
-      const [authResult] = await tx.insert(authentication).values(authData);
-      const newId = Number((authResult as { insertId: number | string }).insertId);
+      const [authResult] = await tx.insert(authentication).values(authData).returning({ id: authentication.id });
+      const newId = authResult.id;
 
       // 2. Prepare HR data
       const hrData: typeof pdsHrDetails.$inferInsert = {

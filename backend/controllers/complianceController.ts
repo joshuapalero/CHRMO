@@ -120,7 +120,7 @@ export const getAllViolations = async (_req: Request, res: Response): Promise<vo
         const violations = await db.select({
             id: policyViolations.id,
             employeeId: policyViolations.employeeId,
-            employeeName: sql`TRIM(CONCAT(${authentication.lastName}, ', ', ${authentication.firstName}, IF(${authentication.middleName} IS NOT NULL && ${authentication.middleName} != '', CONCAT(' ', SUBSTRING(${authentication.middleName}, 1, 1), '.'), ''), IF(${authentication.suffix} IS NOT NULL && ${authentication.suffix} != '', CONCAT(' ', ${authentication.suffix}), '')))`,
+            employeeName: sql`TRIM(${authentication.lastName} || ', ' || ${authentication.firstName} || CASE WHEN ${authentication.middleName} IS NOT NULL AND ${authentication.middleName} != '' THEN ' ' || SUBSTR(${authentication.middleName}, 1, 1) || '.' ELSE '' END || CASE WHEN ${authentication.suffix} IS NOT NULL AND ${authentication.suffix} != '' THEN ' ' || ${authentication.suffix} ELSE '' END)`,
             violationDate: policyViolations.createdAt,
             status: policyViolations.status,
             penalty: employeeMemos.memoType,

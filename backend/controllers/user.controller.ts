@@ -558,13 +558,13 @@ export const createEmployee = async (req: Request, res: Response, next: NextFunc
     // Generate Sequential Numeric ID if not provided
     let finalEmployeeId = employeeId;
     if (!finalEmployeeId) {
-       // Find last numeric ID to increment (interpreted as number even with prefix)
-       const lastIdResult = await db.select({
-         maxId: sql<number>`MAX(CAST(REGEXP_REPLACE(employee_id, '[^0-9]', '') AS UNSIGNED))`
-       })
-       .from(authentication);
-
-       const nextSeq = (lastIdResult[0]?.maxId || 0) + 1;
+       const existingIds = await db.select({ employeeId: authentication.employeeId }).from(authentication);
+       let maxId = 0;
+       for (const row of existingIds) {
+         const num = parseInt(String(row.employeeId || '').replace(/[^0-9]/g, ''), 10);
+         if (!Number.isNaN(num) && num > maxId) maxId = num;
+       }
+       const nextSeq = maxId + 1;
 
        // Format back to Emp-XXX as requested by user
        finalEmployeeId = `Emp-${String(nextSeq).padStart(3, '0')}`;
@@ -628,9 +628,9 @@ export const createEmployee = async (req: Request, res: Response, next: NextFunc
       employeeId: finalEmployeeId,
       passwordHash: hashedPassword,
       isVerified: true,
-    });
+    }).returning({ id: authentication.id });
 
-    const newEmployeeIdNum = result.insertId;
+    const newEmployeeIdNum = result.id;
 
     if (newEmployeeIdNum) {
       // 3. Insert HR Details
@@ -835,12 +835,12 @@ export const uploadEmployeeDocument = async (req: Request, res: Response, next: 
       filePath: `/uploads/resumes/${file.filename}`,
       fileSize: file.size,
       mimeType: file.mimetype
-    });
+    }).returning({ id: employeeDocuments.id });
 
     res.json({
       success: true,
       message: 'Document uploaded successfully',
-      document: { id: result.insertId, documentName: file.originalname, filePath: `/uploads/resumes/${file.filename}` }
+      document: { id: result.id, documentName: file.originalname, filePath: `/uploads/resumes/${file.filename}` }
     });
   } catch (err: unknown) {
     next(err);
@@ -1535,9 +1535,9 @@ export const addEmployeeSkill = async (req: Request, res: Response, next: NextFu
       category: (category || 'Technical'),
       proficiencyLevel: (proficiencyLevel || 'Intermediate') as 'Beginner' | 'Intermediate' | 'Advanced' | 'Expert',
       yearsExperience: yearsExperience ? String(yearsExperience) : null
-    });
+    }).returning({ id: employeeSkills.id });
 
-    res.status(201).json({ success: true, message: 'Skill added', skillId: result.insertId });
+    res.status(201).json({ success: true, message: 'Skill added', skillId: result.id });
   } catch (err: unknown) {
     next(err);
   }
@@ -1628,9 +1628,9 @@ export const addEmployeeEducation = async (req: Request, res: Response, next: Ne
       yearGraduated: yearGraduated || null,
       honors: honors || null,
       unitsEarned: unitsEarned || null
-    });
+    }).returning({ id: pdsEducation.id });
 
-    res.status(201).json({ success: true, message: 'Education added', educationId: result.insertId });
+    res.status(201).json({ success: true, message: 'Education added', educationId: result.id });
   } catch (err: unknown) {
     next(err);
   }
@@ -1730,9 +1730,9 @@ export const addEmployeeContact = async (req: Request, res: Response, next: Next
       email: email || null,
       address: address || null,
       isPrimary: isPrimary ? true : false // boolean
-    });
+    }).returning({ id: employeeEmergencyContacts.id });
 
-    res.status(201).json({ success: true, message: 'Contact added', contactId: result.insertId });
+    res.status(201).json({ success: true, message: 'Contact added', contactId: result.id });
   } catch (err: unknown) {
     next(err);
   }
@@ -1811,9 +1811,9 @@ export const addEmployeeCustomField = async (req: Request, res: Response, next: 
       section,
       fieldName: fieldName,
       fieldValue: fieldValue || ''
-    });
+    }).returning({ id: employeeCustomFields.id });
 
-    res.status(201).json({ success: true, message: 'Custom field added', fieldId: result.insertId });
+    res.status(201).json({ success: true, message: 'Custom field added', fieldId: result.id });
   } catch (err: unknown) {
     next(err);
   }

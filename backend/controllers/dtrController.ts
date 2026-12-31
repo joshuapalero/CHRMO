@@ -161,9 +161,9 @@ export const getAllRecords = async (req: Request, res: Response): Promise<void> 
                 'Standard Shift'
             )`,
             shift: sql<string>`COALESCE(
-                (SELECT CONCAT(TIME_FORMAT(start_time, '%h:%i %p'), ' - ', TIME_FORMAT(end_time, '%h:%i %p')) FROM schedules WHERE employee_id = ${dailyTimeRecords.employeeId} AND (start_date IS NULL OR start_date <= ${dailyTimeRecords.date}) AND (end_date IS NULL OR end_date >= ${dailyTimeRecords.date}) ORDER BY updated_at DESC LIMIT 1),
-                (SELECT CONCAT(TIME_FORMAT(start_time, '%h:%i %p'), ' - ', TIME_FORMAT(end_time, '%h:%i %p')) FROM schedules WHERE employee_id = ${dailyTimeRecords.employeeId} AND (start_date IS NULL OR start_date <= ${dailyTimeRecords.date}) ORDER BY start_date DESC LIMIT 1),
-                (SELECT CONCAT(TIME_FORMAT(start_time, '%h:%i %p'), ' - ', TIME_FORMAT(end_time, '%h:%i %p')) FROM shift_templates WHERE is_default = 1 LIMIT 1),
+                (SELECT (start_time || ' - ' || end_time) FROM schedules WHERE employee_id = ${dailyTimeRecords.employeeId} AND (start_date IS NULL OR start_date <= ${dailyTimeRecords.date}) AND (end_date IS NULL OR end_date >= ${dailyTimeRecords.date}) ORDER BY updated_at DESC LIMIT 1),
+                (SELECT (start_time || ' - ' || end_time) FROM schedules WHERE employee_id = ${dailyTimeRecords.employeeId} AND (start_date IS NULL OR start_date <= ${dailyTimeRecords.date}) ORDER BY start_date DESC LIMIT 1),
+                (SELECT (start_time || ' - ' || end_time) FROM shift_templates WHERE is_default = 1 LIMIT 1),
                 '08:00 AM - 05:00 PM'
             )`,
             correctionId: dtrCorrections.id,
@@ -203,9 +203,9 @@ export const getAllRecords = async (req: Request, res: Response): Promise<void> 
             totalSeconds: sql<string>`SUM(
                 COALESCE(
                     CASE 
-                        WHEN TIMESTAMPDIFF(SECOND, ${dailyTimeRecords.timeIn}, ${dailyTimeRecords.timeOut}) > 18000 
-                        THEN TIMESTAMPDIFF(SECOND, ${dailyTimeRecords.timeIn}, ${dailyTimeRecords.timeOut}) - 3600
-                        ELSE TIMESTAMPDIFF(SECOND, ${dailyTimeRecords.timeIn}, ${dailyTimeRecords.timeOut})
+                        WHEN CAST((julianday(${dailyTimeRecords.timeOut}) - julianday(${dailyTimeRecords.timeIn})) * 86400 AS INTEGER) > 18000 
+                        THEN CAST((julianday(${dailyTimeRecords.timeOut}) - julianday(${dailyTimeRecords.timeIn})) * 86400 AS INTEGER) - 3600
+                        ELSE CAST((julianday(${dailyTimeRecords.timeOut}) - julianday(${dailyTimeRecords.timeIn})) * 86400 AS INTEGER)
                     END, 
                     0
                 )
@@ -465,9 +465,9 @@ const parseTimeInput = (timeStr: string | null | undefined, dateStr: string): st
       correctedTimeOut: dbCorrectedOut,
       reason,
       status: 'Pending'
-    });
+    }).returning({ id: dtrCorrections.id });
 
-    const correctionId = result.insertId;
+    const correctionId = result.id;
 
     try {
       const userRole = authReq.user?.role;

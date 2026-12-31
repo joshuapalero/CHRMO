@@ -134,7 +134,8 @@ export const updateBalance = async (
       creditType,
       balance: newBalanceStr,
       year
-    }).onDuplicateKeyUpdate({
+    }).onConflictDoUpdate({
+      target: [leaveBalances.employeeId, leaveBalances.creditType, leaveBalances.year],
       set: {
         balance: newBalanceStr,
         updatedAt: sql`CURRENT_TIMESTAMP`
@@ -184,10 +185,11 @@ export const updateLWOPSummary = async (employeeId: string, lwopDays: number, ye
       year,
       totalLwopDays: totalDaysStr,
       cumulativeLwopDays: cumulativeDaysStr
-    }).onDuplicateKeyUpdate({
+    }).onConflictDoUpdate({
+      target: [lwopSummary.employeeId, lwopSummary.year],
       set: {
-        totalLwopDays: sql`total_lwop_days + ${totalDaysStr}`,
-        cumulativeLwopDays: sql`cumulative_lwop_days + ${totalDaysStr}`,
+        totalLwopDays: sql`CAST((CAST("total_lwop_days" AS REAL) + ${Number(totalDaysStr)}) AS TEXT)`,
+        cumulativeLwopDays: sql`CAST((CAST("cumulative_lwop_days" AS REAL) + ${Number(totalDaysStr)}) AS TEXT)`,
         updatedAt: sql`CURRENT_TIMESTAMP`
       }
     });

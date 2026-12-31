@@ -3,14 +3,15 @@ import dotenv from 'dotenv';
 
 dotenv.config();
 
-const dbUrl = `mysql://${process.env.DB_USER}:${process.env.DB_PASSWORD}@${process.env.DB_HOST}:${process.env.DB_PORT || 3306}/${process.env.DB_NAME}`;
+const dbUrl = process.env.DATABASE_URL || 'file:./data/chrmo.db';
 
 export default defineConfig({
   schema: './db/schema.ts',
   out: './drizzle',
-  dialect: 'mysql',
+  dialect: 'sqlite',
   dbCredentials: {
     url: dbUrl,
+    ...(process.env.DATABASE_AUTH_TOKEN ? { authToken: process.env.DATABASE_AUTH_TOKEN } : {}),
   },
   strict: true,
   verbose: true,

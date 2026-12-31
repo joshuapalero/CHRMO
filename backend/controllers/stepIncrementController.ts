@@ -11,7 +11,7 @@ import {
   pdsHrDetails
 } from '../db/schema.js';
 import { eq, and, asc, desc, sql, lt, gte } from 'drizzle-orm';
-import { alias } from 'drizzle-orm/mysql-core';
+import { alias } from 'drizzle-orm/sqlite-core';
 import type { AuthenticatedRequest } from '../types/index.js';
 import { ZodError } from 'zod';
 import {
@@ -261,7 +261,7 @@ export const createStepIncrement = async (req: Request, res: Response): Promise<
       return;
     }
 
-    const result = await db.insert(stepIncrementTracker).values({
+    const [result] = await db.insert(stepIncrementTracker).values({
       employeeId: validatedData.employeeId,
       positionId: validatedData.positionId,
       currentStep: validatedData.currentStep,
@@ -269,12 +269,12 @@ export const createStepIncrement = async (req: Request, res: Response): Promise<
       eligibleDate: validatedData.eligibleDate,
       status: validatedData.status as 'Pending' | 'Approved' | 'Denied' | 'Processed',
       remarks: validatedData.remarks || null
-    });
+    }).returning({ id: stepIncrementTracker.id });
 
     res.status(201).json({
       success: true,
       message: 'Step increment request created successfully',
-      id: result[0].insertId
+      id: result.id
     });
   } catch (error) {
 

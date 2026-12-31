@@ -67,7 +67,7 @@ export const submitInquiry = async (req: Request, res: Response): Promise<void> 
       email,
       message: safeMessage,
       status: 'Pending'
-    });
+    }).returning({ id: contactInquiries.id });
 
     // 1. Send confirmation to User (uses sanitized content)
     await sendNotification(
@@ -107,7 +107,7 @@ export const submitInquiry = async (req: Request, res: Response): Promise<void> 
     res.status(201).json({ 
       success: true, 
       message: 'Inquiry submitted successfully. We have sent a confirmation to your email.',
-      id: result.insertId 
+      id: result.id 
     });
   } catch (error: unknown) {
     res.status(500).json({ success: false, message: 'Failed to submit inquiry. Please try again later.' });
@@ -224,7 +224,8 @@ export const replyInquiry = async (req: Request, res: Response): Promise<void> =
     await db.update(contactInquiries)
       .set({ 
         status: 'Replied',
-        adminNotes: sql`CONCAT(COALESCE(admin_notes, ''), '\n[Reply Sent on ${new Date().toLocaleDateString()}]: ', ${sanitizedReply})`
+        adminNotes: sql`COALESCE(admin_notes, '') || '\n[Reply Sent on ' || ${new Date().toLocaleDateString()} || ']: ' || ${sanitizedReply}`,
+        updatedAt: sql`CURRENT_TIMESTAMP`
       })
       .where(eq(contactInquiries.id, Number(id)));
     res.json({ success: true, message: 'Reply sent successfully' });

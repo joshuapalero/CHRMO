@@ -51,9 +51,9 @@ export const createPolicy = async (req: Request, res: Response): Promise<void> =
             content: typeof content === 'string' ? content : JSON.stringify(content),
             category,
             versionLabel,
-        });
+        }).returning({ id: internalPolicies.id });
         
-        res.status(201).json({ success: true, message: 'policy created successfully', id: result.insertId });
+        res.status(201).json({ success: true, message: 'policy created successfully', id: result.id });
     } catch (_error) {
 
         res.status(500).json({ success: false, message: 'failed to create policy' });

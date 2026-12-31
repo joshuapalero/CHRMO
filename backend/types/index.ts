@@ -1,5 +1,12 @@
 import type { Request, Response, NextFunction } from 'express';
-import type { RowDataPacket, ResultSetHeader } from 'mysql2/promise';
+
+export type RowDataPacket = Record<string, unknown>;
+export interface ResultSetHeader {
+  insertId?: number;
+  lastInsertRowid?: number | bigint;
+  affectedRows?: number;
+  rowsAffected?: number;
+}
 
 export type JsonValue = string | number | boolean | null | undefined | { [key: string]: JsonValue } | JsonValue[];
 

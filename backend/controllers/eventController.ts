@@ -89,7 +89,7 @@ export const createEvent = async (req: Request, res: Response): Promise<void> =>
       recurringPattern: recurringPattern || 'none',
       recurringEndDate: recurringEndDate || null,
       department: department || null
-    });
+    }).returning({ id: events.id });
 
     try {
       const adminId = String(authReq.user?.employeeId || authReq.user?.id || 'System');
@@ -107,7 +107,7 @@ export const createEvent = async (req: Request, res: Response): Promise<void> =>
             title: 'New Event', 
             message: `A new event "${title}" has been scheduled for ${department} department on ${dateRange}.`, 
             type: 'event_created', 
-            referenceId: result.insertId, 
+            referenceId: result.id, 
             departmentId: deptRecord.id,
             excludeId: adminId
           });
@@ -118,7 +118,7 @@ export const createEvent = async (req: Request, res: Response): Promise<void> =>
           title: 'New Event', 
           message: `A new event "${title}" has been scheduled on ${dateRange}.`, 
           type: 'event_created', 
-          referenceId: result.insertId,
+          referenceId: result.id,
           excludeId: adminId
         });
       }
@@ -127,7 +127,7 @@ export const createEvent = async (req: Request, res: Response): Promise<void> =>
     res.status(201).json({ 
       message: 'Event created successfully', 
       event: { 
-        id: result.insertId, 
+        id: result.id, 
         title, 
         date: eventStartDate, 
         startDate: eventStartDate, 

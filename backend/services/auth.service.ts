@@ -2,7 +2,7 @@
 import { db } from '../db/index.js';
 import { authentication, pdsHrDetails, employeeEmergencyContacts } from '../db/schema.js';
 import { pdsPersonalInformation } from '../db/tables/pds.js';
-import { eq, or, and, gt, sql, desc } from 'drizzle-orm';
+import { eq, or, and, gt, sql } from 'drizzle-orm';
 
 
 type NewUser = typeof authentication.$inferInsert;
@@ -270,28 +270,21 @@ export class AuthService {
   }
 
   static async findUserByResetToken(token: string) {
+    const nowStr = new Date().toISOString().slice(0, 19).replace('T', ' ');
     return await db.query.authentication.findFirst({
       where: and(
         eq(authentication.resetPasswordToken, token),
-        gt(authentication.resetPasswordExpires, sql`NOW()`)
+        gt(authentication.resetPasswordExpires, nowStr)
       )
     });
   }
   static async getNextEmployeeId() {
-    const latestSmallUser = await db.select({ 
-        employeeId: authentication.employeeId 
-     })
-     .from(authentication)
-     .where(and(
-        sql`${authentication.employeeId} REGEXP '^[0-9]+$'`,
-        sql`CAST(${authentication.employeeId} AS UNSIGNED) <= 200`
-     ))
-     .orderBy(desc(sql`CAST(${authentication.employeeId} AS UNSIGNED)`))
-     .limit(1);
-
-    if (latestSmallUser.length > 0 && !isNaN(parseInt(latestSmallUser[0].employeeId || '0'))) {
-      return (parseInt(latestSmallUser[0].employeeId || '0') + 1).toString();
+    const rows = await db.select({ employeeId: authentication.employeeId }).from(authentication);
+    let maxNum = 0;
+    for (const row of rows) {
+      const num = parseInt(String(row.employeeId || '').replace(/[^0-9]/g, ''), 10);
+      if (!Number.isNaN(num) && num > maxNum) maxNum = num;
     }
-    return '1';
+    return String(maxNum + 1);
   }
 }

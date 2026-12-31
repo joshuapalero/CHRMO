@@ -78,7 +78,7 @@ export const getNextCutOffSchedules = async (_req: Request, res: Response): Prom
         const result = await db.select({
             id: schedules.id,
             employeeId: schedules.employeeId,
-            employeeName: sql<string>`CONCAT(${authentication.lastName}, ', ', ${authentication.firstName})`,
+            employeeName: sql<string>`(${authentication.lastName} || ', ' || ${authentication.firstName})`,
             departmentName: departments.name,
             scheduleTitle: schedules.scheduleTitle,
             startDate: schedules.startDate,
@@ -404,14 +404,6 @@ export const createDepartmentSchedule = async (req: Request, res: Response): Pro
                         startTime: startTime24,
                         endTime: endTime24,
                         repeatPattern: repeat === 'daily' ? 'Weekly' : 'Once'
-                    }).onDuplicateKeyUpdate({
-                        set: {
-                            startTime: startTime24,
-                            endTime: endTime24,
-                            scheduleTitle: scheduleTitle || 'Department Schedule',
-                            startDate: startDate,
-                            endDate: endDate
-                        }
                     })
                 );
             }
@@ -477,7 +469,7 @@ export const getScheduleAuditLogs = async (_req: Request, res: Response): Promis
             createdAt: audit_logs.createdAt,
             ipAddress: audit_logs.ipAddress,
             userAgent: audit_logs.userAgent,
-            userName: sql<string>`CONCAT(${authentication.lastName}, ', ', ${authentication.firstName})`
+            userName: sql<string>`(${authentication.lastName} || ', ' || ${authentication.firstName})`
         })
         .from(audit_logs)
         .leftJoin(authentication, eq(audit_logs.userId, authentication.id))

@@ -205,8 +205,8 @@ export class RegistrationService {
       if (existingUser) {
         await tx.update(authentication).set(authData).where(eq(authentication.id, existingUser.id));
       } else {
-        const [insertedAuth] = await tx.insert(authentication).values(authData);
-        newUserId = Number(insertedAuth.insertId);
+        const [insertedAuth] = await tx.insert(authentication).values(authData).returning({ id: authentication.id });
+        newUserId = insertedAuth.id;
       }
 
       if (!newUserId) throw new Error('Failed to get auth user ID');
@@ -280,7 +280,7 @@ export class RegistrationService {
       };
       await tx.insert(pdsPersonalInformation)
         .values(personalData)
-        .onDuplicateKeyUpdate({ set: personalData });
+        .onConflictDoUpdate({ target: pdsPersonalInformation.employeeId, set: personalData });
 
       // EMPLOYEE EMERGENCY CONTACT (upsert)
       if (data.emergencyContact && data.emergencyContactNumber) {

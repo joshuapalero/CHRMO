@@ -1,5 +1,4 @@
 import { Request, Response } from 'express';
-import { ResultSetHeader } from 'mysql2';
 import { db } from '../db/index.js';
 import { chatConversations, chatMessages } from '../db/schema.js';
 import { eq, and, desc, sql, asc } from 'drizzle-orm';
@@ -54,11 +53,11 @@ export const startConversation = async (req: Request, res: Response): Promise<vo
       applicantName: sanitizedName,
       applicantEmail: email,
       status: 'Active'
-    });
+    }).returning({ id: chatConversations.id });
 
     res.status(201).json({ 
       success: true, 
-      conversation: { id: (result as ResultSetHeader).insertId, applicantName: sanitizedName, applicantEmail: email } 
+      conversation: { id: result.id, applicantName: sanitizedName, applicantEmail: email } 
     });
   } catch (error: unknown) {
     console.error('[Server] startConversation error:', error);
@@ -118,15 +117,13 @@ export const sendMessage = async (req: Request, res: Response): Promise<void> =>
       senderId: senderId,
       message: sanitizedMessage,
       isRead: false
-    });
+    }).returning({ id: chatMessages.id });
 
-    // Update conversation's updated_at to bump it to the top of the list
-    // Use sql`now()` to avoid JS/MySQL date format mismatches
     await db.update(chatConversations)
-      .set({ updatedAt: sql`now()` })
+      .set({ updatedAt: sql`CURRENT_TIMESTAMP` })
       .where(eq(chatConversations.id, Number(conversationId)));
 
-    const insertedId = (result as ResultSetHeader).insertId;
+    const insertedId = result.id;
     const [newMessage] = await db.select().from(chatMessages).where(eq(chatMessages.id, insertedId));
 
     res.status(201).json({ success: true, message: newMessage });

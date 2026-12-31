@@ -7,7 +7,7 @@ import {
   NepotismRelationshipSchema,
   CheckNepotismSchema
 } from '../schemas/plantillaComplianceSchema.js';
-import { alias } from 'drizzle-orm/mysql-core';
+import { alias } from 'drizzle-orm/sqlite-core';
 import { ZodError } from 'zod';
 import { formatFullName } from '../utils/nameUtils.js';
 
@@ -196,12 +196,12 @@ export const createNepotismRelationship = async (req: Request, res: Response): P
       verifiedAt: new Date().toISOString(),
       notes: validatedData.notes || null,
       createdAt: new Date().toISOString()
-    });
+    }).returning({ id: nepotismRelationships.id });
 
     res.status(201).json({
       success: true,
       message: 'Nepotism relationship registered successfully',
-      id: result.insertId
+      id: result.id
     });
   } catch (error) {
 
@@ -421,13 +421,11 @@ export const deleteNepotismRelationship = async (req: Request, res: Response): P
   try {
     const { id } = req.params;
 
-    const [result] = await db.delete(nepotismRelationships).where(eq(nepotismRelationships.id, Number(id)));
+    const deleted = await db.delete(nepotismRelationships)
+      .where(eq(nepotismRelationships.id, Number(id)))
+      .returning({ id: nepotismRelationships.id });
 
-    // Drizzle doesn't return affectedRows easily in generic result unless configured
-    // But `delete` returns [ResultSetHeader] in mysql2
-    const affectedRows = ('affectedRows' in result ? (result as { affectedRows: number }).affectedRows : 0);
-
-    if (affectedRows === 0) {
+    if (deleted.length === 0) {
       res.status(404).json({
         success: false,
         message: 'Relationship not found'

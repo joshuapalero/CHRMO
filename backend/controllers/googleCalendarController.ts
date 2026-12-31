@@ -214,7 +214,8 @@ export const handleGoogleCallback = async (req: Request, res: Response): Promise
       refreshToken: tokens.refresh_token!,
       tokenExpiry: formattedExpiry,
       syncEnabled: true
-    }).onDuplicateKeyUpdate({
+    }).onConflictDoUpdate({
+      target: googleCalendarTokens.userId,
       set: {
         accessToken: tokens.access_token!,
         refreshToken: tokens.refresh_token!,
@@ -368,10 +369,10 @@ export const importFromGoogle = async (req: Request, res: Response): Promise<voi
           date: eventDate.toISOString().split('T')[0],
           time: eventDate.getHours(),
           description: eventDescription
-        });
+        }).returning({ id: events.id });
         
         await db.insert(syncedEvents).values({
-          localEventId: result.insertId,
+          localEventId: result.id,
           googleEventId: gEvent.id!
         });
         imported++;

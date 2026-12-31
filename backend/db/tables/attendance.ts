@@ -1,113 +1,103 @@
-import { mysqlTable, varchar, int, date, timestamp, decimal, mysqlEnum, datetime, unique, primaryKey, text, index, time, boolean } from 'drizzle-orm/mysql-core';
+import { sqliteTable, text, integer, unique, index } from 'drizzle-orm/sqlite-core';
 import { sql } from 'drizzle-orm';
 
-export const attendanceLogs = mysqlTable("attendance_logs", {
-	id: int("id").autoincrement().notNull(),
-	employeeId: varchar("employee_id", { length: 50 }).notNull(),
-	scanTime: datetime("scan_time", { mode: 'string'}).notNull(),
-	type: mysqlEnum("type", ['IN','OUT']).notNull(),
-	source: varchar("source", { length: 50 }).default('MANUAL'),
-	createdAt: timestamp("created_at", { mode: 'string' }).defaultNow(),
+export const attendanceLogs = sqliteTable("attendance_logs", {
+	id: integer("id").primaryKey({ autoIncrement: true }),
+	employeeId: text("employee_id").notNull(),
+	scanTime: text("scan_time").notNull(),
+	type: text("type", { enum: ['IN', 'OUT'] }).notNull(),
+	source: text("source").default('MANUAL'),
+	createdAt: text("created_at").default(sql`(CURRENT_TIMESTAMP)`),
 },
 (table) => [
-	primaryKey({ columns: [table.id], name: "attendance_logs_id"}),
-	unique("unique_log").on(table.employeeId, table.scanTime, table.type),
+	unique("unique_attendance_log").on(table.employeeId, table.scanTime, table.type),
 ]);
 
-export const dailyTimeRecords = mysqlTable("daily_time_records", {
-	id: int("id").autoincrement().notNull(),
-	employeeId: varchar("employee_id", { length: 50 }).notNull(),
-	date: date("date", { mode: 'string' }).notNull(),
-	timeIn: datetime("time_in", { mode: 'string'}),
-	timeOut: datetime("time_out", { mode: 'string'}),
-	lateMinutes: int("late_minutes").default(0),
-	undertimeMinutes: int("undertime_minutes").default(0),
-	overtimeMinutes: int("overtime_minutes").default(0),
-	status: varchar("status", { length: 50 }).default('Present'),
-	createdAt: timestamp("created_at", { mode: 'string' }).defaultNow(),
-	updatedAt: timestamp("updated_at", { mode: 'string' }).defaultNow().onUpdateNow(),
+export const dailyTimeRecords = sqliteTable("daily_time_records", {
+	id: integer("id").primaryKey({ autoIncrement: true }),
+	employeeId: text("employee_id").notNull(),
+	date: text("date").notNull(),
+	timeIn: text("time_in"),
+	timeOut: text("time_out"),
+	lateMinutes: integer("late_minutes").default(0),
+	undertimeMinutes: integer("undertime_minutes").default(0),
+	overtimeMinutes: integer("overtime_minutes").default(0),
+	status: text("status").default('Present'),
+	createdAt: text("created_at").default(sql`(CURRENT_TIMESTAMP)`),
+	updatedAt: text("updated_at").default(sql`(CURRENT_TIMESTAMP)`),
 },
 (table) => [
-	primaryKey({ columns: [table.id], name: "daily_time_records_id"}),
 	unique("unique_dtr").on(table.employeeId, table.date),
 ]);
 
-export const dtrCorrections = mysqlTable("dtr_corrections", {
-	id: int("id").autoincrement().notNull(),
-	employeeId: varchar("employee_id", { length: 50 }).notNull(),
-	dateTime: date("date_time", { mode: 'string' }).notNull(),
-	originalTimeIn: datetime("original_time_in", { mode: 'string'}),
-	originalTimeOut: datetime("original_time_out", { mode: 'string'}),
-	correctedTimeIn: datetime("corrected_time_in", { mode: 'string'}),
-	correctedTimeOut: datetime("corrected_time_out", { mode: 'string'}),
+export const dtrCorrections = sqliteTable("dtr_corrections", {
+	id: integer("id").primaryKey({ autoIncrement: true }),
+	employeeId: text("employee_id").notNull(),
+	dateTime: text("date_time").notNull(),
+	originalTimeIn: text("original_time_in"),
+	originalTimeOut: text("original_time_out"),
+	correctedTimeIn: text("corrected_time_in"),
+	correctedTimeOut: text("corrected_time_out"),
 	reason: text("reason"),
-	status: mysqlEnum("status", ['Pending','Approved','Rejected']).default('Pending'),
+	status: text("status", { enum: ['Pending', 'Approved', 'Rejected'] }).default('Pending'),
 	rejectionReason: text("rejection_reason"),
-	approvedBy: varchar("approved_by", { length: 50 }),
-	createdAt: timestamp("created_at", { mode: 'string' }).defaultNow(),
-	updatedAt: timestamp("updated_at", { mode: 'string' }).defaultNow().onUpdateNow(),
+	approvedBy: text("approved_by"),
+	createdAt: text("created_at").default(sql`(CURRENT_TIMESTAMP)`),
+	updatedAt: text("updated_at").default(sql`(CURRENT_TIMESTAMP)`),
+});
+
+export const schedules = sqliteTable("schedules", {
+	id: integer("id").primaryKey({ autoIncrement: true }),
+	employeeId: text("employee_id").notNull(),
+	scheduleTitle: text("schedule_title").default('Regular Schedule'),
+	startDate: text("start_date"),
+	endDate: text("end_date"),
+	dayOfWeek: text("day_of_week").notNull(),
+	startTime: text("start_time").notNull(),
+	endTime: text("end_time").notNull(),
+	repeatPattern: text("repeat_pattern").default('Weekly'),
+	isRestDay: integer("is_rest_day", { mode: 'boolean' }).default(false),
+	isSpecial: integer("is_special", { mode: 'boolean' }).default(false),
+	createdAt: text("created_at").default(sql`(CURRENT_TIMESTAMP)`),
+	updatedAt: text("updated_at").default(sql`(CURRENT_TIMESTAMP)`),
 },
 (table) => [
-	primaryKey({ columns: [table.id], name: "dtr_corrections_id"}),
+	index("idx_schedules_employee_day").on(table.employeeId, table.dayOfWeek),
 ]);
 
-export const schedules = mysqlTable("schedules", {
-	id: int("id").autoincrement().notNull(),
-	employeeId: varchar("employee_id", { length: 50 }).notNull(),
-	scheduleTitle: varchar("schedule_title", { length: 255 }).default('Regular Schedule'),
-	startDate: date("start_date", { mode: 'string' }),
-	endDate: date("end_date", { mode: 'string' }),
-	dayOfWeek: varchar("day_of_week", { length: 20 }).notNull(),
-	startTime: time("start_time").notNull(),
-	endTime: time("end_time").notNull(),
-	repeatPattern: varchar("repeat_pattern", { length: 50 }).default('Weekly'),
-	isRestDay: boolean("is_rest_day").default(false),
-	isSpecial: boolean("is_special").default(false),
-	createdAt: timestamp("created_at", { mode: 'string' }).defaultNow(),
-	updatedAt: timestamp("updated_at", { mode: 'string' }).defaultNow().onUpdateNow(),
+export const tardinessSummary = sqliteTable("tardiness_summary", {
+	id: integer("id").primaryKey({ autoIncrement: true }),
+	employeeId: text("employee_id").notNull(),
+	year: integer("year").notNull(),
+	month: integer("month").notNull(),
+	totalLateMinutes: integer("total_late_minutes").default(0),
+	totalUndertimeMinutes: integer("total_undertime_minutes").default(0),
+	totalLateCount: integer("total_late_count").default(0),
+	totalUndertimeCount: integer("total_undertime_count").default(0),
+	totalAbsenceCount: integer("total_absence_count").default(0),
+	totalMinutes: integer("total_minutes").generatedAlwaysAs(sql`("total_late_minutes" + "total_undertime_minutes")`, { mode: "stored" }),
+	daysEquivalent: text("days_equivalent").default('0.000'),
+	deductedFromVl: text("deducted_from_vl").default('0.000'),
+	chargedAsLwop: text("charged_as_lwop").default('0.000'),
+	processedAt: text("processed_at"),
+	processedBy: text("processed_by"),
+	createdAt: text("created_at").default(sql`(CURRENT_TIMESTAMP)`),
+	updatedAt: text("updated_at").default(sql`(CURRENT_TIMESTAMP)`),
 },
 (table) => [
-	primaryKey({ columns: [table.id], name: "schedules_id"}),
-	index("idx_employee_day").on(table.employeeId, table.dayOfWeek),
-]);
-
-export const tardinessSummary = mysqlTable("tardiness_summary", {
-	id: int("id").autoincrement().notNull(),
-	employeeId: varchar("employee_id", { length: 50 }).notNull(),
-	year: int("year").notNull(),
-	month: int("month").notNull(),
-	totalLateMinutes: int("total_late_minutes").default(0),
-	totalUndertimeMinutes: int("total_undertime_minutes").default(0),
-	totalLateCount: int("total_late_count").default(0),
-	totalUndertimeCount: int("total_undertime_count").default(0),
-	totalAbsenceCount: int("total_absence_count").default(0),
-	totalMinutes: int("total_minutes").generatedAlwaysAs(sql`(\`total_late_minutes\` + \`total_undertime_minutes\`)`, { mode: "stored" }),
-	daysEquivalent: decimal("days_equivalent", { precision: 5, scale: 3 }).default('0.000'),
-	deductedFromVl: decimal("deducted_from_vl", { precision: 5, scale: 3 }).default('0.000'),
-	chargedAsLwop: decimal("charged_as_lwop", { precision: 5, scale: 3 }).default('0.000'),
-	processedAt: timestamp("processed_at", { mode: 'string' }),
-	processedBy: varchar("processed_by", { length: 50 }),
-	createdAt: timestamp("created_at", { mode: 'string' }).defaultNow(),
-	updatedAt: timestamp("updated_at", { mode: 'string' }).defaultNow().onUpdateNow(),
-},
-(table) => [
-	index("idx_employee").on(table.employeeId),
-	primaryKey({ columns: [table.id], name: "tardiness_summary_id"}),
+	index("idx_tardiness_summary_employee").on(table.employeeId),
 	unique("unique_tardiness").on(table.employeeId, table.year, table.month),
 ]);
 
-export const shiftTemplates = mysqlTable("shift_templates", {
-	id: int("id").autoincrement().notNull(),
-	name: varchar("name", { length: 100 }).notNull(),
-	startTime: time("start_time").notNull(),
-	endTime: time("end_time").notNull(),
+export const shiftTemplates = sqliteTable("shift_templates", {
+	id: integer("id").primaryKey({ autoIncrement: true }),
+	name: text("name").notNull(),
+	startTime: text("start_time").notNull(),
+	endTime: text("end_time").notNull(),
 	description: text("description"),
-	departmentId: int("department_id"),
-	isDefault: boolean("is_default").default(false),
-	workingDays: text("working_days"), // Comma-separated: "Monday,Tuesday,Wednesday,Thursday,Friday"
-	createdAt: timestamp("created_at", { mode: 'string' }).defaultNow(),
-	updatedAt: timestamp("updated_at", { mode: 'string' }).defaultNow().onUpdateNow(),
-},
-(table) => [
-	primaryKey({ columns: [table.id], name: "shift_templates_id"}),
-]);
+	departmentId: integer("department_id"),
+	isDefault: integer("is_default", { mode: 'boolean' }).default(false),
+	workingDays: text("working_days"),
+	createdAt: text("created_at").default(sql`(CURRENT_TIMESTAMP)`),
+	updatedAt: text("updated_at").default(sql`(CURRENT_TIMESTAMP)`),
+});

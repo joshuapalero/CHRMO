@@ -46,6 +46,7 @@ import complianceRoutes from './routes/complianceRoutes.js';
 import devRoutes from './routes/devRoutes.js';
 import commonRoutes from './routes/commonRoutes.js';
 import { waitForDatabase, runMigrations, closeDatabase } from './db/index.js';
+import { bootstrapDatabase } from './db/bootstrap.js';
 import { namingMiddleware } from './middleware/namingMiddleware.js';
 
 
@@ -78,6 +79,9 @@ const startServices = async () => {
     } catch (__err) {
         // Errors are already handled/logged in runMigrations()
     }
+
+    // Ensure baseline HR department, setup positions, shift template, and default admin exist
+    await bootstrapDatabase();
 
     console.warn('Initializing jobs and services...');
     initCronJobs();

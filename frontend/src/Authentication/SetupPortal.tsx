@@ -108,15 +108,20 @@ export default function SetupPortal() {
 
     try {
       setLoading(true);
-      const res = await api.post<{ success: boolean; message?: string }>("/auth/setup-portal", {
+      const res = await api.post<{ success: boolean; message?: string; data?: { autoVerified?: boolean } }>("/auth/setup-portal", {
         ...formData,
         departmentId: departmentId
       });
 
       if (res.data.success) {
-        toast.success(res.data.message || "Account created! Please check your email.");
-        setVerificationEmail(formData.email);
-        setIsVerifyModalOpen(true);
+        if (res.data.data?.autoVerified) {
+          toast.success(res.data.message || "Account created! You can now log in.");
+          navigate("/login");
+        } else {
+          toast.success(res.data.message || "Account created! Please check your email.");
+          setVerificationEmail(formData.email);
+          setIsVerifyModalOpen(true);
+        }
       }
     } catch (err) {
       let message = "Failed to initialize account.";

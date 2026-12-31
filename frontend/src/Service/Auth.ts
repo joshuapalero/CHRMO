@@ -19,7 +19,7 @@ import { User } from '@/types';
 // but for Auth actions, strict schema is best.
 
 export const findHiredApplicant = async (firstName: string, lastName: string) => {
-  const response = await api.get(`/auth/hired-applicant-search`, {
+  const response = await api.get(`/auth/find-hired-applicant`, {
     params: { firstName, lastName }
   });
   return response.data;
@@ -37,7 +37,7 @@ export const register = (data: RegisterInput | FormData, mode?: string): Promise
 
 export const login = (data: LoginInput) => api.post("/auth/login", data);
 
-export const googleLogin = (credential: string) => api.post("/auth/google", { credential });
+export const googleLogin = (credential: string) => api.post("/auth/google-login", { credential });
 
 export const logout = () => api.post("/auth/logout");
 
@@ -85,8 +85,10 @@ export const resendTwoFactorOTP = async (data: ResendOTPInput) => {
     return response.data;
 };
 
-export const updateProfile = async (formData: FormData) => {
-    const response = await api.post("/auth/profile", formData, {
+export const updateProfile = async (formData: FormData, id?: number | string) => {
+    const targetId = id ?? formData.get('id');
+    const url = targetId ? `/auth/profile/${targetId}` : '/auth/profile';
+    const response = await api.put(url, formData, {
         headers: { "Content-Type": "multipart/form-data" }
     });
     return response.data;

@@ -5,71 +5,130 @@ import crypto from 'crypto';
 dotenv.config();
 
 /**
- * Shared Email Transporter
- * 100% Secure — Uses environment variables for credentials.
- * Reused across the application to prevent connection overhead.
+ * Shared Gmail SMTP Transporter (used when EMAIL_USER + EMAIL_PASS are configured)
  */
 const transporter = nodemailer.createTransport({
-  host: 'smtp.gmail.com',
-  port: 465,
-  secure: true, // Use SSL/TLS
+  host: process.env.SMTP_HOST || 'smtp.gmail.com',
+  port: Number(process.env.SMTP_PORT || 465),
+  secure: Number(process.env.SMTP_PORT || 465) === 465,
   auth: {
     user: process.env.EMAIL_USER,
-    pass: process.env.EMAIL_PASS
+    pass: process.env.EMAIL_PASS,
   },
-  pool: true, // Use a connection pool for efficiency
+  pool: true,
   maxConnections: 5,
-  maxMessages: 100
+  maxMessages: 100,
 });
 
 /**
- * Sanitize email content to prevent injection
+ * Sanitize email header values to prevent header injection
  */
 const sanitizeEmailHeader = (header: string): string => {
-  return header.replace(/[\r\n]/g, ''); // Prevent header injection
+  return header.replace(/[\r\n]/g, '');
 };
 
 /**
- * Send an email securely
- * @param to - Recipient email (Sanitized)
- * @param subject - Subject line (Sanitized)
- * @param html - HTML body content
- * @param attachments - Optional attachments array
+ * Send email via Resend REST API (when RESEND_API_KEY is configured)
+ */
+const sendViaResend = async (
+  to: string,
+  subject: string,
+  html: string,
+  attachments: nodemailer.SendMailOptions['attachments'] = []
+): Promise<boolean> => {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) return false;
+
+  const from = process.env.RESEND_FROM || process.env.EMAIL_FROM || 'CHRMO System <onboarding@resend.dev>';
+  const payload: Record<string, unknown> = {
+    from,
+    to: [to],
+    subject,
+    html,
+  };
+
+  if (attachments && attachments.length > 0) {
+    payload.attachments = attachments
+      .filter((a) => a && a.filename && a.content)
+      .map((a) => ({
+        filename: a.filename,
+        content: Buffer.isBuffer(a.content)
+          ? a.content.toString('base64')
+          : typeof a.content === 'string'
+            ? Buffer.from(a.content).toString('base64')
+            : undefined,
+      }));
+  }
+
+  const response = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(payload),
+  });
+
+  if (!response.ok) {
+    const errText = await response.text();
+    throw new Error(`Resend API error (${response.status}): ${errText}`);
+  }
+
+  const data = (await response.json()) as { id?: string };
+  console.warn(`[EMAIL] Sent via Resend to ${to} (id: ${data.id || 'ok'})`);
+  return true;
+};
+
+/**
+ * Send an email securely using Resend (preferred when RESEND_API_KEY is set)
+ * with automatic fallback to Gmail SMTP (when EMAIL_USER + EMAIL_PASS are set).
  */
 export const sendEmail = async (
-  to: string, 
-  subject: string, 
-  html: string, 
+  to: string,
+  subject: string,
+  html: string,
   attachments: nodemailer.SendMailOptions['attachments'] = []
 ): Promise<void> => {
-  try {
-    console.warn(`[EMAIL DEBUG] Initiating sendEmail to: ${to}, Subject: ${subject}`);
-    if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
-      console.error('[EMAIL ERROR] EMAIL_USER or EMAIL_PASS missing from environment variables!');
-      throw new Error('Email configuration missing in .env');
+  const safeTo = sanitizeEmailHeader(to);
+  const safeSubject = sanitizeEmailHeader(subject);
+  const errors: string[] = [];
+
+  // 1. Try Resend first if configured
+  if (process.env.RESEND_API_KEY) {
+    try {
+      const sent = await sendViaResend(safeTo, safeSubject, html, attachments);
+      if (sent) return;
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : String(err);
+      console.error(`[EMAIL] Resend delivery failed for ${safeTo}:`, msg);
+      errors.push(`Resend: ${msg}`);
     }
-
-    const safeTo = sanitizeEmailHeader(to);
-    const safeSubject = sanitizeEmailHeader(subject);
-
-    console.warn(`[EMAIL DEBUG] Using Transporter: ${process.env.EMAIL_USER}`);
-
-    const result = await transporter.sendMail({
-      from: `"NEBR System" <${process.env.EMAIL_USER}>`,
-      to: safeTo,
-      subject: safeSubject,
-      html,
-      attachments: attachments as nodemailer.SendMailOptions['attachments']
-    });
-    
-    console.warn(`[EMAIL DEBUG] Email sent successfully to ${to}. MessageId: ${result.messageId}`);
-  } catch (error: unknown) {
-    const msg = error instanceof Error ? error.message : String(error);
-    const stack = error instanceof Error ? error.stack : 'No stack trace';
-    console.error(`[EMAIL ERROR] CRITICAL FAILURE sending to ${to}:`, msg);
-    console.error(`[EMAIL ERROR] Stack Trace:`, stack);
-    throw error;
   }
+
+  // 2. Try Gmail / SMTP if configured
+  if (process.env.EMAIL_USER && process.env.EMAIL_PASS) {
+    try {
+      const from = process.env.EMAIL_FROM || `"CHRMO System" <${process.env.EMAIL_USER}>`;
+      const result = await transporter.sendMail({
+        from,
+        to: safeTo,
+        subject: safeSubject,
+        html,
+        attachments: attachments as nodemailer.SendMailOptions['attachments'],
+      });
+      console.warn(`[EMAIL] Sent via SMTP to ${safeTo} (MessageId: ${result.messageId})`);
+      return;
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : String(err);
+      console.error(`[EMAIL] SMTP delivery failed for ${safeTo}:`, msg);
+      errors.push(`SMTP: ${msg}`);
+    }
+  }
+
+  const combined = errors.length > 0
+    ? errors.join(' | ')
+    : 'No email provider configured (set RESEND_API_KEY or EMAIL_USER + EMAIL_PASS)';
+  throw new Error(combined);
 };
 
 /**
@@ -78,8 +137,8 @@ export const sendEmail = async (
 export const maskEmail = (email: string): string => {
   const [user, domain] = email.split('@');
   if (!user || !domain) return email;
-  const maskedUser = user.length > 2 
-    ? user.substring(0, 2) + '*'.repeat(user.length - 2) 
+  const maskedUser = user.length > 2
+    ? user.substring(0, 2) + '*'.repeat(user.length - 2)
     : user + '*';
   return `${maskedUser}@${domain}`;
 };
@@ -92,31 +151,36 @@ export const generateOTP = (): string => {
 };
 
 /**
- * Send OTP email using the secure shared transporter
+ * Send OTP email using Resend / Gmail SMTP.
+ * In non-production, always logs the OTP if delivery fails so local dev is never locked out.
  */
 export const sendOTPEmail = async (
   email: string,
   firstName: string,
   otp: string,
-  subjectLine: string = 'Verification Code',
-  bodyPrefix: string = 'Please use the code below to verify your account:'
+  subject: string,
+  bodyMessage: string
 ): Promise<void> => {
   const html = `
-    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto; padding: 20px; border: 1px solid #ddd; border-radius: 10px;">
-      <h2 style="color: #333; text-align: center;">CHRMO Mey Portal Verification</h2>
-      <p>Hello <strong>${firstName}</strong>,</p>
-      <p>${bodyPrefix}</p>
-      <div style="background-color: #f4f4f4; padding: 20px; text-align: center; border-radius: 5px; margin: 25px 0;">
-        <span style="font-size: 32px; font-weight: bold; letter-spacing: 5px; color: #000;">${otp}</span>
+    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 12px;">
+      <h2 style="color: #0f172a; margin-bottom: 12px;">${subject}</h2>
+      <p style="color: #334155;">Hello ${firstName || 'User'},</p>
+      <p style="color: #334155;">${bodyMessage}</p>
+      <div style="margin: 24px 0; padding: 16px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; text-align: center;">
+        <span style="font-size: 28px; font-weight: bold; letter-spacing: 6px; color: #0f172a;">${otp}</span>
       </div>
-      <p style="font-size: 14px; color: #666;">This code will expire in 10 minutes. If you did not request this, please ignore this email.</p>
-      <div style="border-top: 1px solid #eee; padding-top: 20px; font-size: 12px; color: #999; text-align: center;">
-        &copy; ${new Date().getFullYear()} Local Government of Meycauayan - CHRMO Mey Portal
-      </div>
+      <p style="color: #64748b; font-size: 12px;">This code expires in 10 minutes. If you did not request this, you can safely ignore this email.</p>
     </div>
   `;
-  
-  await sendEmail(email, subjectLine, html);
+
+  try {
+    await sendEmail(email, subject, html);
+  } catch (err: unknown) {
+    if (process.env.NODE_ENV !== 'production') {
+      console.warn(`[AUTH DEV OTP] Email delivery unavailable — OTP for ${email}: ${otp}`);
+    }
+    throw err;
+  }
 };
 
 export default transporter;

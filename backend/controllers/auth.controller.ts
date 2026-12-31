@@ -332,7 +332,7 @@ export const googleLogin: AsyncHandler = async (req, res, next) => {
     const otp = generateOTP();
 
     await db.update(authentication)
-      .set({ twoFactorOtp: otp, twoFactorOtpExpires: sql`DATE_ADD(NOW(), INTERVAL 10 MINUTE)` })
+      .set({ twoFactorOtp: otp, twoFactorOtpExpires: sql`datetime('now', '+10 minutes')` })
       .where(eq(authentication.id, user.id));
 
     try {
@@ -340,8 +340,10 @@ export const googleLogin: AsyncHandler = async (req, res, next) => {
     } catch (err: unknown) { 
       const message = err instanceof Error ? err.message : String(err);
       console.error('[AUTH] Google OTP send failed:', message);
-      res.status(500).json({ success: false, message: 'Failed to send verification code.' });
-      return;
+      if (process.env.NODE_ENV === 'production') {
+        res.status(500).json({ success: false, message: 'Failed to send verification code.' });
+        return;
+      }
     }
 
     res.status(200).json({
@@ -472,7 +474,7 @@ export const forgotPassword: AsyncHandler = async (req, res, next) => {
     await db.update(authentication)
       .set({
         resetPasswordToken: otp, // We reuse this field to store the OTP
-        resetPasswordExpires: sql`DATE_ADD(NOW(), INTERVAL 10 MINUTE)`
+        resetPasswordExpires: sql`datetime('now', '+10 minutes')`
       })
       .where(eq(authentication.id, user.id));
 
@@ -534,7 +536,7 @@ export const resetPassword: AsyncHandler = async (req, res, next) => {
 
     // Verify OTP and Expiration using database time
     const [dbCheck] = await db.select({
-        isExpired: sql<boolean>`${authentication.resetPasswordExpires} < NOW()`,
+        isExpired: sql<boolean>`${authentication.resetPasswordExpires} < datetime('now')`,
         isValidToken: sql<boolean>`${authentication.resetPasswordToken} = ${otp}`
     })
     .from(authentication)
@@ -582,15 +584,15 @@ export const getMe: AuthenticatedHandler = async (req, res, next) => {
     const [userData] = await db.select({
       ...getTableColumns(authentication),
       duties: sql<string>`COALESCE(
-        (SELECT schedule_title FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= CURDATE()) AND (end_date IS NULL OR end_date >= CURDATE()) ORDER BY updated_at DESC LIMIT 1),
-        (SELECT schedule_title FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= CURDATE()) ORDER BY start_date DESC LIMIT 1),
+        (SELECT schedule_title FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= date('now')) AND (end_date IS NULL OR end_date >= date('now')) ORDER BY updated_at DESC LIMIT 1),
+        (SELECT schedule_title FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= date('now')) ORDER BY start_date DESC LIMIT 1),
         (SELECT name FROM shift_templates WHERE is_default = 1 LIMIT 1),
         'Standard Shift'
       )`,
       shift: sql<string>`COALESCE(
-        (SELECT CONCAT(TIME_FORMAT(start_time, '%h:%i %p'), ' - ', TIME_FORMAT(end_time, '%h:%i %p')) FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= CURDATE()) AND (end_date IS NULL OR end_date >= CURDATE()) ORDER BY updated_at DESC LIMIT 1),
-        (SELECT CONCAT(TIME_FORMAT(start_time, '%h:%i %p'), ' - ', TIME_FORMAT(end_time, '%h:%i %p')) FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= CURDATE()) ORDER BY start_date DESC LIMIT 1),
-        (SELECT CONCAT(TIME_FORMAT(start_time, '%h:%i %p'), ' - ', TIME_FORMAT(end_time, '%h:%i %p')) FROM shift_templates WHERE is_default = 1 LIMIT 1),
+        (SELECT (start_time || ' - ' || end_time) FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= date('now')) AND (end_date IS NULL OR end_date >= date('now')) ORDER BY updated_at DESC LIMIT 1),
+        (SELECT (start_time || ' - ' || end_time) FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= date('now')) ORDER BY start_date DESC LIMIT 1),
+        (SELECT (start_time || ' - ' || end_time) FROM shift_templates WHERE is_default = 1 LIMIT 1),
         '08:00 AM - 05:00 PM'
       )`
     })
@@ -720,22 +722,23 @@ export const login: AsyncHandler = async (req, res, next) => {
       
       if (newAttempts >= 5) {
           const lockTime = new Date(Date.now() + 30 * 60 * 1000); // 30 mins lock
-          updateData.lockUntil = lockTime.toISOString();
+          updateData.lockUntil = lockTime.toISOString().slice(0, 19).replace('T', ' ');
           
           // Send security alert
           try {
-              const mailOptions = {
-                  from: process.env.EMAIL_USER,
-                  to: user.email,
-                  subject: 'Security Alert: Account Locked',
-                  text: `Your account has been temporarily locked for 30 minutes due to 5 consecutive failed login attempts. If this wasn't you, please reset your password immediately.`
-              };
-              await transporter.sendMail(mailOptions);
+              await sendEmail(
+                  user.email,
+                  'Security Alert: Account Locked',
+                  `<p>Your account has been temporarily locked for 30 minutes due to 5 consecutive failed login attempts. If this wasn't you, please reset your password immediately.</p>`
+              );
           } catch (_e) {
-      /* empty */
-
+              /* non-blocking */
           }
       }
+
+      await db.update(authentication)
+        .set(updateData)
+        .where(eq(authentication.id, user.id));
 
       const message = newAttempts >= 5 
         ? 'too many failed attempts. your account has been locked for 30 minutes.'
@@ -758,14 +761,16 @@ export const login: AsyncHandler = async (req, res, next) => {
       const otp = generateOTP();
 
       await db.update(authentication)
-        .set({ twoFactorOtp: otp, twoFactorOtpExpires: sql`DATE_ADD(NOW(), INTERVAL 10 MINUTE)` })
+        .set({ twoFactorOtp: otp, twoFactorOtpExpires: sql`datetime('now', '+10 minutes')` })
         .where(eq(authentication.id, user.id));
 
       try {
         await sendOTPEmail(user.email, user.firstName, otp, 'Your Login OTP', 'Your One-Time Password (OTP) for login is:');
       } catch (err: unknown) { 
-        next(err);
-        return;
+        if (process.env.NODE_ENV === 'production') {
+          next(err);
+          return;
+        }
       }
 
       res.status(200).json({
@@ -789,7 +794,7 @@ export const login: AsyncHandler = async (req, res, next) => {
     const token = jwt.sign(
       { 
         id: Number(user.id), 
-        employeeId: String(user.employeeId),
+        employeeId: user.employeeId || '',
         role: String(user.role)
       },
       jwtSecret,
@@ -809,15 +814,15 @@ export const login: AsyncHandler = async (req, res, next) => {
     try {
       const [userSchedule] = await db.select({
         duties: sql<string>`COALESCE(
-          (SELECT schedule_title FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= CURDATE()) AND (end_date IS NULL OR end_date >= CURDATE()) ORDER BY updated_at DESC LIMIT 1),
-          (SELECT schedule_title FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= CURDATE()) ORDER BY start_date DESC LIMIT 1),
+          (SELECT schedule_title FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= date('now')) AND (end_date IS NULL OR end_date >= date('now')) ORDER BY updated_at DESC LIMIT 1),
+          (SELECT schedule_title FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= date('now')) ORDER BY start_date DESC LIMIT 1),
           (SELECT name FROM shift_templates WHERE is_default = 1 LIMIT 1),
           'Standard Shift'
         )`,
         shift: sql<string>`COALESCE(
-          (SELECT CONCAT(TIME_FORMAT(start_time, '%h:%i %p'), ' - ', TIME_FORMAT(end_time, '%h:%i %p')) FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= CURDATE()) AND (end_date IS NULL OR end_date >= CURDATE()) ORDER BY updated_at DESC LIMIT 1),
-          (SELECT CONCAT(TIME_FORMAT(start_time, '%h:%i %p'), ' - ', TIME_FORMAT(end_time, '%h:%i %p')) FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= CURDATE()) ORDER BY start_date DESC LIMIT 1),
-          (SELECT CONCAT(TIME_FORMAT(start_time, '%h:%i %p'), ' - ', TIME_FORMAT(end_time, '%h:%i %p')) FROM shift_templates WHERE is_default = 1 LIMIT 1),
+          (SELECT (start_time || ' - ' || end_time) FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= date('now')) AND (end_date IS NULL OR end_date >= date('now')) ORDER BY updated_at DESC LIMIT 1),
+          (SELECT (start_time || ' - ' || end_time) FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= date('now')) ORDER BY start_date DESC LIMIT 1),
+          (SELECT (start_time || ' - ' || end_time) FROM shift_templates WHERE is_default = 1 LIMIT 1),
           '08:00 AM - 05:00 PM'
         )`
       }).from(authentication).where(eq(authentication.id, user.id));
@@ -870,7 +875,7 @@ export const verifyTwoFactorOTP: AsyncHandler = async (req, res, next) => {
 
     // Verify OTP and Expiration using database time
     const [dbCheck] = await db.select({
-        isExpired: sql<boolean>`${authentication.twoFactorOtpExpires} < NOW()`,
+        isExpired: sql<boolean>`${authentication.twoFactorOtpExpires} < datetime('now')`,
         isValidToken: sql<boolean>`${authentication.twoFactorOtp} = ${otp}`
     })
     .from(authentication)
@@ -981,7 +986,7 @@ export const resendTwoFactorOTP: AsyncHandler = async (req, res, next) => {
     const otp = generateOTP();
 
     await db.update(authentication)
-      .set({ twoFactorOtp: otp, twoFactorOtpExpires: sql`DATE_ADD(NOW(), INTERVAL 10 MINUTE)` })
+      .set({ twoFactorOtp: otp, twoFactorOtpExpires: sql`datetime('now', '+10 minutes')` })
       .where(eq(authentication.id, user.id));
 
     await sendOTPEmail(user.email, user.firstName, otp, 'New Login OTP', 'You requested a new One-Time Password (OTP) for login:');
@@ -1008,15 +1013,15 @@ export const getUsers: AsyncHandler = async (_req, res, next) => {
       avatarUrl: authentication.avatarUrl,
       twoFactorEnabled: authentication.twoFactorEnabled,
       duties: sql<string>`COALESCE(
-        (SELECT schedule_title FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= CURDATE()) AND (end_date IS NULL OR end_date >= CURDATE()) ORDER BY updated_at DESC LIMIT 1),
-        (SELECT schedule_title FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= CURDATE()) ORDER BY start_date DESC LIMIT 1),
+        (SELECT schedule_title FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= date('now')) AND (end_date IS NULL OR end_date >= date('now')) ORDER BY updated_at DESC LIMIT 1),
+        (SELECT schedule_title FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= date('now')) ORDER BY start_date DESC LIMIT 1),
         (SELECT name FROM shift_templates WHERE is_default = 1 LIMIT 1),
         'Standard Shift'
       )`,
       shift: sql<string>`COALESCE(
-        (SELECT CONCAT(TIME_FORMAT(start_time, '%h:%i %p'), ' - ', TIME_FORMAT(end_time, '%h:%i %p')) FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= CURDATE()) AND (end_date IS NULL OR end_date >= CURDATE()) ORDER BY updated_at DESC LIMIT 1),
-        (SELECT CONCAT(TIME_FORMAT(start_time, '%h:%i %p'), ' - ', TIME_FORMAT(end_time, '%h:%i %p')) FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= CURDATE()) ORDER BY start_date DESC LIMIT 1),
-        (SELECT CONCAT(TIME_FORMAT(start_time, '%h:%i %p'), ' - ', TIME_FORMAT(end_time, '%h:%i %p')) FROM shift_templates WHERE is_default = 1 LIMIT 1),
+        (SELECT (start_time || ' - ' || end_time) FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= date('now')) AND (end_date IS NULL OR end_date >= date('now')) ORDER BY updated_at DESC LIMIT 1),
+        (SELECT (start_time || ' - ' || end_time) FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= date('now')) ORDER BY start_date DESC LIMIT 1),
+        (SELECT (start_time || ' - ' || end_time) FROM shift_templates WHERE is_default = 1 LIMIT 1),
         '08:00 AM - 05:00 PM'
       )`
     })
@@ -1064,15 +1069,15 @@ export const getUserById: AuthenticatedHandler = async (req, res, next) => {
       lastPromotionDate: pdsHrDetails.lastPromotionDate,
       managerId: pdsHrDetails.managerId,
       duties: sql<string>`COALESCE(
-        (SELECT schedule_title FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= CURDATE()) AND (end_date IS NULL OR end_date >= CURDATE()) ORDER BY updated_at DESC LIMIT 1),
-        (SELECT schedule_title FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= CURDATE()) ORDER BY start_date DESC LIMIT 1),
+        (SELECT schedule_title FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= date('now')) AND (end_date IS NULL OR end_date >= date('now')) ORDER BY updated_at DESC LIMIT 1),
+        (SELECT schedule_title FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= date('now')) ORDER BY start_date DESC LIMIT 1),
         (SELECT name FROM shift_templates WHERE is_default = 1 LIMIT 1),
         'Standard Shift'
       )`,
       shift: sql<string>`COALESCE(
-        (SELECT CONCAT(TIME_FORMAT(start_time, '%h:%i %p'), ' - ', TIME_FORMAT(end_time, '%h:%i %p')) FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= CURDATE()) AND (end_date IS NULL OR end_date >= CURDATE()) ORDER BY updated_at DESC LIMIT 1),
-        (SELECT CONCAT(TIME_FORMAT(start_time, '%h:%i %p'), ' - ', TIME_FORMAT(end_time, '%h:%i %p')) FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= CURDATE()) ORDER BY start_date DESC LIMIT 1),
-        (SELECT CONCAT(TIME_FORMAT(start_time, '%h:%i %p'), ' - ', TIME_FORMAT(end_time, '%h:%i %p')) FROM shift_templates WHERE is_default = 1 LIMIT 1),
+        (SELECT (start_time || ' - ' || end_time) FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= date('now')) AND (end_date IS NULL OR end_date >= date('now')) ORDER BY updated_at DESC LIMIT 1),
+        (SELECT (start_time || ' - ' || end_time) FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= date('now')) ORDER BY start_date DESC LIMIT 1),
+        (SELECT (start_time || ' - ' || end_time) FROM shift_templates WHERE is_default = 1 LIMIT 1),
         '08:00 AM - 05:00 PM'
       )`
     })
@@ -1273,15 +1278,15 @@ export const updateProfile: AuthenticatedHandler = async (req, res, next) => {
         jobTitle: pdsHrDetails.jobTitle,
         employmentStatus: pdsHrDetails.employmentStatus,
         duties: sql<string>`COALESCE(
-          (SELECT schedule_title FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= CURDATE()) AND (end_date IS NULL OR end_date >= CURDATE()) ORDER BY updated_at DESC LIMIT 1),
-          (SELECT schedule_title FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= CURDATE()) ORDER BY start_date DESC LIMIT 1),
+          (SELECT schedule_title FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= date('now')) AND (end_date IS NULL OR end_date >= date('now')) ORDER BY updated_at DESC LIMIT 1),
+          (SELECT schedule_title FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= date('now')) ORDER BY start_date DESC LIMIT 1),
           (SELECT name FROM shift_templates WHERE is_default = 1 LIMIT 1),
           'Standard Shift'
         )`,
         shift: sql<string>`COALESCE(
-          (SELECT CONCAT(TIME_FORMAT(start_time, '%h:%i %p'), ' - ', TIME_FORMAT(end_time, '%h:%i %p')) FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= CURDATE()) AND (end_date IS NULL OR end_date >= CURDATE()) ORDER BY updated_at DESC LIMIT 1),
-          (SELECT CONCAT(TIME_FORMAT(start_time, '%h:%i %p'), ' - ', TIME_FORMAT(end_time, '%h:%i %p')) FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= CURDATE()) ORDER BY start_date DESC LIMIT 1),
-          (SELECT CONCAT(TIME_FORMAT(start_time, '%h:%i %p'), ' - ', TIME_FORMAT(end_time, '%h:%i %p')) FROM shift_templates WHERE is_default = 1 LIMIT 1),
+          (SELECT (start_time || ' - ' || end_time) FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= date('now')) AND (end_date IS NULL OR end_date >= date('now')) ORDER BY updated_at DESC LIMIT 1),
+          (SELECT (start_time || ' - ' || end_time) FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= date('now')) ORDER BY start_date DESC LIMIT 1),
+          (SELECT (start_time || ' - ' || end_time) FROM shift_templates WHERE is_default = 1 LIMIT 1),
           '08:00 AM - 05:00 PM'
         )`
       })
@@ -1395,15 +1400,15 @@ export const updateProfile: AuthenticatedHandler = async (req, res, next) => {
     const [updatedUser] = await db.select({
       ...getTableColumns(authentication),
       duties: sql<string>`COALESCE(
-        (SELECT schedule_title FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= CURDATE()) AND (end_date IS NULL OR end_date >= CURDATE()) ORDER BY updated_at DESC LIMIT 1),
-        (SELECT schedule_title FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= CURDATE()) ORDER BY start_date DESC LIMIT 1),
+        (SELECT schedule_title FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= date('now')) AND (end_date IS NULL OR end_date >= date('now')) ORDER BY updated_at DESC LIMIT 1),
+        (SELECT schedule_title FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= date('now')) ORDER BY start_date DESC LIMIT 1),
         (SELECT name FROM shift_templates WHERE is_default = 1 LIMIT 1),
         'Standard Shift'
       )`,
       shift: sql<string>`COALESCE(
-        (SELECT CONCAT(TIME_FORMAT(start_time, '%h:%i %p'), ' - ', TIME_FORMAT(end_time, '%h:%i %p')) FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= CURDATE()) AND (end_date IS NULL OR end_date >= CURDATE()) ORDER BY updated_at DESC LIMIT 1),
-        (SELECT CONCAT(TIME_FORMAT(start_time, '%h:%i %p'), ' - ', TIME_FORMAT(end_time, '%h:%i %p')) FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= CURDATE()) ORDER BY start_date DESC LIMIT 1),
-        (SELECT CONCAT(TIME_FORMAT(start_time, '%h:%i %p'), ' - ', TIME_FORMAT(end_time, '%h:%i %p')) FROM shift_templates WHERE is_default = 1 LIMIT 1),
+        (SELECT (start_time || ' - ' || end_time) FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= date('now')) AND (end_date IS NULL OR end_date >= date('now')) ORDER BY updated_at DESC LIMIT 1),
+        (SELECT (start_time || ' - ' || end_time) FROM schedules WHERE employee_id = ${authentication.employeeId} AND (start_date IS NULL OR start_date <= date('now')) ORDER BY start_date DESC LIMIT 1),
+        (SELECT (start_time || ' - ' || end_time) FROM shift_templates WHERE is_default = 1 LIMIT 1),
         '08:00 AM - 05:00 PM'
       )`
     })
@@ -1437,12 +1442,13 @@ export const updateProfile: AuthenticatedHandler = async (req, res, next) => {
 
 export const getNextId: AsyncHandler = async (_req, res, next) => {
   try {
-    const [result] = await db.select({
-      maxId: sql<number | null>`MAX(CAST(REGEXP_REPLACE(employee_id, '[^0-9]', '') AS UNSIGNED))`
-    })
-    .from(authentication);
+    const rows = await db.select({ employeeId: authentication.employeeId }).from(authentication);
+    let maxId = 0;
+    for (const row of rows) {
+      const num = parseInt(String(row.employeeId || '').replace(/[^0-9]/g, ''), 10);
+      if (!Number.isNaN(num) && num > maxId) maxId = num;
+    }
 
-    const maxId = result?.maxId || 0;
     const nextId = maxId + 1;
 
     // Format back to Emp-XXX as requested by user
@@ -1729,6 +1735,8 @@ export const setupPortal: AsyncHandler = async (req, res, next) => {
     // Generate Verification OTP
     const verificationOTP = generateOTP();
 
+    let createdUserId = 0;
+
     await db.transaction(async (tx) => {
       const [authResult] = await tx.insert(authentication).values({
         firstName: safeFirstName,
@@ -1741,9 +1749,10 @@ export const setupPortal: AsyncHandler = async (req, res, next) => {
         employeeId: null, // Assigned later during formal registration/finalize-setup
         isVerified: false, // 100% FIXED: Admin/HR must verify their email once after setup
         verificationToken: verificationOTP, // 100% FIXED: Save OTP to DB
-      });
+      }).returning({ id: authentication.id });
 
-      const newUserId = authResult.insertId;
+      const newUserId = authResult.id;
+      createdUserId = newUserId;
 
       // Insert HR Details
       await tx.insert(pdsHrDetails).values({
@@ -1780,17 +1789,25 @@ export const setupPortal: AsyncHandler = async (req, res, next) => {
       });
     });
 
-    // Send Verification Email
+    // Send Verification Email (auto-verify in dev if email delivery is unavailable)
+    let autoVerified = false;
     try {
       await sendOTPEmail(email, safeFirstName, verificationOTP, 'System Initialization: Verify Your Email', 'Welcome to the system. Please use the code below to verify your administrative access:');
     } catch {
-      /* empty */
+      if (process.env.NODE_ENV !== 'production' && createdUserId) {
+        await db.update(authentication)
+          .set({ isVerified: true, verificationToken: null })
+          .where(eq(authentication.id, createdUserId));
+        autoVerified = true;
+      }
     }
 
     res.status(201).json({ 
       success: true, 
-      message: `${role} account created. Please verify your email.`,
-      data: { email, role: role }
+      message: autoVerified
+        ? `${role} account created and verified (dev mode). You can log in now.`
+        : `${role} account created. Please verify your email.`,
+      data: { email, role: role, autoVerified }
     });
   } catch (err: unknown) {
     next(err);

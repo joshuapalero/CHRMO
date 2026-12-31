@@ -1,60 +1,52 @@
-/* ZED Design System - IBM Plex Fonts */
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@400;600;700&display=swap');
-
 @import "tailwindcss";
 
 @theme {
-  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-serif: 'IBM Plex Serif', Georgia, serif;
-  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+  /* SF Fonts Only & SF Mono Only */
+  --font-sans: 'SF Pro Text', 'SF Pro Display', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-serif: 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: 'SF Mono', 'SFMono-Regular', ui-monospace, monospace;
 
-  --color-accent: oklch(0.48 0.28 264);
-  --color-accent-hover: oklch(0.42 0.28 264);
+  /* Unified Emerald SaaS Accent (matches green-900 -> emerald-700 sidebar & Meycauayan green identity) */
+  --color-accent: #047857;
+  --color-accent-hover: #065f46;
 }
 
-@layer base {
-  body {
-    font-family: var(--font-sans), sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    @apply text-zinc-950 bg-white selection:bg-zinc-900 selection:text-white;
-  }
-}
-
-/* ZED-INSPIRED DESIGN SYSTEM */
+/* ── SAAS & ZED DESIGN TOKENS (WCAG AAA Senior & Eyeglasses Legibility) ── */
 :root {
-  /* ── PRIMARY COLORS ── */
-  --zed-primary: oklch(0.48 0.28 264);
-  --zed-primary-hover: oklch(0.42 0.28 264);
-  --zed-primary-rgb: 0, 102, 255;
+  /* Primary & Accent (aliased to @theme tokens) */
+  --zed-primary: var(--color-accent);
+  --zed-primary-hover: var(--color-accent-hover);
+  --zed-accent: var(--color-accent);
+  --zed-accent-hover: var(--color-accent-hover);
 
-  /* ── ACCENT COLORS ── */
-  --zed-accent: oklch(0.48 0.28 264);
-  --zed-accent-hover: oklch(0.42 0.28 264);
-  --zed-accent-rgb: 0, 102, 255;
+  /* Sidebar Gradient: bg-emerald-950 (left) -> bg-green-800 (right) */
+  --saas-sidebar-bg: linear-gradient(90deg, var(--color-emerald-950) 0%, var(--color-green-800) 100%);
+  --saas-sidebar-border: rgba(255, 255, 255, 0.16);
 
-  /* ── BACKGROUNDS ── */
+  /* Surfaces */
   --zed-bg-light: #ffffff;
-  --zed-bg-surface: #fafafa;
-  --zed-bg-dark: #27272a;
-  --zed-bg-darker: #18181b;
+  --zed-bg-surface: #f8fafc;
+  --zed-bg-dark: #18181b;
+  --zed-bg-darker: #09090b;
 
-  /* ── TEXT COLORS ── */
-  --zed-text-dark: #000000;
-  --zed-text-light: #f1f5f9;
-  --zed-text-muted: oklch(0.359228 0.010478 262.86);
+  /* High-Contrast Typography (WCAG AAA >= 7:1 on light surfaces) */
+  --zed-text-dark: #09090b;
+  --zed-text-light: #ffffff;
+  --zed-text-muted: #374151;
+  --zed-text-placeholder: #52525b;
 
-  /* ── BORDERS ── */
-  --zed-border-light: #e2e8f0;
-  --zed-border-dark: #334155;
+  /* Crisp 1px SaaS Hairline Borders (Static — No Border Sub-Hover) */
+  --zed-border-light: #d4d4d8;
+  --zed-border-subtle: #e4e4e7;
+  --zed-border-dark: #3f3f46;
 
-  /* ── STATUS COLORS ── */
-  --zed-success: #22c55e;
-  --zed-warning: #f59e0b;
-  --zed-error: #ef4444;
+  /* Semantic Status */
+  --zed-success: #15803d;
+  --zed-warning: #b45309;
+  --zed-error: #dc2626;
   --zed-info: var(--zed-primary);
 
-  /* ── SPACING (8px base) ── */
+  /* Spacing Scale (8px base) */
   --spacing-xs: 0.25rem;
   --spacing-sm: 0.5rem;
   --spacing-md: 1rem;
@@ -62,362 +54,374 @@
   --spacing-xl: 2rem;
   --spacing-2xl: 3rem;
 
-  /* ── SHADOWS ── */
-  --zed-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
-  --zed-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
-  --zed-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
-  --zed-shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.16);
+  /* Subtle SaaS Elevation */
+  --zed-shadow-xs: 0 1px 2px rgba(9, 9, 11, 0.04);
+  --zed-shadow-sm: 0 1px 3px rgba(9, 9, 11, 0.06), 0 1px 2px rgba(9, 9, 11, 0.04);
+  --zed-shadow-md: 0 4px 12px rgba(9, 9, 11, 0.08);
+  --zed-shadow-lg: 0 8px 24px rgba(9, 9, 11, 0.12);
+  --zed-shadow-xl: 0 16px 40px rgba(9, 9, 11, 0.16);
 
-  /* ── TRANSITIONS ── */
-  --transition-fast: 100ms;
-  --transition-normal: 200ms;
-  --transition-slow: 300ms;
+  /* Calm SaaS Motion */
+  --transition-fast: 120ms;
+  --transition-normal: 180ms;
+  --transition-slow: 260ms;
   --easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
-  --easing-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
-  /* ── BORDER RADIUS (Sharper Design) ── */
-  --radius-xs: 1px;
-  --radius-sm: 2px;
+  /* 100% sm Border Radius Scale */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
   --radius-md: 4px;
   --radius-lg: 6px;
   --radius-xl: 8px;
-
-  /* Legacy compatibility */
-  --shadow-premium: var(--zed-shadow-md);
-  --shadow-premium-hover: var(--zed-shadow-lg);
-  --glass-bg: rgba(255, 255, 255, 0.7);
-  --glass-border: rgba(255, 255, 255, 0.3);
 }
 
-/* ── SYSTEM-WIDE BUTTON & ACCENT OVERRIDES ── */
-/* This ensures 100% consistency even with hardcoded Tailwind blue/indigo classes */
+/* ── BASE SAAS DEFAULTS (Zero !important — preserves icon-padded inputs, checkboxes, rounded-full) ── */
 @layer base {
-  .bg-blue-500, .bg-blue-600, .bg-blue-700, .bg-blue-800, .bg-indigo-500, .bg-indigo-600, .bg-indigo-700, .bg-indigo-800, .bg-accent {
-    background-color: var(--zed-accent) !important;
+  html {
+    font-size: 16px;
+    color-scheme: light;
+    scroll-behavior: smooth;
+    text-size-adjust: 100%;
   }
 
-  .hover\:bg-blue-600:hover, .hover\:bg-blue-700:hover, .hover\:bg-blue-800:hover, .hover\:bg-blue-900:hover, .hover\:bg-indigo-600:hover, .hover\:bg-indigo-700:hover, .hover\:bg-indigo-800:hover, .hover\:bg-indigo-900:hover, .hover\:bg-accent-hover:hover {
-    background-color: var(--zed-accent-hover) !important;
+  body {
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    letter-spacing: -0.006em;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    @apply bg-white text-zinc-950 selection:bg-emerald-700 selection:text-white;
   }
 
-  .text-blue-500, .text-blue-600, .text-blue-700, .text-blue-800, .text-indigo-500, .text-indigo-600, .text-indigo-700, .text-indigo-800, .text-accent {
-    color: var(--zed-accent) !important;
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
   }
 
-  .border-blue-500, .border-blue-600, .border-blue-700, .border-blue-800, .border-blue-200, .border-indigo-500, .border-indigo-600, .border-indigo-700, .border-indigo-800, .border-indigo-200, .border-accent {
-    border-color: var(--zed-accent) !important;
-  }
-
-  /* Focus rings */
-  .focus\:ring-blue-500:focus, .focus\:ring-indigo-500:focus {
-    --tw-ring-color: var(--zed-accent) !important;
-  }
-
-  /* Global Button Rounding (Lg) */
+  /* 100% sm-border SaaS Button Base (Static Border — No Border Sub-Hover) */
   button {
-    border-radius: var(--radius-lg) !important;
-    transition: all 0.2s ease !important;
+    font-family: var(--font-sans);
+    border-radius: var(--radius-sm);
+    transition:
+      background-color var(--transition-fast) var(--easing-standard),
+      color var(--transition-fast) var(--easing-standard),
+      opacity var(--transition-fast) var(--easing-standard);
   }
 
-  /* Primary Action Buttons Only (Catching all Apply/Submit/Create variants) */
-  button[type="submit"],
-  .zed-btn-primary,
-  .zed-btn-accent,
-  button.bg-gray-900,
-  button.bg-slate-900,
-  button.bg-slate-800,
-  button.bg-zinc-900,
-  button.bg-zinc-950,
-  /* Target "Apply Filter" specifically even if it uses light-ish gray but acts as a primary action */
-  button[aria-label="Apply filters"] {
-    background-color: var(--zed-primary) !important;
-    color: #ffffff !important;
-    border-color: var(--zed-primary) !important;
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
   }
 
-  button[type="submit"]:hover,
-  .zed-btn-primary:hover,
-  button.bg-gray-900:hover,
-  button.bg-slate-900:hover,
-  button.bg-slate-800:hover,
-  button.bg-zinc-900:hover,
-  button[aria-label="Apply filters"]:hover {
-    background-color: var(--zed-primary-hover) !important;
-    transform: translateY(-1px);
-    box-shadow: var(--zed-shadow-md);
+  /* 100% sm-border SaaS Text Input Base (No !important on padding/border/bg so pl-12 & bg-transparent stay intact) */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="hidden"]):not(.sr-only),
+  select,
+  textarea {
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--zed-text-dark);
+    border-radius: var(--radius-sm);
   }
 
-  button:active {
-    transform: translateY(0);
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--zed-text-placeholder);
+    opacity: 1;
   }
 
-  /* Sharp Field Resets (Adjusted to Lg) */
-  input, select, textarea {
-    border-radius: var(--radius-lg) !important;
-    border: 1px solid var(--zed-border-light) !important;
-    padding: 0.875rem 1.25rem !important;
-    font-size: 0.875rem !important;
-    background-color: #ffffff !important;
-    transition: all 0.2s ease !important;
+  /* High-Visibility Accessible Keyboard Focus (No Hover Border Flicker) */
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--zed-accent);
+    outline-offset: 2px;
   }
 
-  input:focus, select:focus, textarea:focus {
-    border-color: var(--zed-accent) !important;
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--zed-accent), transparent 90%) !important;
-    outline: none !important;
-  }
-
-  /* Table Redesign (Lg) */
+  /* Modern, Accurate, Simple SaaS Table Defaults (Overridable by Tailwind Utilities) */
   table {
-    width: 100% !important;
-    border-collapse: separate !important;
-    border-spacing: 0 !important;
-    border: 1px solid var(--zed-border-light) !important;
-    border-radius: var(--radius-lg) !important;
-    overflow: hidden !important;
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
   }
 
   thead th {
-    background-color: var(--zed-bg-surface) !important;
-    color: var(--zed-text-muted) !important;
-    font-weight: 700 !important;
-    text-transform: none !important;
-    font-size: 0.75rem !important;
-    padding: 1rem 1.25rem !important;
-    border-bottom: 1px solid var(--zed-border-light) !important;
-    text-align: left !important;
+    background-color: var(--zed-bg-surface);
+    color: #18181b;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+    text-align: left;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--zed-border-light);
   }
 
   tbody td {
-    padding: 1rem 1.25rem !important;
-    font-size: 0.875rem !important;
-    color: var(--zed-text-dark) !important;
-    border-bottom: 1px solid var(--zed-border-light) !important;
-    background-color: #ffffff !important;
+    padding: 0.875rem 1rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--zed-text-dark);
+    border-bottom: 1px solid var(--zed-border-subtle);
+    vertical-align: middle;
+  }
+
+  tbody tr {
+    transition: background-color var(--transition-fast) var(--easing-standard);
+  }
+
+  tbody tr:hover {
+    background-color: var(--zed-bg-surface);
   }
 
   tbody tr:last-child td {
-    border-bottom: none !important;
-  }
-
-  tbody tr:hover td {
-    background-color: var(--zed-bg-surface) !important;
-  }
-
-  /* Global Tailwind Rounding Overrides */
-  .rounded-lg, .rounded-xl, .rounded-2xl, .rounded-3xl, .rounded-full {
-    border-radius: var(--radius-md) !important;
-  }
-  
-  .rounded-sm {
-    border-radius: var(--radius-sm) !important;
-  }
-
-  /* Text Colors */
-  .text-slate-800, .text-slate-900, .text-gray-800, .text-gray-900, .text-zinc-800, .text-zinc-900, .text-zinc-950 {
-    color: var(--zed-text-dark) !important;
-  }
-
-  .text-slate-400, .text-slate-500, .text-slate-600, .text-gray-400, .text-gray-500, .text-gray-600, .text-zinc-400, .text-zinc-500, .text-zinc-600 {
-    color: var(--zed-text-muted) !important;
+    border-bottom: 0;
   }
 }
 
-/* ── ZED UTILITY CLASSES ── */
-.zed-shadow-sm { box-shadow: var(--zed-shadow-sm); }
-.zed-shadow-md { box-shadow: var(--zed-shadow-md); }
-.zed-shadow-lg { box-shadow: var(--zed-shadow-lg); }
-.zed-shadow-xl { box-shadow: var(--zed-shadow-xl); }
+/* ── 100% SAAS COMPONENT SYSTEM (1px sm Borders, Zero Border Sub-Hover, Overridable by Utilities) ── */
+@layer components {
+  /* Sidebar: bg-green-900 (left) -> bg-emerald-700 (right) */
+  .saas-sidebar {
+    background-image: var(--saas-sidebar-bg);
+    color: var(--zed-text-light);
+    border-right: 1px solid var(--saas-sidebar-border);
+  }
 
-/* Legacy support */
-.shadow-premium { box-shadow: var(--shadow-premium); }
-.shadow-premium-hover { box-shadow: var(--shadow-premium-hover); }
+  /* SaaS Buttons (100% sm 1px border, 4px radius, zero border hover change) */
+  .saas-btn,
+  .zed-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--zed-border-light);
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    cursor: pointer;
+    transition:
+      background-color var(--transition-fast) var(--easing-standard),
+      color var(--transition-fast) var(--easing-standard),
+      opacity var(--transition-fast) var(--easing-standard);
+  }
 
-/* ZED Button Styles */
-.zed-btn {
-  padding: var(--spacing-sm) var(--spacing-xl);
-  border-radius: var(--radius-sm);
-  font-weight: 600;
-  font-size: 0.875rem;
-  transition: all var(--transition-normal) var(--easing-standard);
-  cursor: pointer;
-  border: none;
+  .saas-btn:disabled,
+  .zed-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .saas-btn-primary,
+  .zed-btn-primary,
+  .zed-btn-accent {
+    background-color: var(--zed-primary);
+    color: #ffffff;
+    border-color: var(--zed-primary);
+  }
+
+  .saas-btn-primary:hover:not(:disabled),
+  .zed-btn-primary:hover:not(:disabled),
+  .zed-btn-accent:hover:not(:disabled) {
+    background-color: var(--zed-primary-hover);
+  }
+
+  .saas-btn-secondary {
+    background-color: #ffffff;
+    color: var(--zed-text-dark);
+    border-color: var(--zed-border-light);
+  }
+
+  .saas-btn-secondary:hover:not(:disabled) {
+    background-color: var(--zed-bg-surface);
+  }
+
+  .saas-btn-ghost {
+    background-color: transparent;
+    color: var(--zed-text-dark);
+    border-color: transparent;
+  }
+
+  .saas-btn-ghost:hover:not(:disabled) {
+    background-color: var(--zed-bg-surface);
+  }
+
+  .saas-btn-danger {
+    background-color: var(--zed-error);
+    color: #ffffff;
+    border-color: var(--zed-error);
+  }
+
+  .saas-btn-danger:hover:not(:disabled) {
+    background-color: #b91c1c;
+  }
+
+  /* SaaS Input Field (100% sm 1px border, 4px radius, static border on hover) */
+  .saas-input {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.625rem 0.875rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--zed-border-light);
+    background-color: #ffffff;
+    color: var(--zed-text-dark);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .saas-input:focus {
+    outline: none;
+    border-color: var(--zed-accent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--zed-accent) 16%, transparent);
+  }
+
+  .saas-input:disabled {
+    background-color: var(--zed-bg-surface);
+    color: var(--zed-text-muted);
+    cursor: not-allowed;
+  }
+
+  /* SaaS Card (100% flat, sm 1px border, 4px radius, ZERO border sub-hover) */
+  .saas-card,
+  .zed-card {
+    background-color: var(--zed-bg-light);
+    border: 1px solid var(--zed-border-light);
+    border-radius: var(--radius-sm);
+    padding: var(--spacing-lg);
+  }
+
+  /* SaaS Table Container & Helpers (100% flat) */
+  .saas-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    background-color: var(--zed-bg-light);
+    border: 1px solid var(--zed-border-light);
+    border-radius: var(--radius-sm);
+  }
+
+  .saas-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .saas-cell-mono {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+  }
 }
 
-.zed-btn-primary {
-  background: var(--zed-primary);
-  color: white;
-}
-
-.zed-btn-primary:hover:not(:disabled) {
-  background: var(--zed-primary-hover);
-  box-shadow: var(--zed-shadow-md);
-}
-
-.zed-btn-primary:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.zed-btn-accent {
-  background: var(--zed-accent);
-  color: white;
-}
-
-.zed-btn-accent:hover:not(:disabled) {
-  background: var(--zed-accent-hover);
-  box-shadow: var(--zed-shadow-md);
-}
-
-.bg-accent {
-  background-color: var(--zed-accent) !important;
-}
-
-.text-accent {
-  color: var(--zed-accent) !important;
-}
-
-/* ZED Card Styles */
-.zed-card {
-  background: var(--zed-bg-light);
-  border: 1px solid var(--zed-border-light);
-  border-radius: var(--radius-lg);
-  padding: var(--spacing-lg);
+/* ── CUSTOM TAILWIND V4 UTILITIES ── */
+@utility zed-shadow-sm {
   box-shadow: var(--zed-shadow-sm);
-  transition: all var(--transition-normal) var(--easing-standard);
 }
 
-.zed-card:hover {
+@utility zed-shadow-md {
   box-shadow: var(--zed-shadow-md);
-  border-color: var(--zed-primary);
 }
 
-/* Hide scrollbar but keep scroll functionality */
-.scrollbar-hide {
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;  /* Firefox */
+@utility zed-shadow-lg {
+  box-shadow: var(--zed-shadow-lg);
 }
 
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;  /* Chrome, Safari, Opera */
+@utility zed-shadow-xl {
+  box-shadow: var(--zed-shadow-xl);
 }
 
-/* Redesigned Premium Scrollbar */
-.scrollbar-premium::-webkit-scrollbar {
-  width: 6px;
-}
+@utility scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 
-.scrollbar-premium::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.scrollbar-premium::-webkit-scrollbar-thumb {
-  background-color: rgba(0, 0, 0, 0.1);
-  border-radius: 20px;
-  border: 1px solid transparent;
-  background-clip: content-box;
-}
-
-.scrollbar-premium:hover::-webkit-scrollbar-thumb {
-    background-color: rgba(0, 0, 0, 0.2);
-}
-
-/* Glassmorphism 2.0 - Master Design */
-.glass-panel {
-  background: var(--glass-bg);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid var(--glass-border);
-}
-
-.glass-button {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(0, 0, 0, 0.05);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.glass-button:hover:not(:disabled) {
-  background: rgba(0, 0, 0, 0.02);
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  transform: translateY(-1px);
-}
-
-.glass-button-dark {
-  background: rgba(0, 0, 0, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: white;
-}
-
-.glass-button-dark:hover:not(:disabled) {
-  background: black;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.3);
-}
-
-/* Dynamic Balance Utility */
-.dynamic-reveal {
-  opacity: 0;
-  transform: translateY(20px);
-  animation: reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes reveal {
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  &::-webkit-scrollbar {
+    display: none;
   }
 }
 
-/* Smoke Grid Animation */
+@utility scrollbar-premium {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(9, 9, 11, 0.18) transparent;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: rgba(9, 9, 11, 0.16);
+    border-radius: 9999px;
+    border: 1px solid transparent;
+    background-clip: content-box;
+  }
+
+  &:hover::-webkit-scrollbar-thumb {
+    background-color: rgba(9, 9, 11, 0.3);
+  }
+}
+
+/* ── AMBIENT GRID ANIMATIONS (Public Portal & Recruitment views) ── */
 @keyframes smoke-flow {
-  0% {
+  0%, 100% {
     opacity: 0.3;
-    transform: translate(0, 0) scale(1);
+    transform: translate3d(0, 0, 0) scale(1);
   }
   25% {
     opacity: 0.5;
-    transform: translate(10px, -5px) scale(1.02);
+    transform: translate3d(10px, -5px, 0) scale(1.02);
   }
   50% {
     opacity: 0.4;
-    transform: translate(5px, -10px) scale(1.01);
+    transform: translate3d(5px, -10px, 0) scale(1.01);
   }
   75% {
     opacity: 0.6;
-    transform: translate(-5px, -5px) scale(1.03);
-  }
-  100% {
-    opacity: 0.3;
-    transform: translate(0, 0) scale(1);
+    transform: translate3d(-5px, -5px, 0) scale(1.03);
   }
 }
 
 @keyframes smoke-drift {
-  0% {
+  0%, 100% {
     opacity: 0.2;
-    transform: translate(0, 0) rotate(0deg);
+    transform: translate3d(0, 0, 0) rotate(0deg);
   }
   33% {
     opacity: 0.4;
-    transform: translate(-8px, -8px) rotate(1deg);
+    transform: translate3d(-8px, -8px, 0) rotate(1deg);
   }
   66% {
     opacity: 0.3;
-    transform: translate(8px, -12px) rotate(-1deg);
-  }
-  100% {
-    opacity: 0.2;
-    transform: translate(0, 0) rotate(0deg);
+    transform: translate3d(8px, -12px, 0) rotate(-1deg);
   }
 }
 
-.smoke-grid {
+@utility smoke-grid {
   animation: smoke-flow 8s ease-in-out infinite;
 }
 
-.smoke-grid-secondary {
+@utility smoke-grid-secondary {
   animation: smoke-drift 12s ease-in-out infinite;
 }
 
+/* ── ACCESSIBILITY: RESPECT REDUCED MOTION ── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .smoke-grid,
+  .smoke-grid-secondary {
+    animation: none;
+  }
+}

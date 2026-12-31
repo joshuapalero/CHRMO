@@ -77,7 +77,7 @@ export default function OTPInput({ length = 6, value, onChange }: OTPInputProps)
           onChange={(e) => handleChange(index, e)}
           onKeyDown={(e) => handleKeyDown(index, e)}
           onPaste={handlePaste}
-          className="w-14 h-16 text-center text-2xl font-bold border-2 border-gray-100 rounded-xl focus:border-green-600 focus:ring-[10px] focus:ring-green-50/50 focus:outline-none transition-all duration-300 bg-gray-50/50 text-gray-900 shadow-sm focus:shadow-lg focus:bg-white focus:-translate-y-0.5"
+          className="w-11 h-12 text-center text-lg font-mono font-semibold bg-white text-zinc-950 border border-zinc-300 rounded-[var(--radius-sm)] focus:border-[var(--zed-accent)] focus:ring-2 focus:ring-[var(--zed-accent)]/15 focus:outline-none transition-colors"
           maxLength={1}
         />
       ))}

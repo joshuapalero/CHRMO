@@ -77,7 +77,7 @@ export default function HiredTable({ onClose, employees = [] }: HiredTableProps)
             placeholder="Search by name, department..."
             value={searchQuery}
             onChange={handleSearchChange}
-            className="pl-8 pr-3 py-1.5 bg-gray-50 border border-gray-200 rounded-lg w-full text-sm focus:ring-1 focus:ring-gray-400 outline-none"
+            className="saas-input pl-9 !min-h-9 py-1.5 text-sm"
           />
         </div>
         {searchQuery && (
@@ -86,20 +86,20 @@ export default function HiredTable({ onClose, employees = [] }: HiredTableProps)
       </div>
 
       {/* Styled Table matching the new design */}
-      <div className="flex-1 overflow-auto rounded-lg border border-gray-100">
+      <div className="flex-1 overflow-auto saas-table-wrap">
         <table className="w-full text-sm">
-          <thead className="bg-gray-200 shadow-md text-gray-700">
+          <thead>
             <tr>
-              <th className="px-4 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap">Name</th>
-              <th className="px-4 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap">Department</th>
-              <th className="px-4 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap">Position</th>
-              <th className="px-4 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap">Date Hired</th>
+              <th className="px-4 py-3 text-left whitespace-nowrap">Name</th>
+              <th className="px-4 py-3 text-left whitespace-nowrap">Department</th>
+              <th className="px-4 py-3 text-left whitespace-nowrap">Position</th>
+              <th className="px-4 py-3 text-left whitespace-nowrap">Date Hired</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody>
             {currentEmployees.length ? (
               currentEmployees.map((employee, idx) => (
-                <tr key={`${idx}`} className="hover:bg-[#F8F9FA] hover:shadow-xl transition-colors group bg-white">
+                <tr key={`${idx}`} className="bg-white hover:bg-[var(--zed-bg-surface)] transition-colors">
                   <td className="px-4 py-4 text-sm font-semibold text-gray-900 whitespace-nowrap">{employee.name}</td>
                   <td className="px-4 py-4 text-sm text-gray-600 font-medium whitespace-nowrap">{employee.department || '-'}</td>
                   <td className="px-4 py-4 text-sm text-gray-600 whitespace-nowrap">{employee.position || employee.jobTitle || '-'}</td>
@@ -128,7 +128,7 @@ export default function HiredTable({ onClose, employees = [] }: HiredTableProps)
             <button
               onClick={() => setCurrentPage(p => Math.max(p - 1, 1))}
               disabled={currentPage === 1}
-              className="px-2 py-1 text-xs bg-gray-100 rounded disabled:opacity-50"
+              className="px-2.5 py-1 text-xs bg-white border border-[var(--zed-border-light)] rounded-[var(--radius-sm)] hover:bg-[var(--zed-bg-surface)] disabled:opacity-50"
             >
               Prev
             </button>
@@ -136,7 +136,7 @@ export default function HiredTable({ onClose, employees = [] }: HiredTableProps)
             <button
               onClick={() => setCurrentPage(p => Math.min(p + 1, totalPages))}
               disabled={currentPage === totalPages}
-              className="px-2 py-1 text-xs bg-gray-100 rounded disabled:opacity-50"
+              className="px-2.5 py-1 text-xs bg-white border border-[var(--zed-border-light)] rounded-[var(--radius-sm)] hover:bg-[var(--zed-bg-surface)] disabled:opacity-50"
             >
               Next
             </button>

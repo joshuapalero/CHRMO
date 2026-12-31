@@ -64,8 +64,8 @@ interface DashboardHomeProps {
 const EmployeeDashboardHome: React.FC<DashboardHomeProps> = ({ user, statsCards, events, eventsLoading, handleStatCardClick, activeTable, setActiveTable, refreshStats, searchQuery }) => (
   <>
     <WelcomeBanner userName={user?.name} />
-    <div className="relative mb-8">
-      <div className="grid grid-cols-5 gap-4">
+    <div className="relative mb-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         {statsCards.slice(0, 3).map((stat) => (
           <StatCard
             key={stat.title}
@@ -90,7 +90,7 @@ const EmployeeDashboardHome: React.FC<DashboardHomeProps> = ({ user, statsCards,
         ))}
       </div>
       {activeTable && (
-        <div className="absolute inset-0 bg-[var(--zed-bg-light)]/95 backdrop-blur-sm p-6 rounded-[var(--radius-sm)] shadow-[var(--zed-shadow-lg)] border border-[var(--zed-border-light)] z-10 h-[32rem] overflow-y-auto animate-in fade-in zoom-in duration-200">
+        <div className="absolute inset-x-0 top-0 bg-white p-5 rounded-[var(--radius-sm)] border border-[var(--zed-border-light)] z-10 h-[32rem] overflow-y-auto">
           {activeTable === "Present" && <EmployeePresentTable onClose={() => setActiveTable(null)} />}
           {activeTable === "Absent" && <EmployeeAbsentTable onClose={() => setActiveTable(null)} />}
           {activeTable === "Late" && <EmployeeLateTable onClose={() => setActiveTable(null)} />}

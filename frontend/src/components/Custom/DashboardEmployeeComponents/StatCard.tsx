@@ -16,22 +16,15 @@ export default function StatCard({ title, data, value, onClick }: StatCardProps)
 
   const cardContent = (
     <>
-      <div className="flex items-center justify-between mb-4">
-        <div className={`w-2 h-2 rounded-full ${onClick ? 'bg-[var(--zed-text-muted)] group-hover:bg-[var(--zed-text-dark)] transition-colors' : 'bg-[var(--zed-text-muted)]'}`}>
-        </div>
-        {onClick && (
-          <span className="text-[10px] tracking-[0.2em] transition-colors text-[var(--zed-text-muted)] font-medium group-hover:text-[var(--zed-text-dark)]">
-            View Details
-          </span>
-        )}
-      </div>
-      <p className="text-3xl font-black text-[var(--zed-text-dark)] font-mono tracking-tight">{displayValue}</p>
-      <h3 className="text-xs font-bold text-[var(--zed-text-muted)] mt-1.5 tracking-wide">{title}</h3>
+      <p className="text-sm font-medium text-[var(--zed-text-muted)]">{title}</p>
+      <p className="mt-2 text-2xl font-semibold text-[var(--zed-text-dark)] font-mono tabular-nums tracking-tight">
+        {displayValue}
+      </p>
     </>
   );
 
-  const className = `p-5 rounded-[var(--radius-sm)] border transition-all duration-200 text-left w-full relative overflow-hidden group bg-white border-[var(--zed-border-light)] ${
-    onClick ? 'hover:border-[var(--zed-border-dark)] hover:shadow-[var(--zed-shadow-sm)] cursor-pointer' : 'shadow-sm'
+  const className = `p-4 rounded-[var(--radius-sm)] border transition-colors duration-150 text-left w-full bg-white border-[var(--zed-border-subtle)] ${
+    onClick ? 'hover:bg-[var(--zed-bg-surface)] cursor-pointer' : ''
   }`;
 
   if (onClick) {

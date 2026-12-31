@@ -64,31 +64,31 @@ export default function VerifyApplicant() {
   if (verified) {
     return (
       <AuthLayout title="Application Verified">
-        <div className="space-y-8 text-center animate-in zoom-in duration-300">
-          <div className="mx-auto w-20 h-20 bg-green-50 rounded-full flex items-center justify-center border border-green-100 shadow-sm">
-            <UserCheck className="h-10 w-10 text-green-600" />
+        <div className="space-y-6 text-center">
+          <div className="mx-auto w-14 h-14 bg-emerald-50 rounded-full flex items-center justify-center border border-emerald-200">
+            <UserCheck className="h-7 w-7 text-accent" />
           </div>
           
-          <div className="space-y-2">
-            <h3 className="text-xl font-black text-slate-900">Verification Complete!</h3>
-            <p className="text-sm text-slate-500 font-medium leading-relaxed">
+          <div className="space-y-1.5">
+            <h3 className="text-xl font-semibold text-zinc-950">Verification Complete</h3>
+            <p className="text-sm text-zinc-600 leading-relaxed">
                 Thank you for verifying your email. Your job application has been successfully submitted and is now under review by our HR team.
             </p>
           </div>
 
-          <div className="bg-green-50 rounded-2xl p-6 border border-green-100 space-y-4 text-left">
-            <p className="text-xs text-green-700 font-medium leading-relaxed">
+          <div className="bg-emerald-50 rounded-[var(--radius-sm)] p-4 border border-emerald-200 text-left">
+            <p className="text-sm text-emerald-900 leading-relaxed">
                 <strong>Next Steps:</strong> We will notify you via email regarding the status of your application. Please keep an eye on your inbox for interview invitations or further instructions.
             </p>
           </div>
 
-          <div className="pt-4">
+          <div className="pt-2">
             <button
               onClick={() => navigate("/careers")}
-              className="w-full bg-slate-900 text-white py-4 rounded-xl font-black text-sm tracking-tight hover:bg-slate-800 transition shadow-lg shadow-slate-200 flex justify-center items-center gap-3 active:scale-95"
+              className="saas-btn saas-btn-primary w-full h-11"
             >
               Back to Careers
-              <ArrowRight size={18} />
+              <ArrowRight size={16} />
             </button>
           </div>
         </div>
@@ -100,17 +100,17 @@ export default function VerifyApplicant() {
     <AuthLayout title="Verify Your Application">
       <div className="space-y-6">
         <div className="text-center space-y-2">
-            <div className="mx-auto w-12 h-12 bg-green-50 rounded-full flex items-center justify-center border border-green-100">
-                <ShieldCheck className="h-6 w-6 text-green-600" />
+            <div className="mx-auto w-12 h-12 bg-emerald-50 rounded-full flex items-center justify-center border border-emerald-200">
+                <ShieldCheck className="h-6 w-6 text-accent" />
             </div>
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-zinc-600">
                 To complete your application, please enter the 6-digit verification code we sent to: <br/>
-                <span className="font-bold text-slate-900">{email}</span>
+                <span className="font-semibold text-zinc-950">{email}</span>
             </p>
         </div>
 
         {error && (
-            <div className="p-4 bg-red-50 border border-red-100 rounded-xl text-red-700 text-xs font-semibold animate-in fade-in slide-in-from-top-2 text-center">
+            <div className="px-3.5 py-2.5 bg-red-50 border border-red-200 rounded-[var(--radius-sm)] text-red-700 text-sm text-center">
                 {error}
             </div>
         )}
@@ -121,24 +121,24 @@ export default function VerifyApplicant() {
             <button
                 type="submit"
                 disabled={loading || otp.length !== 6}
-                className="w-full bg-slate-900 text-white py-4 rounded-xl font-black text-sm tracking-tight hover:bg-slate-800 transition disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-slate-200 flex justify-center items-center gap-2 active:scale-95"
+                className="saas-btn saas-btn-primary w-full h-11"
             >
                 {loading ? (
                     <>
-                        <Loader2 className="animate-spin h-5 w-5" />
+                        <Loader2 className="animate-spin h-4 w-4" />
                         Verifying...
                     </>
                 ) : (
                     <>
                         Verify & Submit Application
-                        <ArrowRight size={18} />
+                        <ArrowRight size={16} />
                     </>
                 )}
             </button>
         </form>
 
-        <div className="text-center pt-4">
-             <Link to="/careers" className="text-xs font-bold text-slate-400 uppercase tracking-widest hover:text-green-600 transition">
+        <div className="text-center pt-1">
+             <Link to="/careers" className="text-sm font-medium text-zinc-600 hover:text-zinc-950 transition">
                 Cancel Application
              </Link>
         </div>

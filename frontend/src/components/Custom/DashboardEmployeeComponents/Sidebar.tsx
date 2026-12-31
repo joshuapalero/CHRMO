@@ -54,13 +54,13 @@ export default function Sidebar({ isOpen, navItems, onLogout, onSectionChange, u
 
   return (
     <aside 
-      className={`bg-[var(--zed-bg-surface)] text-[var(--zed-text-dark)] shadow-[var(--zed-shadow-sm)] flex flex-col justify-between transition-all duration-300 z-40 min-h-screen sticky top-0 overflow-y-auto border-r border-[var(--zed-border-light)] ${sidebarOpen ? 'w-72' : 'w-20'}`}
+      className={`saas-sidebar bg-gradient-to-r from-emerald-950 to-green-800 text-white shadow-[var(--zed-shadow-sm)] flex flex-col justify-between transition-all duration-300 z-40 min-h-screen sticky top-0 overflow-y-auto border-r border-white/15 ${sidebarOpen ? 'w-72' : 'w-20'}`}
       style={{
         scrollbarWidth: 'none',
       }}
     >
       <div className="flex flex-col">
-        <div className={`border-b border-[var(--zed-border-light)] flex flex-col items-center justify-center flex-shrink-0 py-8 transition-all duration-300 ${
+        <div className={`border-b border-white/15 flex flex-col items-center justify-center flex-shrink-0 py-8 transition-all duration-300 ${
               sidebarOpen ? 'px-6' : 'px-2'}`}>
             <img 
               src="/Logo.Municipal of Meycuayan.png" 
@@ -68,8 +68,8 @@ export default function Sidebar({ isOpen, navItems, onLogout, onSectionChange, u
               className={`transition-all duration-300 object-contain drop-shadow-sm ${sidebarOpen ? 'w-20 h-20' : 'w-12 h-12'}`}
             />
              {sidebarOpen && (<div className="mt-5 text-center transition-all duration-300">
-                <h1 className="text-sm font-black tracking-tight text-[var(--zed-text-dark)] leading-tight">Employee Portal</h1>
-                <p className="text-[10px] font-black text-[var(--zed-text-muted)] mt-1.5 tracking-widest leading-tight">City Human Resource Management Officer</p>
+                <h1 className="text-[15px] font-bold tracking-tight text-white leading-snug">Employee Portal</h1>
+                <p className="text-xs font-medium text-emerald-100 mt-1.5 leading-snug">City Human Resource Management Officer</p>
               </div>
             )}
         </div>
@@ -96,36 +96,36 @@ export default function Sidebar({ isOpen, navItems, onLogout, onSectionChange, u
                   <Link
                     to={item.path}
                     onClick={mainOnClick}
-                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-[var(--radius-sm)] text-sm transition-all duration-200 group relative tracking-tight ${
+                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-[var(--radius-sm)] text-[15px] transition-colors duration-150 group relative ${
                       active && !hasChildren 
-                      ? 'bg-[var(--zed-accent)] text-white font-black shadow-md' 
-                      : 'text-[var(--zed-text-muted)] hover:bg-white hover:text-[var(--zed-text-dark)] font-bold border border-transparent hover:border-[var(--zed-border-light)]'
+                      ? 'bg-white/20 text-white font-semibold border border-white/25' 
+                      : 'text-emerald-50/95 hover:bg-white/10 hover:text-white font-medium border border-transparent'
                     }`}
                   >
-                    <Icon className={`w-5 h-5 flex-shrink-0 transition-colors duration-200 ${active && !hasChildren ? 'text-white' : 'text-[var(--zed-text-muted)] group-hover:text-[var(--zed-accent)] font-black'}`} />
+                    <Icon className={`w-5 h-5 flex-shrink-0 transition-colors duration-150 ${active && !hasChildren ? 'text-white' : 'text-emerald-100/90 group-hover:text-white'}`} />
                     {sidebarOpen && <span className="flex-1 text-left">{item.name}</span>}
                     {sidebarOpen && hasChildren && (
-                      isOpen ? <ChevronDown className="w-4 h-4 opacity-50" /> : <ChevronRight className="w-4 h-4 opacity-50" />
+                      isOpen ? <ChevronDown className="w-4 h-4 opacity-80" /> : <ChevronRight className="w-4 h-4 opacity-80" />
                     )}
                   </Link>
                 ) : (
                   <button
                     onClick={mainOnClick}
-                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-[var(--radius-sm)] text-sm transition-all duration-200 group relative tracking-tight ${
+                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-[var(--radius-sm)] text-[15px] transition-colors duration-150 group relative ${
                       active && !hasChildren 
-                      ? 'bg-[var(--zed-accent)] text-white font-black shadow-md' 
-                      : 'text-[var(--zed-text-muted)] hover:bg-white hover:text-[var(--zed-text-dark)] font-bold border border-transparent hover:border-[var(--zed-border-light)]'
+                      ? 'bg-white/20 text-white font-semibold border border-white/25' 
+                      : 'text-emerald-50/95 hover:bg-white/10 hover:text-white font-medium border border-transparent'
                     }`}
                   >
-                    <Icon className={`w-5 h-5 flex-shrink-0 transition-colors duration-200 ${active && !hasChildren ? 'text-white' : 'text-[var(--zed-text-muted)] group-hover:text-[var(--zed-accent)] font-black'}`} />
+                    <Icon className={`w-5 h-5 flex-shrink-0 transition-colors duration-150 ${active && !hasChildren ? 'text-white' : 'text-emerald-100/90 group-hover:text-white'}`} />
                     {sidebarOpen && <span className="flex-1 text-left">{item.name}</span>}
                     {sidebarOpen && hasChildren && (
-                      isOpen ? <ChevronDown className="w-4 h-4 opacity-50" /> : <ChevronRight className="w-4 h-4 opacity-50" />
+                      isOpen ? <ChevronDown className="w-4 h-4 opacity-80" /> : <ChevronRight className="w-4 h-4 opacity-80" />
                     )}
                   </button>
                 )}
                 {hasChildren && isOpen && sidebarOpen && (
-                  <div className="ml-5 pl-3 mt-1.5 mb-2 space-y-1 border-l border-[var(--zed-border-light)]">
+                  <div className="ml-5 pl-3 mt-1.5 mb-2 space-y-1 border-l border-white/20">
                     {item.children?.map((child) => {
                       const childActive = isActive(child.action);
 
@@ -141,25 +141,25 @@ export default function Sidebar({ isOpen, navItems, onLogout, onSectionChange, u
                             <Link
                               to={child.path}
                               onClick={childOnClick}
-                              className={`w-full flex items-center gap-2 px-3 py-2 rounded-[var(--radius-sm)] text-xs transition-all duration-200 tracking-tight ${
+                              className={`w-full flex items-center gap-2 px-3 py-2 rounded-[var(--radius-sm)] text-sm transition-colors duration-150 ${
                               childActive 
-                                  ? 'bg-white text-[var(--zed-text-dark)] font-black shadow-sm border border-[var(--zed-border-light)]' 
-                                  : 'text-[var(--zed-text-muted)] hover:bg-white hover:text-[var(--zed-text-dark)] font-bold'
+                                  ? 'bg-white/20 text-white font-semibold border border-white/20' 
+                                  : 'text-emerald-50/90 hover:bg-white/10 hover:text-white font-medium border border-transparent'
                               }`}
                           >
-                            <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${childActive ? 'bg-[var(--zed-accent)]' : 'bg-[var(--zed-border-light)]'}`}></span>
+                            <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${childActive ? 'bg-white' : 'bg-emerald-200/60'}`}></span>
                             <span>{child.name}</span>
                             </Link>
                           ) : (
                              <button
                                onClick={childOnClick}
-                               className={`w-full flex items-center gap-2 px-3 py-2 rounded-[var(--radius-sm)] text-xs transition-all duration-200 tracking-tight ${
+                               className={`w-full flex items-center gap-2 px-3 py-2 rounded-[var(--radius-sm)] text-sm transition-colors duration-150 ${
                                  childActive 
-                                     ? 'bg-white text-[var(--zed-text-dark)] font-black shadow-sm border border-[var(--zed-border-light)]' 
-                                     : 'text-[var(--zed-text-muted)] hover:bg-white hover:text-[var(--zed-text-dark)] font-bold'
+                                     ? 'bg-white/20 text-white font-semibold border border-white/20' 
+                                     : 'text-emerald-50/90 hover:bg-white/10 hover:text-white font-medium border border-transparent'
                                  }`}
                              >
-                               <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${childActive ? 'bg-[var(--zed-accent)]' : 'bg-[var(--zed-border-light)]'}`}></span>
+                               <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${childActive ? 'bg-white' : 'bg-emerald-200/60'}`}></span>
                                <span>{child.name}</span>
                              </button>
                           )}
@@ -174,20 +174,20 @@ export default function Sidebar({ isOpen, navItems, onLogout, onSectionChange, u
         </nav>
       </div>
 
-      <div className="p-4 border-t border-[var(--zed-border-light)] flex-shrink-0 bg-gray-50/50 space-y-3">
+      <div className="p-4 border-t border-white/15 flex-shrink-0 bg-black/15 space-y-2.5">
         {['Administrator', 'Human Resource'].includes(userRole || '') && (
           <button
             onClick={handleSwitchToAdminPortal}
-            className="w-full flex items-center justify-center gap-2 py-3 text-[var(--zed-accent)] font-black bg-white hover:bg-[var(--zed-accent)] hover:text-white rounded-[var(--radius-sm)] transition-all border border-[var(--zed-accent)] text-xs tracking-wider shadow-sm group"
+            className="w-full flex items-center justify-center gap-2 py-2.5 px-3 text-white font-semibold bg-white/15 hover:bg-white/25 rounded-[var(--radius-sm)] transition-colors border border-white/25 text-sm"
           >
-            <Shield className="w-4 h-4 flex-shrink-0 group-hover:scale-110 transition-transform" />
+            <Shield className="w-4 h-4 flex-shrink-0" />
             {sidebarOpen && (userRole === 'Human Resource' ? 'Switch to HR Portal' : 'Switch to Admin Portal')}
           </button>
         )}
 
         <button
           onClick={onLogout}
-          className="w-full flex items-center justify-center gap-2 py-2.5 text-white font-black bg-red-600 hover:bg-red-700 rounded-[var(--radius-sm)] transition-all shadow-sm active:scale-95 text-xs tracking-wider"
+          className="w-full flex items-center justify-center gap-2 py-2.5 px-3 text-white font-semibold bg-red-600 hover:bg-red-700 rounded-[var(--radius-sm)] transition-colors border border-red-500/40 text-sm"
         >
           <LogOut className="w-4 h-4 flex-shrink-0" />
           {sidebarOpen && 'Sign Out'}

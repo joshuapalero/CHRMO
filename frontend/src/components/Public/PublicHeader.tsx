@@ -34,46 +34,41 @@ const PublicHeader = () => {
   return (
     <header>
       <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          isScrolled
-            ? 'bg-white/95 backdrop-blur-md border-b border-[var(--zed-border-light)] py-3 shadow-[var(--zed-shadow-sm)]'
-            : 'bg-white/50 backdrop-blur-sm border-b border-transparent py-5'
+        className={`fixed top-0 left-0 right-0 z-50 bg-white border-b border-[var(--zed-border-subtle)] transition-all duration-200 ${
+          isScrolled ? 'py-2.5' : 'py-3.5'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex justify-between items-center relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex justify-between items-center relative">
           {/* Logo Section */}
           <div 
               id="header-logo"
-              className="flex items-center gap-4 cursor-pointer group" 
+              className="flex items-center gap-3 cursor-pointer" 
               onClick={() => navigate('/careers')}
           >
-              <div className="relative">
-                <img
-                    src={logo}
-                    alt="Meycauayan Logo"
-                    className="w-14 h-14 object-contain transition-transform duration-500 group-hover:scale-105 relative z-10"
-                />
-                <div className={`absolute inset-0 blur-xl rounded-full transition-opacity duration-500 opacity-0 group-hover:opacity-100 ${isScrolled ? 'bg-accent/20' : 'bg-gray-400/10'}`}></div>
-              </div>
+              <img
+                  src={logo}
+                  alt="Meycauayan Logo"
+                  className="w-11 h-11 object-contain"
+              />
               <div className="flex flex-col">
-                    <span className={`font-bold text-sm sm:text-base md:text-lg leading-tight transition-colors ${isScrolled ? 'text-[var(--zed-text-dark)]' : 'text-gray-800'}`}>
+                  <span className="font-semibold text-sm sm:text-base leading-tight text-[var(--zed-text-dark)]">
                     City Human Resource Management Office Job Portal
                   </span>
-                  <span className={`text-xs sm:text-sm font-medium tracking-tight transition-colors mt-0.5 ${isScrolled ? 'text-accent' : 'text-gray-500'}`}>
+                  <span className="text-xs sm:text-sm font-medium text-[var(--zed-text-muted)] mt-0.5">
                     City Government of Meycauayan
                   </span>
               </div>
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-10">
-              <div className="flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-8">
+              <div className="flex items-center gap-7">
                 {navLinks.map((link) => (
                     <button
                         id={`nav-link-${link.name.toLowerCase().replace(/\s+/g, '-')}`}
                         key={link.path}
                         onClick={() => navigate(link.path)}
-                        className={`relative py-1 text-base font-medium transition-all duration-300 ${
+                        className={`relative py-1 text-[15px] font-medium transition-colors ${
                             checkActive(link)
                             ? 'text-accent'
                             : 'text-[var(--zed-text-muted)] hover:text-[var(--zed-text-dark)]'
@@ -83,7 +78,7 @@ const PublicHeader = () => {
                         {checkActive(link) && (
                             <motion.div
                                 layoutId="nav-underline-master"
-                                className="absolute -bottom-1 left-0 right-0 h-0.5 rounded-full bg-accent"
+                                className="absolute -bottom-1 left-0 right-0 h-0.5 bg-accent"
                             />
                         )}
                     </button>
@@ -96,7 +91,7 @@ const PublicHeader = () => {
             <button
               id="mobile-menu-toggle"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2.5 rounded-[var(--radius-sm)] transition-all bg-[var(--zed-bg-surface)] text-[var(--zed-text-dark)] border border-[var(--zed-border-light)]"
+              className="p-2 rounded-[var(--radius-sm)] transition-colors bg-white text-[var(--zed-text-dark)] border border-[var(--zed-border-light)] hover:bg-[var(--zed-bg-surface)]"
             >
               {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
@@ -108,12 +103,12 @@ const PublicHeader = () => {
       <AnimatePresence>
         {mobileMenuOpen && (
             <motion.div
-                initial={{ opacity: 0, y: -10 }}
+                initial={{ opacity: 0, y: -6 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                className="md:hidden fixed inset-x-4 top-20 bg-white/98 backdrop-blur-2xl rounded-[var(--radius-md)] border border-[var(--zed-border-light)] z-50 p-6 shadow-[var(--zed-shadow-xl)] overflow-hidden"
+                exit={{ opacity: 0, y: -6 }}
+                className="md:hidden fixed inset-x-4 top-20 bg-white rounded-[var(--radius-sm)] border border-[var(--zed-border-light)] z-50 p-3"
             >
-                <div className="flex flex-col gap-2 relative z-10">
+                <div className="flex flex-col gap-1">
                   {navLinks.map((link) => (
                       <button
                       id={`mobile-nav-link-${link.name.toLowerCase().replace(/\s+/g, '-')}`}
@@ -122,7 +117,7 @@ const PublicHeader = () => {
                           navigate(link.path);
                           setMobileMenuOpen(false);
                       }}
-                      className={`w-full text-left px-5 py-4 rounded-[var(--radius-sm)] font-medium text-base transition-all ${
+                      className={`w-full text-left px-4 py-3 rounded-[var(--radius-sm)] font-medium text-[15px] transition-colors ${
                           checkActive(link)
                           ? 'bg-accent text-white'
                           : 'text-[var(--zed-text-muted)] hover:text-[var(--zed-text-dark)] hover:bg-[var(--zed-bg-surface)]'
@@ -131,9 +126,7 @@ const PublicHeader = () => {
                       {link.name}
                       </button>
                   ))}
-
                 </div>
-                <div className="absolute top-[-50%] right-[-20%] w-[200px] h-[200px] bg-accent/5 rounded-full blur-[80px]"></div>
             </motion.div>
         )}
       </AnimatePresence>

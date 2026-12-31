@@ -66,7 +66,7 @@ export default function LateTable({ onClose, employees = [] }: LateTableProps) {
             placeholder="Search..."
             value={searchQuery}
             onChange={handleSearchChange}
-            className="pl-8 pr-3 py-1.5 bg-gray-50 border border-gray-200 rounded-lg w-full text-sm focus:ring-1 focus:ring-gray-400 outline-none"
+            className="saas-input pl-9 !min-h-9 py-1.5 text-sm"
           />
         </div>
         {searchQuery && (
@@ -75,22 +75,22 @@ export default function LateTable({ onClose, employees = [] }: LateTableProps) {
       </div>
 
       {/* Styled Table matching the new design */}
-      <div className="flex-1 overflow-auto rounded-lg border border-gray-100">
+      <div className="flex-1 overflow-auto saas-table-wrap">
         <table className="w-full text-sm">
-          <thead className="bg-gray-200 shadow-md text-gray-700">
+          <thead>
             <tr>
-              <th className="px-4 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap">Status</th>
-              <th className="px-4 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap">ID</th>
-              <th className="px-4 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap">Name</th>
-              <th className="px-4 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap">Department</th>
-              <th className="px-4 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap">Time In</th>
-              <th className="px-4 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap">Late By</th>
+              <th className="px-4 py-3 text-left whitespace-nowrap">Status</th>
+              <th className="px-4 py-3 text-left whitespace-nowrap">ID</th>
+              <th className="px-4 py-3 text-left whitespace-nowrap">Name</th>
+              <th className="px-4 py-3 text-left whitespace-nowrap">Department</th>
+              <th className="px-4 py-3 text-left whitespace-nowrap">Time In</th>
+              <th className="px-4 py-3 text-left whitespace-nowrap">Late By</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody>
             {currentEmployees.length ? (
               currentEmployees.map((employee, idx) => (
-                <tr key={`${employee.id}-${idx}`} className="hover:bg-[#F8F9FA] hover:shadow-xl transition-colors group bg-white">
+                <tr key={`${employee.id}-${idx}`} className="bg-white hover:bg-[var(--zed-bg-surface)] transition-colors">
                   <td className="px-4 py-4 whitespace-nowrap">
                     <span className="px-3 py-1 text-xs font-semibold rounded-full bg-orange-100 text-orange-700">
                       {employee.status}
@@ -124,7 +124,7 @@ export default function LateTable({ onClose, employees = [] }: LateTableProps) {
             <button
               onClick={() => setCurrentPage(p => Math.max(p - 1, 1))}
               disabled={currentPage === 1}
-              className="px-2 py-1 text-xs bg-gray-100 rounded disabled:opacity-50"
+              className="px-2.5 py-1 text-xs bg-white border border-[var(--zed-border-light)] rounded-[var(--radius-sm)] hover:bg-[var(--zed-bg-surface)] disabled:opacity-50"
             >
               Prev
             </button>
@@ -132,7 +132,7 @@ export default function LateTable({ onClose, employees = [] }: LateTableProps) {
             <button
               onClick={() => setCurrentPage(p => Math.min(p + 1, totalPages))}
               disabled={currentPage === totalPages}
-              className="px-2 py-1 text-xs bg-gray-100 rounded disabled:opacity-50"
+              className="px-2.5 py-1 text-xs bg-white border border-[var(--zed-border-light)] rounded-[var(--radius-sm)] hover:bg-[var(--zed-bg-surface)] disabled:opacity-50"
             >
               Next
             </button>

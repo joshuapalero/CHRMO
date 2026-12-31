@@ -23,24 +23,16 @@ export default function StatCard({ title, data, onClick, isActive = false }: Sta
   return (
     <button
       onClick={handleClick}
-      className={`p-5 rounded-[var(--radius-sm)] border transition-all duration-200 text-left w-full relative overflow-hidden group
-        ${isActive 
-          ? 'bg-[var(--zed-bg-surface)] border-[var(--zed-accent)] shadow-[var(--zed-shadow-sm)]' 
-          : 'bg-white border-[var(--zed-border-light)] hover:border-[var(--zed-border-dark)] hover:shadow-[var(--zed-shadow-sm)]'
-        }`}
+      className={`p-4 rounded-[var(--radius-sm)] border transition-colors duration-150 text-left w-full ${
+        isActive
+          ? 'bg-emerald-50/50 border-[var(--zed-accent)]'
+          : 'bg-white border-[var(--zed-border-subtle)] hover:bg-[var(--zed-bg-surface)]'
+      }`}
     >
-      <div className="flex items-center justify-between mb-4">
-        <div className={`w-2 h-2 rounded-full ${isActive ? 'bg-[var(--zed-accent)]' : 'bg-[var(--zed-text-muted)] group-hover:bg-[var(--zed-text-dark)] transition-colors'}`}>
-        </div>
-        <span className={`text-[10px] tracking-[0.2em] transition-colors ${isActive ? 'text-[var(--zed-accent)] font-bold' : 'text-[var(--zed-text-muted)] font-medium group-hover:text-[var(--zed-text-dark)]'}`}>
-          View Details
-        </span>
-      </div>
-      <p className="text-3xl font-black text-[var(--zed-text-dark)] font-mono tracking-tight">{displayValue}</p>
-      <h3 className="text-xs font-bold text-[var(--zed-text-muted)] mt-1.5 tracking-wide">{title}</h3>
-      {isActive && (
-          <div className="absolute top-0 left-0 w-full h-1 bg-[var(--zed-accent)]"></div>
-      )}
+      <p className="text-sm font-medium text-[var(--zed-text-muted)]">{title}</p>
+      <p className="mt-2 text-2xl font-semibold text-[var(--zed-text-dark)] font-mono tabular-nums tracking-tight">
+        {displayValue}
+      </p>
     </button>
   );
 }

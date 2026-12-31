@@ -20,9 +20,9 @@ interface AnimatedQuoteProps {
 }
 
 const AnimatedQuote = ({ quote, fadeIn }: AnimatedQuoteProps) => (
-  <div className="absolute left-6 bottom-6 right-6 text-left">
+  <div className="absolute left-8 bottom-8 right-8 text-left">
     <p
-      className={`text-base italic text-gray-300 font-medium leading-relaxed transition-opacity duration-700 ${
+      className={`text-sm italic text-emerald-50/90 leading-relaxed transition-opacity duration-700 ${
         fadeIn ? "opacity-100" : "opacity-0"
       }`}
     >
@@ -30,7 +30,7 @@ const AnimatedQuote = ({ quote, fadeIn }: AnimatedQuoteProps) => (
     </p>
     {quote.quoteAuthor && (
       <p 
-        className={`text-sm mt-2 text-gray-400 font-semibold transition-opacity duration-700 ${
+        className={`text-sm mt-2 text-emerald-100 font-medium transition-opacity duration-700 ${
           fadeIn ? "opacity-100" : "opacity-0"
         }`}
       >
@@ -41,19 +41,19 @@ const AnimatedQuote = ({ quote, fadeIn }: AnimatedQuoteProps) => (
 );
 
 const BrandingSection = () => (
-  <div className="max-w-4xl text-center space-y-6 px-4">
-    <Link to="/login" className="block transition-transform duration-300 hover:scale-105 active:scale-95">
+  <div className="max-w-lg text-center space-y-5 px-4">
+    <Link to="/login" className="inline-block">
       <img 
         src={DEFAULT_LOGO}
         alt="Meycauayan Logo" 
-        className="w-56 h-56 mx-auto object-contain mb-4"
+        className="w-36 h-36 mx-auto object-contain"
       />
     </Link>
-    <h2 className="text-3xl font-extrabold text-white mb-2 tracking-wide">
+    <h2 className="text-2xl font-semibold text-white tracking-tight">
       City Human Resources Management Office
     </h2>
-    <p className="text-lg leading-relaxed text-gray-300">
-      A centralized{" "}
+    <p className="text-base leading-relaxed text-emerald-50/90">
+      Centralized{" "}
       <span className="font-semibold text-white">
         Human Resource Employee Management System
       </span>{" "}
@@ -69,19 +69,19 @@ interface FormHeaderProps {
 }
 
 const FormHeader = ({ image, title, subtitle }: FormHeaderProps) => (
-  <div className="flex flex-col items-center justify-center gap-2 mb-4">
-    <Link to="/login" className="transition-transform duration-200 hover:scale-110 active:scale-90">
+  <div className="flex flex-col items-center justify-center gap-2 mb-6">
+    <Link to="/login" className="mb-1">
       <img 
         src={image ?? DEFAULT_LOGO} 
         alt="Municipal of Meycauayan Logo" 
-        className="w-12 h-12 object-contain" 
+        className="w-11 h-11 object-contain" 
       />
     </Link>
-    <h1 className="font-bold text-slate-950 text-xl text-center">
+    <h1 className="font-semibold text-zinc-950 text-2xl tracking-tight text-center">
       {title}
     </h1>
     {subtitle && (
-      <p className="text-xs text-slate-500 text-center">{subtitle}</p>
+      <p className="text-sm text-zinc-600 text-center">{subtitle}</p>
     )}
   </div>
 );
@@ -107,7 +107,7 @@ export default function AuthLayout({
   image,
   showQuotes = true,
   showBranding = true,
-  leftBgGradient = "from-slate-950 to-green-800",
+  leftBgGradient = "from-green-900 to-emerald-700",
   maxWidth = "max-w-sm"
 }: AuthLayoutProps) {
   const [currentQuote, setCurrentQuote] = useState(0);
@@ -173,9 +173,9 @@ export default function AuthLayout({
   }, [showQuotes, hasQuotes]);
 
   return (
-    <div className="min-h-screen flex bg-slate-50 text-slate-900">
-      {/* Left Section - Hero/Branding */}
-      <div className={`hidden md:flex relative w-3/4 bg-gradient-to-r ${leftBgGradient} items-center justify-center p-12 overflow-hidden border-r border-white/5`}>
+    <div className="min-h-screen flex bg-white text-zinc-950">
+      {/* Left Section - Branding */}
+      <div className={`hidden md:flex relative w-1/2 bg-gradient-to-r ${leftBgGradient} items-center justify-center p-12 overflow-hidden border-r border-white/10`}>
         {showBranding && <BrandingSection />}
         
         {/* Rotating Quote */}
@@ -184,20 +184,17 @@ export default function AuthLayout({
         )}
       </div>
 
-      {/* Right Section - Form Container */}
-      <div className="flex flex-col justify-center w-full md:w-1/2 bg-slate-50 p-4 sm:p-6 shadow-[-20px_0_50px_rgba(0,0,0,0.05)]">
+      {/* Right Section - Flat Form Surface (No Heavy Floating Card) */}
+      <div className="flex flex-col justify-center w-full md:w-1/2 bg-white px-6 py-10 sm:px-12">
         <div className={`mx-auto w-full ${maxWidth}`}>
-          <div className="relative bg-white/95 backdrop-blur-md border border-white/20 rounded-lg shadow-[0_20px_50px_rgba(0,0,0,0.3)] p-6 sm:p-8 text-gray-800 hover:shadow-[0_20px_60px_rgba(34,197,94,0.15)] transition-all duration-300 ring-1 ring-white/10">
-            <FormHeader 
-              image={image} 
-              title={pageTitle} 
-              subtitle={subtitle} 
-            />
-            
-            {/* Form Content */}
-            <div className="mt-2">
-              {children}
-            </div>
+          <FormHeader 
+            image={image} 
+            title={pageTitle} 
+            subtitle={subtitle} 
+          />
+          
+          <div>
+            {children}
           </div>
         </div>
       </div>

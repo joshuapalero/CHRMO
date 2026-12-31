@@ -78,10 +78,9 @@ const SearchBar = memo<SearchBarProps>(({ searchQuery, setSearchQuery }) => {
         value={searchQuery}
         onChange={handleChange}
         className="pl-10 pr-4 py-2 rounded-[var(--radius-sm)] border border-[var(--zed-border-light)] bg-[var(--zed-bg-surface)] 
-             text-sm w-72 text-[var(--zed-text-dark)] font-medium
-             transition-all duration-200 
-             hover:border-[var(--zed-border-dark)]
-             focus:outline-none focus:ring-1 focus:ring-black focus:border-black focus:bg-white"
+             text-[15px] w-72 text-[var(--zed-text-dark)] font-medium
+             transition-colors duration-150
+             focus:outline-none focus:ring-2 focus:ring-[var(--zed-accent)]/20 focus:border-[var(--zed-accent)] focus:bg-white"
       />
     </div>
   );
@@ -117,7 +116,7 @@ export default function Header({sidebarOpen, setSidebarOpen, searchQuery = '', s
       <div className="flex items-center gap-4">
         <button
           onClick={toggleSidebar}
-          className="p-2 rounded-[var(--radius-sm)] hover:bg-[var(--zed-bg-surface)] border border-transparent hover:border-[var(--zed-border-light)] transition-all"
+          className="p-2 rounded-[var(--radius-sm)] hover:bg-[var(--zed-bg-surface)] border border-transparent transition-colors"
           aria-label={sidebarOpen ? "Close sidebar" : "Open sidebar"}
         >
           <Menu className="w-5 h-5 text-[var(--zed-text-dark)]" />

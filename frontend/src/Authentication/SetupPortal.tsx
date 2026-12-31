@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { ShieldAlert, Loader2, ArrowRight, ArrowLeft, User, Mail, Lock, Briefcase, Calendar, Clock } from "lucide-react";
+import { ShieldAlert, Loader2, ArrowRight, ArrowLeft } from "lucide-react";
 import AuthLayout from "@components/Custom/Auth/AuthLayout";
 import { toast } from "react-hot-toast";
 import api from "@/api/axios";
@@ -138,7 +138,7 @@ export default function SetupPortal() {
   if (verifying) {
     return (
       <div className="min-h-screen bg-white flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
+        <Loader2 className="w-8 h-8 animate-spin text-accent" />
       </div>
     );
   }
@@ -155,67 +155,59 @@ export default function SetupPortal() {
           </p>
           <button
             onClick={() => navigate("/login")}
-            className="w-full bg-gray-900 text-white rounded-lg py-3 font-semibold hover:bg-black transition-all active:scale-[0.98]"
+            className="saas-btn saas-btn-primary w-full h-11"
           >
-            Go to Login
+            Go to Sign In
           </button>
         </div>
       </AuthLayout>
     );
   }
 
-  const labelClass = "text-[11px] font-bold text-gray-600 mb-1.5 ml-1 block";
-  const inputContainerClass = "relative flex items-center bg-gray-100/60 border-[1.5px] border-gray-200 rounded-lg focus-within:ring-4 focus-within:ring-gray-100 focus-within:border-gray-800 transition-all overflow-hidden shadow-sm h-11";
-  const iconClass = "absolute left-4 text-gray-400";
-  const inputClass = "w-full bg-transparent pl-12 pr-4 h-full text-sm font-bold text-gray-900 outline-none placeholder:text-gray-400 placeholder:font-normal";
+  const labelClass = "block text-sm font-medium text-zinc-900 mb-1.5";
+  const inputClass = "saas-input";
 
   return (
     <AuthLayout 
       title="System Initialization" 
       subtitle="Complete the initial portal setup"
-      maxWidth="max-w-2xl"
+      maxWidth="max-w-xl"
     >
-      <div className="flex justify-start mb-6 -mt-2">
+      <div className="flex justify-start mb-4">
         <button 
           onClick={() => navigate("/login")}
-          className="group flex items-center gap-1.5 text-xs font-bold text-gray-400 hover:text-gray-900 transition-all"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-600 hover:text-zinc-950 transition-colors"
         >
-          <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5" />
-          Back to login
+          <ArrowLeft className="w-4 h-4" />
+          Back to sign in
         </button>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-4 mt-2">
+      <form onSubmit={handleSubmit} className="space-y-4">
         
         {/* Row 1: Role & Position */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label className={labelClass}>Administrative Role</label>
-            <div className="z-50">
-              <Combobox
-                options={roles.map(r => ({ value: r, label: r }))}
-                value={formData.role}
-                onChange={(val) => setFormData({ ...formData, role: val })}
-                placeholder="Select role"
-                buttonClassName="bg-gray-100/60 border-gray-200 !h-11 pl-12 text-sm font-bold text-gray-900 focus:ring-4 focus:ring-gray-100"
-                className="w-full"
-              />
-              <ShieldAlert className={iconClass} size={18} />
-            </div>
+            <Combobox
+              options={roles.map(r => ({ value: r, label: r }))}
+              value={formData.role}
+              onChange={(val) => setFormData({ ...formData, role: val })}
+              placeholder="Select role"
+              buttonClassName="bg-white border-zinc-300 !h-11 px-3.5 text-[15px] font-normal text-zinc-950 rounded-[var(--radius-sm)]"
+              className="w-full"
+            />
           </div>
           <div>
             <label className={labelClass}>Official Position</label>
-            <div className="z-50">
-              <Combobox
-                options={positions.map(pos => ({ value: String(pos.id), label: pos.positionTitle }))}
-                value={formData.positionId}
-                onChange={(val) => setFormData({ ...formData, positionId: val })}
-                placeholder="Select position"
-                buttonClassName="bg-gray-100/60 border-gray-200 !h-11 pl-12 text-sm font-bold text-gray-900 focus:ring-4 focus:ring-gray-100"
-                className="w-full"
-              />
-              <Briefcase className={iconClass} size={18} />
-            </div>
+            <Combobox
+              options={positions.map(pos => ({ value: String(pos.id), label: pos.positionTitle }))}
+              value={formData.positionId}
+              onChange={(val) => setFormData({ ...formData, positionId: val })}
+              placeholder="Select position"
+              buttonClassName="bg-white border-zinc-300 !h-11 px-3.5 text-[15px] font-normal text-zinc-950 rounded-[var(--radius-sm)]"
+              className="w-full"
+            />
           </div>
         </div>
 
@@ -223,108 +215,89 @@ export default function SetupPortal() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label className={labelClass}>Duty Status</label>
-            <div className="z-40">
-              <Combobox
-                options={dutyTypes.map(d => ({ value: d, label: d }))}
-                value={formData.dutyType}
-                onChange={(val) => setFormData({ ...formData, dutyType: val })}
-                placeholder="Select duty"
-                buttonClassName="bg-gray-100/60 border-gray-200 !h-11 pl-12 text-sm font-bold text-gray-900 focus:ring-4 focus:ring-gray-100"
-                className="w-full"
-              />
-              <Clock className={iconClass} size={18} />
-            </div>
+            <Combobox
+              options={dutyTypes.map(d => ({ value: d, label: d }))}
+              value={formData.dutyType}
+              onChange={(val) => setFormData({ ...formData, dutyType: val })}
+              placeholder="Select duty"
+              buttonClassName="bg-white border-zinc-300 !h-11 px-3.5 text-[15px] font-normal text-zinc-950 rounded-[var(--radius-sm)]"
+              className="w-full"
+            />
           </div>
           <div>
             <label className={labelClass}>Appointment Type</label>
-            <div className="z-40">
-              <Combobox
-                options={appointmentTypes.map(a => ({ value: a, label: a }))}
-                value={formData.appointmentType}
-                onChange={(val) => setFormData({ ...formData, appointmentType: val })}
-                placeholder="Select appointment"
-                buttonClassName="bg-gray-100/60 border-gray-200 !h-11 pl-12 text-sm font-bold text-gray-900 focus:ring-4 focus:ring-gray-100"
-                className="w-full"
-              />
-              <Calendar className={iconClass} size={18} />
-            </div>
+            <Combobox
+              options={appointmentTypes.map(a => ({ value: a, label: a }))}
+              value={formData.appointmentType}
+              onChange={(val) => setFormData({ ...formData, appointmentType: val })}
+              placeholder="Select appointment"
+              buttonClassName="bg-white border-zinc-300 !h-11 px-3.5 text-[15px] font-normal text-zinc-950 rounded-[var(--radius-sm)]"
+              className="w-full"
+            />
           </div>
         </div>
 
-        <div className="h-px bg-gray-100 my-2" />
+        <div className="h-px bg-[var(--zed-border-subtle)] my-2" />
 
         {/* Row 3: Names */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label className={labelClass}>Last Name</label>
-            <div className={inputContainerClass}>
-              <User className={iconClass} size={16} />
-              <input name="lastName" placeholder="Dela Cruz" value={formData.lastName} onChange={handleChange} className={inputClass} />
-            </div>
+            <input name="lastName" placeholder="Dela Cruz" value={formData.lastName} onChange={handleChange} className={inputClass} />
           </div>
           <div>
             <label className={labelClass}>First Name</label>
-            <div className={inputContainerClass}>
-              <User className={iconClass} size={16} />
-              <input name="firstName" placeholder="Juan" value={formData.firstName} onChange={handleChange} className={inputClass} />
-            </div>
+            <input name="firstName" placeholder="Juan" value={formData.firstName} onChange={handleChange} className={inputClass} />
           </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label className={labelClass}>Middle Name</label>
-            <div className={inputContainerClass}>
-              <User className={iconClass} size={16} />
-              <input name="middleName" placeholder="Optional" value={formData.middleName} onChange={handleChange} className={inputClass} />
-            </div>
+            <input name="middleName" placeholder="Optional" value={formData.middleName} onChange={handleChange} className={inputClass} />
           </div>
           <div>
             <label className={labelClass}>Suffix (Optional)</label>
-            <div className={inputContainerClass}>
-              <User className={iconClass} size={16} />
-              <input name="suffix" placeholder="Jr., III, etc." value={formData.suffix} onChange={handleChange} className={inputClass} />
-            </div>
+            <input name="suffix" placeholder="Jr., III, etc." value={formData.suffix} onChange={handleChange} className={inputClass} />
           </div>
         </div>
 
         {/* Row 4: Credentials */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className={`${labelClass} ${isEmailTaken ? 'text-red-500' : ''}`}>
+            <label className={`${labelClass} ${isEmailTaken ? 'text-red-700' : ''}`}>
               Official Email {isEmailTaken && <span className="ml-1">(Already exists)</span>}
             </label>
-            <div className={`${inputContainerClass} ${isEmailTaken ? 'border-red-500 ring-2 ring-red-500/10' : ''}`}>
-              <Mail className={`${iconClass} ${isEmailTaken ? 'text-red-500' : ''}`} size={16} />
-              <input name="email" type="email" placeholder="name@gov.ph" value={formData.email} onChange={handleChange} className={inputClass} />
-            </div>
+            <input
+              name="email"
+              type="email"
+              placeholder="name@gov.ph"
+              value={formData.email}
+              onChange={handleChange}
+              className={`${inputClass} ${isEmailTaken ? '!border-red-500' : ''}`}
+            />
           </div>
           <div>
             <label className={labelClass}>Initial Password</label>
-            <div className={inputContainerClass}>
-              <Lock className={iconClass} size={16} />
-              <input name="password" type="password" placeholder="••••••••" value={formData.password} onChange={handleChange} className={inputClass} />
-            </div>
+            <input name="password" type="password" placeholder="Enter password" value={formData.password} onChange={handleChange} className={inputClass} />
           </div>
         </div>
 
         {/* Action Button */}
-        <div className="pt-3">
-            <button
+        <div className="pt-2">
+          <button
             type="submit"
             disabled={loading}
-            className="w-full h-12 bg-gray-900 text-white rounded-xl font-black text-sm hover:bg-black transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-xl flex justify-center items-center gap-2 active:scale-95"
-            >
+            className="saas-btn saas-btn-primary w-full h-11"
+          >
             {loading ? <Loader2 className="animate-spin h-5 w-5" /> : (
-                <>
+              <>
                 Initialize system
-                <ArrowRight size={18} />
-                </>
+                <ArrowRight size={16} />
+              </>
             )}
-            </button>
+          </button>
         </div>
-
-
       </form>
       <EmailVerificationModal 
         isOpen={isVerifyModalOpen}

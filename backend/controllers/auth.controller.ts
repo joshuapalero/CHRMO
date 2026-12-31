@@ -2,7 +2,7 @@ import { Request, Response, NextFunction } from 'express';
 import type { AuthenticatedRequest, AuthenticatedHandler, AsyncHandler } from '../types/index.js';
 import { z } from 'zod';
 import { db } from '../db/index.js';
-import { authentication, schedules, recruitmentApplicants, departments, plantillaPositions, recruitmentJobs, pdsHrDetails, pdsEducation, pdsEligibility, pdsWorkExperience, pdsLearningDevelopment, pdsVoluntaryWork, pdsReferences, employeeEmergencyContacts, pdsOtherInfo, pdsFamily } from '../db/schema.js';
+import { authentication, schedules, departments, plantillaPositions, pdsHrDetails, pdsEducation, pdsEligibility, pdsWorkExperience, pdsLearningDevelopment, pdsVoluntaryWork, pdsReferences, employeeEmergencyContacts, pdsOtherInfo, pdsFamily } from '../db/schema.js';
 import { pdsPersonalInformation, pdsDeclarations } from '../db/tables/pds.js';
 import { eq, or, and, sql, getTableColumns, desc, InferSelectModel, inArray } from 'drizzle-orm';
 import { AuthService } from '../services/auth.service.js';
@@ -297,7 +297,7 @@ export const googleLogin: AsyncHandler = async (req, res, next) => {
     if (!user) {
       res.status(403).json({
         success: false,
-        message: 'Account not found. Please register manually via the Employee Portal.'
+        message: 'Account not found. Please contact your HR administrator.'
       });
       return;
     }
@@ -1440,127 +1440,6 @@ export const updateProfile: AuthenticatedHandler = async (req, res, next) => {
   }
 };
 
-export const getNextId: AsyncHandler = async (_req, res, next) => {
-  try {
-    const rows = await db.select({ employeeId: authentication.employeeId }).from(authentication);
-    let maxId = 0;
-    for (const row of rows) {
-      const num = parseInt(String(row.employeeId || '').replace(/[^0-9]/g, ''), 10);
-      if (!Number.isNaN(num) && num > maxId) maxId = num;
-    }
-
-    const nextId = maxId + 1;
-
-    // Format back to Emp-XXX as requested by user
-    const formattedNextId = `Emp-${String(nextId).padStart(3, '0')}`;
-
-    res.status(200).json({
-      success: true,
-      data: formattedNextId
-    });
-  } catch (err: unknown) {
-    next(err);
-  }
-};
-export const findHiredApplicant: AsyncHandler = async (req, res, next) => {
-  try {
-    const firstNameParam = req.query.firstName;
-    const lastNameParam = req.query.lastName;
-    const firstName = typeof firstNameParam === 'string' ? firstNameParam : '';
-    const lastName = typeof lastNameParam === 'string' ? lastNameParam : '';
-
-
-    if (!firstName || !lastName) {
-      res.status(400).json({ success: false, message: 'First name and last name are required' });
-      return;
-    }
-
-    // Only select registration-relevant fields — exclude interview notes, interviewer IDs, etc.
-    const [applicant] = await db.select({
-      id: recruitmentApplicants.id,
-      firstName: recruitmentApplicants.firstName,
-      lastName: recruitmentApplicants.lastName,
-      middleName: recruitmentApplicants.middleName,
-      suffix: recruitmentApplicants.suffix,
-      email: recruitmentApplicants.email,
-      phoneNumber: recruitmentApplicants.phoneNumber,
-      photoPath: recruitmentApplicants.photoPath,
-      birthDate: recruitmentApplicants.birthDate,
-      birthPlace: recruitmentApplicants.birthPlace,
-      sex: recruitmentApplicants.sex,
-      civilStatus: recruitmentApplicants.civilStatus,
-      height: recruitmentApplicants.height,
-      weight: recruitmentApplicants.weight,
-      bloodType: recruitmentApplicants.bloodType,
-      gsisNumber: recruitmentApplicants.gsisNumber,
-      pagibigNumber: recruitmentApplicants.pagibigNumber,
-      philhealthNumber: recruitmentApplicants.philhealthNumber,
-      umidNumber: recruitmentApplicants.umidNumber,
-      philsysId: recruitmentApplicants.philsysId,
-      tinNumber: recruitmentApplicants.tinNumber,
-      address: recruitmentApplicants.address,
-      zipCode: recruitmentApplicants.zipCode,
-      permanentAddress: recruitmentApplicants.permanentAddress,
-      permanentZipCode: recruitmentApplicants.permanentZipCode,
-      isMeycauayanResident: recruitmentApplicants.isMeycauayanResident,
-      educationalBackground: recruitmentApplicants.educationalBackground,
-      schoolName: recruitmentApplicants.schoolName,
-      course: recruitmentApplicants.course,
-      yearGraduated: recruitmentApplicants.yearGraduated,
-      experience: recruitmentApplicants.experience,
-      skills: recruitmentApplicants.skills,
-      emergencyContact: recruitmentApplicants.emergencyContact,
-      emergencyContactNumber: recruitmentApplicants.emergencyContactNumber,
-      hiredDate: recruitmentApplicants.hiredDate,
-      eligibility: recruitmentApplicants.eligibility,
-      eligibilityType: recruitmentApplicants.eligibilityType,
-      eligibilityDate: recruitmentApplicants.eligibilityDate,
-      eligibilityRating: recruitmentApplicants.eligibilityRating,
-      eligibilityPlace: recruitmentApplicants.eligibilityPlace,
-      licenseNo: recruitmentApplicants.licenseNo,
-      citizenshipType: recruitmentApplicants.citizenshipType,
-      dualCountry: recruitmentApplicants.dualCountry,
-      totalExperienceYears: recruitmentApplicants.totalExperienceYears,
-      photo1x1Path: recruitmentApplicants.photo1x1Path,
-      jobTitle: recruitmentJobs.title,
-      department: recruitmentJobs.department,
-      employmentType: recruitmentJobs.employmentType,
-      dutyType: recruitmentJobs.dutyType,
-    })
-    .from(recruitmentApplicants)
-    .leftJoin(recruitmentJobs, eq(recruitmentApplicants.jobId, recruitmentJobs.id))
-    .where(
-      and(
-        eq(recruitmentApplicants.firstName, String(firstName)),
-        eq(recruitmentApplicants.lastName, String(lastName)),
-        eq(recruitmentApplicants.stage, 'Hired')
-      )
-    )
-    .limit(1);
-
-    if (!applicant) {
-      res.status(404).json({ success: false, message: 'No hired applicant found with this name' });
-      return;
-    }
-
-    // Construct full photo URL for frontend display
-    const apiBaseUrl = process.env.API_URL || 'http://localhost:5000';
-    const photoUrl = applicant.photo1x1Path
-      ? `${apiBaseUrl}/uploads/resumes/${applicant.photo1x1Path}`
-      : null;
-
-    res.status(200).json({
-      success: true,
-      data: {
-        ...applicant,
-        photoUrl: photoUrl
-      }
-    });
-  } catch (err: unknown) { 
-    next(err);
-  }
-};
-
 export const checkEmailUniqueness: AsyncHandler = async (req, res, next) => {
   try {
     const { email, applicantId } = z.object({ 
@@ -1738,6 +1617,14 @@ export const setupPortal: AsyncHandler = async (req, res, next) => {
     let createdUserId = 0;
 
     await db.transaction(async (tx) => {
+      const idRows = await tx.select({ employeeId: authentication.employeeId }).from(authentication);
+      let maxEmpNum = 0;
+      for (const row of idRows) {
+        const num = parseInt(String(row.employeeId || '').replace(/[^0-9]/g, ''), 10);
+        if (!Number.isNaN(num) && num > maxEmpNum) maxEmpNum = num;
+      }
+      const generatedEmployeeId = `Emp-${String(maxEmpNum + 1).padStart(3, '0')}`;
+
       const [authResult] = await tx.insert(authentication).values({
         firstName: safeFirstName,
         middleName: safeMiddleName,
@@ -1746,9 +1633,9 @@ export const setupPortal: AsyncHandler = async (req, res, next) => {
         email,
         passwordHash,
         role: role || 'Employee',
-        employeeId: null, // Assigned later during formal registration/finalize-setup
-        isVerified: false, // 100% FIXED: Admin/HR must verify their email once after setup
-        verificationToken: verificationOTP, // 100% FIXED: Save OTP to DB
+        employeeId: generatedEmployeeId,
+        isVerified: false, // Admin/HR must verify their email once after setup
+        verificationToken: verificationOTP,
       }).returning({ id: authentication.id });
 
       const newUserId = authResult.id;
@@ -1768,7 +1655,7 @@ export const setupPortal: AsyncHandler = async (req, res, next) => {
         dutyType: dutyType as 'Standard' | 'Irregular' | undefined,
         appointmentType: appointmentType as 'Permanent'|'Contractual'|'Casual'|'Job Order'|'Coterminous'|'Temporary'|'Contract of Service'|'JO'|'COS' | undefined,
         employmentStatus: 'Active',
-        profileStatus: 'Initial',
+        profileStatus: 'Complete',
         firstDayOfService: new Date().toISOString().split('T')[0]
       });
 

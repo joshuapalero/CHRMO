@@ -1,15 +1,12 @@
 import api from '@/api/axios';
 import { 
   LoginInput, 
-  RegisterInput, 
   VerifyOTPInput, 
   EmailVerifyInput, 
   ResendOTPInput, 
   ForgotPasswordInput, 
-  ResetPasswordInput,
-  RegisterResponse 
+  ResetPasswordInput
 } from '@/schemas/authSchema';
-import { AxiosResponse } from 'axios';
 import { User } from '@/types';
 
 // Define response types if needed, or use generic any for data for now, 
@@ -18,22 +15,12 @@ import { User } from '@/types';
 // Using partial for flexibility if schema is too strict for partial updates,
 // but for Auth actions, strict schema is best.
 
-export const findHiredApplicant = async (firstName: string, lastName: string) => {
-  const response = await api.get(`/auth/find-hired-applicant`, {
-    params: { firstName, lastName }
-  });
-  return response.data;
-};
-
 export const checkEmailUniqueness = async (email: string, applicantId?: string | number) => {
   const response = await api.get(`/auth/check-email`, {
     params: { email, applicantId }
   });
   return response.data;
 };
-
-export const register = (data: RegisterInput | FormData, mode?: string): Promise<AxiosResponse<RegisterResponse>> => 
-  api.post<RegisterResponse>(`/auth/register${mode ? `?mode=${mode}` : ""}`, data);
 
 export const login = (data: LoginInput) => api.post("/auth/login", data);
 

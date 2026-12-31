@@ -13,32 +13,9 @@ export interface Department {
   name: string;
 }
 
-export interface Position {
-  id: number;
-  positionTitle: string;
-  itemNumber: string;
-  department: string;
-  departmentId: number;
-}
-
-export interface BarangaysResponse {
-  success: boolean;
-  data: Barangay[];
-}
-
 export interface DepartmentsResponse {
   success: boolean;
   departments: Department[];
-}
-
-export interface PositionsResponse {
-  success: boolean;
-  positions: Position[];
-}
-
-export interface NextIdResponse {
-  success: boolean;
-  data: string;
 }
 
 export const useBarangaysQuery = () => {
@@ -74,42 +51,6 @@ export const useDepartmentsQuery = () => {
       }
     },
     staleTime: 1000 * 60 * 5, // 5 minutes
-  });
-};
-
-export const usePositionsQuery = () => {
-  return useQuery({
-    queryKey: ['positions', 'public'],
-    queryFn: async (): Promise<Position[]> => {
-      try {
-        const response = await api.get<PositionsResponse>('/plantilla/public');
-        return response.data.positions;
-      } catch (error) {
-        if (error instanceof AxiosError) {
-          throw new Error(error.response?.data?.message || 'Failed to fetch positions');
-        }
-        throw new Error('An unexpected error occurred while fetching positions');
-      }
-    },
-    staleTime: 1000 * 60 * 5, // 5 minutes
-  });
-};
-
-export const useNextEmployeeIdQuery = () => {
-  return useQuery({
-    queryKey: ['nextEmployeeId'],
-    queryFn: async (): Promise<string> => {
-      try {
-        const response = await api.get<NextIdResponse>('/auth/next-id');
-        return response.data.data || "1";
-      } catch (error) {
-        if (error instanceof AxiosError) {
-          throw new Error(error.response?.data?.message || 'Failed to fetch next employee ID');
-        }
-        throw new Error('An unexpected error occurred while fetching next employee ID');
-      }
-    },
-    staleTime: 0, // Always fetch fresh
   });
 };
 
@@ -189,32 +130,6 @@ export const useGovtIdUniquenessQuery = (params: GovtIdUniquenessParams, enabled
 };
 
 
-import { HiredApplicant } from '../types/recruitment_applicant';
-
-export const useHiredApplicantSearch = (firstName: string, lastName: string, enabled: boolean) => {
-  return useQuery({
-    queryKey: ['hired-applicant', firstName, lastName],
-    queryFn: async (): Promise<HiredApplicant | null> => {
-      try {
-        const response = await api.get(`/auth/find-hired-applicant`, {
-          params: { firstName, lastName }
-        });
-        return response.data.data;
-      } catch (error) {
-        if (error instanceof AxiosError && error.response?.status === 404) {
-          return null; // Return null if not found
-        }
-        if (error instanceof AxiosError) {
-          throw new Error(error.response?.data?.message || 'Failed to search for applicant');
-        }
-        throw new Error('An unexpected error occurred');
-      }
-    },
-    enabled: enabled && firstName.length > 2 && lastName.length > 2,
-    staleTime: 1000 * 60 * 5, // 5 minutes
-    retry: false
-  });
-};
 export const useEmploymentMetadataQuery = () => {
   return useQuery({
     queryKey: ['employmentMetadata'],

@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@/lib/zodResolver';
 import { X, User, Briefcase, Mail, Phone, Calendar, Shield, CreditCard, MapPin, Building, FileText, Loader } from 'lucide-react';
-import { plantillaApi } from '@/api/plantillaApi';
 import { employeeApi } from '@/api/employeeApi';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useToastStore } from '@/stores';
@@ -21,8 +20,6 @@ interface Department {
   id: number;
   name: string;
 }
-
-import { Position } from '@/api/plantillaApi';
 
 interface AddEmployeeModalProps {
   isOpen: boolean;
@@ -43,7 +40,6 @@ const AddEmployeeModal: React.FC<AddEmployeeModalProps> = ({
   onSuccess
 }) => {
   const [activeTab, setActiveTab] = useState('basic');
-  const [vacantPositions, setVacantPositions] = useState<Position[]>([]);
   
   const queryClient = useQueryClient();
   const showToast = useToastStore((state) => state.showToast);
@@ -61,8 +57,7 @@ const AddEmployeeModal: React.FC<AddEmployeeModalProps> = ({
       employmentStatus: 'Active',
       employmentType: 'Probationary',
       isRegular: false,
-      departmentId: null,
-      positionId: null
+      departmentId: null
     }
   });
 
@@ -90,51 +85,9 @@ const AddEmployeeModal: React.FC<AddEmployeeModalProps> = ({
 
   useEffect(() => {
     if (isOpen) {
-      loadVacantPositions();
       reset(); // Reset form when opening
     }
   }, [isOpen, reset]);
-
-  const loadVacantPositions = async () => {
-    try {
-      const res = await plantillaApi.getPositions({ isVacant: true });
-      if (res.data.success) {
-        setVacantPositions(res.data.positions);
-      }
-    } catch (err: unknown) {
-      const error = err as ApiError;
-      console.error("Failed to load plantilla", error);
-    }
-  };
-
-  const handlePlantillaChange = (itemNo: string) => {
-    setValue('itemNumber', itemNo);
-    
-    if (itemNo) {
-      const position = vacantPositions.find(p => p.itemNumber === itemNo);
-      if (position) {
-        setValue('positionTitle', position.positionTitle || '');
-        setValue('positionId', position.id);
-        const sg = parserSalaryGrade(position.salaryGrade);
-        if (sg !== undefined) setValue('salaryGrade', sg);
-        setValue('stepIncrement', position.stepIncrement || 1);
-        if (position.department) {
-             setValue('department', position.department);
-             // Try to find dept id
-             const dept = departments.find(d => d.name === position.department);
-             if (dept) setValue('departmentId', dept.id);
-        }
-      }
-    } else {
-        setValue('positionId', null);
-    }
-  };
-
-  const parserSalaryGrade = (sg: string | number | undefined): number | undefined => {
-      if(sg === undefined || sg === null) return undefined;
-      const num = Number(sg);
-      return isNaN(num) ? undefined : num;
-  }
 
   if (!isOpen) return null;
 
@@ -357,23 +310,6 @@ const AddEmployeeModal: React.FC<AddEmployeeModalProps> = ({
           {/* Employment Tab */}
           {activeTab === 'employment' && (
             <>
-              <div className="bg-amber-50 p-3 rounded-lg border border-amber-100 mb-4">
-                <p className="text-[10px] text-amber-600 font-bold uppercase tracking-wider mb-1 flex items-center gap-1">
-                  <Briefcase size={12} /> Plantilla Linkage
-                </p>
-                <Combobox 
-                  options={vacantPositions.map(pos => ({
-                    value: pos.itemNumber,
-                    label: `${pos.itemNumber} - ${pos.positionTitle} (SG ${pos.salaryGrade})`
-                  }))}
-                  value={watch('itemNumber') || ''}
-                  onChange={handlePlantillaChange}
-                  placeholder="Select Vacant Plantilla Item (Optional)"
-                  buttonClassName="border-amber-200 focus:ring-amber-500/20"
-                />
-                <p className="text-[9px] text-amber-700 mt-2 italic">Linking to Plantilla automatically fills position, SG, and department details.</p>
-              </div>
-
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="text-sm text-gray-600 mb-1 block flex items-center gap-1">

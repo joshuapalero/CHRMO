@@ -90,13 +90,11 @@ const DashboardHome: React.FC<DashboardHomeProps> = React.memo(({
   searchQuery
 }) => {
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--zed-bg-light)] rounded-[var(--radius-sm)] shadow-[var(--zed-shadow-sm)] border border-[var(--zed-border-light)] p-8 w-full overflow-hidden text-[var(--zed-text-dark)] transition-all duration-300">
+    <div className="w-full space-y-6 text-[var(--zed-text-dark)]">
       <WelcomeBanner user={user} />
       
-      <div className="my-8 h-px bg-[var(--zed-border-light)]" />
-      
-      <div className="relative mb-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+      <div className="relative">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           {statsCards.map((stat) => (
             <StatCard
               key={stat.title}
@@ -108,11 +106,11 @@ const DashboardHome: React.FC<DashboardHomeProps> = React.memo(({
           ))}
         </div>
 
-        {/* Overlay Tables with smooth transitions */}
+        {/* Overlay Tables */}
         {activeTable && (
-          <div className="absolute inset-0 top-0 bg-[var(--zed-bg-light)]/95 backdrop-blur-sm p-6 rounded-[var(--radius-sm)] shadow-[var(--zed-shadow-lg)] border border-[var(--zed-border-light)] z-20 h-[34rem] overflow-y-auto animate-in fade-in zoom-in duration-200">
-            <div className="flex justify-between items-center mb-4 sticky top-0 bg-[var(--zed-bg-light)]/10 py-2">
-              <h3 className="text-lg font-bold text-[var(--zed-text-dark)]">{activeTable} Employees</h3>
+          <div className="absolute inset-x-0 top-0 bg-white p-5 rounded-[var(--radius-sm)] border border-[var(--zed-border-light)] z-20 h-[34rem] overflow-y-auto">
+            <div className="flex justify-between items-center mb-4 sticky top-0 bg-white py-1">
+              <h3 className="text-base font-semibold text-[var(--zed-text-dark)]">{activeTable} Employees</h3>
             </div>
             {activeTable === "Present" && <PresentTable onClose={() => setActiveTable(null)} employees={employeeLists.present} />}
             {activeTable === "Absent" && <AbsentTable onClose={() => setActiveTable(null)} employees={employeeLists.absent} />}
@@ -124,7 +122,7 @@ const DashboardHome: React.FC<DashboardHomeProps> = React.memo(({
       </div>
 
       {/* Alerts Section */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <ExpiringContractsWidget />
         <RegularizationWidget />
       </div>
@@ -228,13 +226,6 @@ export default function HDashboard(): React.ReactElement {
   const isDashboardHome = useMemo(() => 
     location.pathname === "/admin-dashboard" || location.pathname === "/admin-dashboard/", 
   [location.pathname]);
-
-  // --- Profile Completeness Check ---
-  useEffect(() => {
-    if (user?.profileStatus === 'Initial' && location.pathname !== "/admin-dashboard/register") {
-      navigate("/admin-dashboard/register?mode=finalize-setup");
-    }
-  }, [user, navigate, location.pathname]);
 
   // --- Handlers ---
   const handleLogout = async (): Promise<void> => {

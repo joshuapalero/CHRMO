@@ -6,7 +6,6 @@ export { default as EmployeeHeader } from './Directory/EmployeeHeader';
 
 
 // Modals
-export { default as AddEmployeeModal } from './Modals/AddEmployeeModal';
 export { default as EditEmployeeModal } from './Modals/EditEmployeeModal';
 export { default as DeleteEmployeeModal } from './Modals/DeleteEmployeeModal';
 export { default as EditProfileModal } from './Modals/EditProfileModal';

@@ -6,8 +6,8 @@
  * MUST use these helpers to ensure consistent data transformation.
  *
  * Created: 2025-04-14
- * Purpose: Eliminate data sanitization inconsistencies across PDSParserService,
- *          pds.service, and RegistrationService
+ * Purpose: Eliminate data sanitization inconsistencies across PDSParserService
+ *          and pds.service
  */
 
 import { normalizeToIsoDate, excelSerialToIsoDate } from './dateUtils.js';
@@ -22,7 +22,6 @@ import { normalizeToIsoDate, excelSerialToIsoDate } from './dateUtils.js';
  *
  * These patterns are aggregated from:
  * - PDSParserService GARBAGE_PATTERNS
- * - RegistrationService isPlaceholder()
  * - Common CS Form 212 placeholders
  */
 const COMPREHENSIVE_GARBAGE_PATTERNS = [

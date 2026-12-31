@@ -12,7 +12,6 @@ import {
   authentication,
   departments,
   plantillaPositions,
-  plantillaPositionHistory,
   employeeSkills,
   employeeEmergencyContacts,
   employeeCustomFields,
@@ -512,7 +511,7 @@ export const createEmployee = async (req: Request, res: Response, next: NextFunc
       phoneNumber,
       philhealthNumber, pagibigNumber, tinNumber, gsisNumber, umidNumber,
       salaryGrade, stepIncrement, appointmentType, station, positionTitle,
-      itemNumber, positionId, dateAccomplished, pdsQuestions
+      dateAccomplished, pdsQuestions
     } = validatedData;
 
     // Validate department
@@ -575,37 +574,6 @@ export const createEmployee = async (req: Request, res: Response, next: NextFunc
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(passwordToHash, salt);
 
-    // Handle Plantilla — validation only, actual update after employee insert
-    let finalItemNumber = itemNumber || null;
-    let finalPosId = positionId || null;
-    let plantillaPositionTitle: string | null = null;
-
-    if (finalPosId) {
-      const plantilla = await db.query.plantillaPositions.findFirst({
-        where: eq(plantillaPositions.id, finalPosId)
-      });
-      if (plantilla) {
-        if (!plantilla.isVacant) {
-          res.status(409).json({ success: false, message: `Plantilla Item ${plantilla.itemNumber} is already filled.` });
-          return;
-        }
-        finalItemNumber = plantilla.itemNumber;
-        plantillaPositionTitle = plantilla.positionTitle;
-      }
-    } else if (finalItemNumber && finalItemNumber !== 'N/A') {
-      const plantilla = await db.query.plantillaPositions.findFirst({
-        where: eq(plantillaPositions.itemNumber, finalItemNumber)
-      });
-      if (plantilla) {
-        if (!plantilla.isVacant) {
-          res.status(409).json({ success: false, message: `Plantilla Item ${finalItemNumber} is already filled.` });
-          return;
-        }
-        finalPosId = plantilla.id;
-        plantillaPositionTitle = plantilla.positionTitle;
-      }
-    }
-
     // Auto-calculate Regularization Date for Probationary
     let finalRegularizationDate = null;
     if (validatedData.employmentType === 'Probationary' && !validatedData.regularizationDate) {
@@ -644,8 +612,8 @@ export const createEmployee = async (req: Request, res: Response, next: NextFunc
         stepIncrement: stepIncrement || 1,
         appointmentType: appointmentType,
         station: station || null,
-        itemNumber: finalItemNumber,
-        positionId: finalPosId,
+        itemNumber: null,
+        positionId: null,
         dateHired: String(validatedData.dateHired || new Date().toISOString().split('T')[0]),
         contractEndDate: sanitizedData.contractEndDate ? String(sanitizedData.contractEndDate) : null,
         regularizationDate: finalRegularizationDate ? finalRegularizationDate.toISOString().split('T')[0] : null,
@@ -773,21 +741,6 @@ export const createEmployee = async (req: Request, res: Response, next: NextFunc
           await db.insert(employeeDocuments).values(docsToSync);
         }
       }
-    }
-
-    if (finalPosId && newEmployeeIdNum) {
-       const today = new Date().toISOString().split('T')[0];
-       await db.update(plantillaPositions)
-         .set({ incumbentId: newEmployeeIdNum, isVacant: false, filledDate: today })
-         .where(eq(plantillaPositions.id, finalPosId));
-
-       await db.insert(plantillaPositionHistory).values({
-         positionId: finalPosId,
-         employeeId: newEmployeeIdNum,
-         employeeName: formatFullName(lastName, firstName),
-         positionTitle: plantillaPositionTitle,
-         startDate: today
-       });
     }
 
     res.status(201).json({ success: true, message: 'Employee created successfully', employeeId: finalEmployeeId });

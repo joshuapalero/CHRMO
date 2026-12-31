@@ -32,8 +32,7 @@ export default function VerifyAccount() {
     if (stateEmail) setEmail(stateEmail);
     else if (urlEmail) setEmail(urlEmail!);
     else {
-        // If no email, redirect back to register
-        navigate("/register", { replace: true });
+        navigate("/login", { replace: true });
     }
   }, [location, navigate]);
 
@@ -94,40 +93,40 @@ export default function VerifyAccount() {
   if (verifiedData) {
     return (
       <AuthLayout title="Registration Complete">
-        <div className="space-y-8 text-center animate-in zoom-in duration-300">
-          <div className="mx-auto w-20 h-20 bg-green-50 rounded-full flex items-center justify-center border border-green-100 shadow-sm">
-            <ShieldCheck className="h-10 w-10 text-green-600" />
+        <div className="space-y-6 text-center">
+          <div className="mx-auto w-14 h-14 bg-emerald-50 rounded-full flex items-center justify-center border border-emerald-200">
+            <ShieldCheck className="h-7 w-7 text-accent" />
           </div>
           
-          <div className="space-y-2">
-            <h3 className="text-xl font-black text-slate-900">You're all set!</h3>
-            <p className="text-sm text-slate-500 font-medium leading-relaxed">Your account has been successfully verified and activated.</p>
+          <div className="space-y-1.5">
+            <h3 className="text-xl font-semibold text-zinc-950">You're all set</h3>
+            <p className="text-sm text-zinc-600 leading-relaxed">Your account has been successfully verified and activated.</p>
           </div>
 
-          <div className="bg-slate-50 rounded-2xl p-6 border border-slate-100 space-y-4 text-left">
-            <div className="flex justify-between items-center border-b border-slate-200 pb-3">
-              <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Employee ID</span>
-              <span className="text-sm font-bold text-slate-900 font-mono tracking-tighter">{verifiedData.employeeId}</span>
+          <div className="bg-[var(--zed-bg-surface)] rounded-[var(--radius-sm)] p-5 border border-[var(--zed-border-light)] space-y-3 text-left">
+            <div className="flex justify-between items-center border-b border-[var(--zed-border-subtle)] pb-2.5">
+              <span className="text-xs font-medium text-zinc-600">Employee ID</span>
+              <span className="text-sm font-semibold text-zinc-950 font-mono tabular-nums">{verifiedData.employeeId}</span>
             </div>
-            <div className="flex justify-between items-center border-b border-slate-200 pb-3">
-              <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Full Name</span>
-              <span className="text-sm font-bold text-slate-900">{verifiedData.fullName}</span>
+            <div className="flex justify-between items-center border-b border-[var(--zed-border-subtle)] pb-2.5">
+              <span className="text-xs font-medium text-zinc-600">Full Name</span>
+              <span className="text-sm font-semibold text-zinc-950">{verifiedData.fullName}</span>
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Login Email</span>
-              <span className="text-sm font-bold text-slate-900">{verifiedData.email}</span>
+              <span className="text-xs font-medium text-zinc-600">Login Email</span>
+              <span className="text-sm font-semibold text-zinc-950">{verifiedData.email}</span>
             </div>
           </div>
 
-          <div className="space-y-4 pt-4">
+          <div className="space-y-3 pt-2">
             <button
               onClick={() => navigate("/login")}
-              className="w-full bg-slate-900 text-white py-4 rounded-xl font-black text-sm tracking-tight hover:bg-slate-800 transition shadow-lg shadow-slate-200 flex justify-center items-center gap-3 active:scale-95"
+              className="saas-btn saas-btn-primary w-full h-11"
             >
-              Go to Login
-              <ArrowRight size={18} />
+              Go to Sign In
+              <ArrowRight size={16} />
             </button>
-            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+            <p className="text-sm text-zinc-600">
               Admin will grant access to your portal soon
             </p>
           </div>
@@ -140,23 +139,23 @@ export default function VerifyAccount() {
     <AuthLayout title="Verify Your Account">
       <div className="space-y-6">
         <div className="text-center space-y-2">
-            <div className="mx-auto w-12 h-12 bg-green-50 rounded-full flex items-center justify-center border border-green-100">
-                <ShieldCheck className="h-6 w-6 text-green-600" />
+            <div className="mx-auto w-12 h-12 bg-emerald-50 rounded-full flex items-center justify-center border border-emerald-200">
+                <ShieldCheck className="h-6 w-6 text-accent" />
             </div>
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-zinc-600">
                 We've sent a 6-digit code to <br/>
-                <span className="font-medium text-slate-900">{email}</span>
+                <span className="font-semibold text-zinc-950">{email}</span>
             </p>
         </div>
 
         {error && (
-            <div className="p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm animate-in fade-in slide-in-from-top-2 text-center">
+            <div className="px-3.5 py-2.5 bg-red-50 border border-red-200 rounded-[var(--radius-sm)] text-red-700 text-sm text-center">
                 {error}
             </div>
         )}
 
         {success && (
-            <div className="p-3 bg-green-50 border border-green-200 rounded-lg text-green-700 text-sm animate-in fade-in slide-in-from-top-2 text-center">
+            <div className="px-3.5 py-2.5 bg-emerald-50 border border-emerald-200 rounded-[var(--radius-sm)] text-emerald-800 text-sm text-center">
                 {success}
             </div>
         )}
@@ -167,7 +166,7 @@ export default function VerifyAccount() {
             <button
                 type="submit"
                 disabled={loading || otp.length !== 6 || !!success}
-                className="w-full bg-slate-900 text-white py-2.5 rounded-xl font-bold hover:bg-slate-800 transition disabled:opacity-50 disabled:cursor-not-allowed shadow-md flex justify-center items-center gap-2"
+                className="saas-btn saas-btn-primary w-full h-11"
             >
                 {loading ? (
                     <>
@@ -184,22 +183,22 @@ export default function VerifyAccount() {
         </form>
 
         <div className="text-center">
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-zinc-600">
                 Didn't receive the code?{" "}
                 <button
                     type="button"
                     onClick={handleResend}
                     disabled={resendTimer > 0}
-                    className="font-bold text-green-600 hover:text-green-700 disabled:opacity-50 disabled:cursor-not-allowed hover:underline"
+                    className="font-semibold text-accent hover:text-accent-hover disabled:opacity-50 disabled:cursor-not-allowed hover:underline"
                 >
                     {resendTimer > 0 ? `Resend in ${resendTimer}s` : "Resend"}
                 </button>
             </p>
         </div>
 
-        <div className="text-center mt-4">
-             <Link to="/register" className="text-sm text-slate-400 font-bold hover:text-slate-900 transition">
-                Back to Registration
+        <div className="text-center">
+             <Link to="/login" className="text-sm text-zinc-600 font-medium hover:text-zinc-950 transition">
+                Back to Sign In
              </Link>
         </div>
       </div>

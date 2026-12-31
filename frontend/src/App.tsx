@@ -34,7 +34,6 @@ const EmployeeMemos = lazy(() => import("./pages/EmployeeManagementAdmin/AdminMe
 const PlantillaManagement = lazy(() => import("./pages/EmployeeManagementAdmin/PlantillaManagementPage"));
 const OrgChart = lazy(() => import("./pages/EmployeeManagementAdmin/OrgChartPage"));
 const CentralizedManagement = lazy(() => import("./pages/EmployeeManagementAdmin/EmployeeManagementHub"));
-const AdminRegister = lazy(() => import("./pages/EmployeeManagementAdmin/AdminRegister"));
 
 // Recruitment Pages
 const JobPosting = lazy(() => import("./pages/Recruitment/JobPosting"));
@@ -387,14 +386,6 @@ export default function App() {
             element={
               <Suspense fallback={<PageLoader />}>
                 <EmployeeList />
-              </Suspense>
-            }
-          />
-          <Route
-            path="register"
-            element={
-              <Suspense fallback={<PageLoader />}>
-                <AdminRegister />
               </Suspense>
             }
           />

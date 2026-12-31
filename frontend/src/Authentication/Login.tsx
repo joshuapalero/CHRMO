@@ -1,8 +1,8 @@
 import { useState, FormEvent, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { Mail, Lock, Eye, EyeOff, Loader2, CheckCircle, ArrowLeft } from "lucide-react";
+import { Eye, EyeOff, Loader2, CheckCircle } from "lucide-react";
 import AuthLayout from "@/components/Custom/Auth/AuthLayout";
-import { useAuthStore, useToastStore, useFormWizardStore } from "@/stores";
+import { useAuthStore, useToastStore } from "@/stores";
 import api from "@/api/axios";
 import axios, { AxiosError } from "axios";
 import OTPInput from "./OTPInput";
@@ -31,7 +31,6 @@ const Login: React.FC = () => {
   const navigate = useNavigate();
   const setUser = useAuthStore((state) => state.setUser);
   const logout = useAuthStore((state) => state.logout);
-  const resetWizard = useFormWizardStore((state) => state.resetWizard);
   const showToast = useToastStore((state) => state.showToast);
 
   const [identifier, setIdentifier] = useState("");
@@ -77,7 +76,6 @@ const Login: React.FC = () => {
 
     // 1. Clear Zustand Stores
     logout(); // Resets authStore
-    resetWizard(); // Resets registration/PDS wizard
 
     // 2. Wipe Browser Storage
     localStorage.clear();
@@ -121,15 +119,11 @@ const Login: React.FC = () => {
         setUser(user);
         showToast("Login successful!", "success");
         
-        if (user.profileStatus === 'Initial') {
-          navigate("/admin-dashboard/register?mode=finalize-setup&type=old&duties=Standard");
+        const role = user.role?.toLowerCase();
+        if (role === 'administrator' || role === 'human resource') {
+          navigate("/admin-dashboard");
         } else {
-          const role = user.role?.toLowerCase();
-          if (role === 'administrator' || role === 'human resource') {
-            navigate("/admin-dashboard");
-          } else {
-            navigate("/employee-dashboard");
-          }
+          navigate("/employee-dashboard");
         }
       }
     } catch (err: unknown) {
@@ -148,18 +142,17 @@ const Login: React.FC = () => {
   const handle2FASuccess = (user: User) => {
     setUser(user);
     showToast("Login successful!", "success");
-    if (!user.employeeId) {
-      navigate("/admin-dashboard/register?mode=finalize-setup");
-    } else {
+    const role = user.role?.toLowerCase();
+    if (role === 'administrator' || role === 'human resource') {
       navigate("/admin-dashboard");
+    } else {
+      navigate("/employee-dashboard");
     }
   };
 
-  const labelClass = "text-[11px] font-bold text-gray-600 mb-1.5 ml-1 block";
-  const inputContainerClass = "relative flex items-center bg-gray-100/60 border-[1.5px] border-gray-200 rounded-lg focus-within:ring-4 focus-within:ring-gray-100 focus-within:border-accent transition-all overflow-hidden shadow-sm h-11";
-  const iconClass = "absolute left-4 text-gray-400";
-  const inputClass = "w-full bg-transparent pl-12 pr-4 h-full text-sm font-bold text-gray-900 outline-none placeholder:text-gray-400 placeholder:font-normal";
-  const buttonClass = "w-full h-12 bg-accent text-white rounded-xl font-black text-sm hover:bg-accent-hover transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-xl flex justify-center items-center gap-2 active:scale-95";
+  const labelClass = "block text-sm font-medium text-zinc-900 mb-1.5";
+  const inputClass = "saas-input";
+  const buttonClass = "saas-btn saas-btn-primary w-full h-11";
 
   if (show2FA) {
     return (
@@ -169,8 +162,8 @@ const Login: React.FC = () => {
       >
         <div className="space-y-6">
           <div className="flex justify-center">
-            <div className="bg-blue-50 p-4 rounded-full border border-blue-100">
-              <CheckCircle className="text-accent w-8 h-8" />
+            <div className="bg-emerald-50 p-3.5 rounded-full border border-emerald-200">
+              <CheckCircle className="text-accent w-7 h-7" />
             </div>
           </div>
           
@@ -201,7 +194,7 @@ const Login: React.FC = () => {
             }}
           />
 
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-3">
             <button
               onClick={() => verify2FAMutation.mutate({ identifier: loginIdentifier, otp: otpValue }, {
                 onSuccess: (response: unknown) => {
@@ -223,12 +216,10 @@ const Login: React.FC = () => {
                 onSuccess: () => showToast("New code sent!", "success")
               })}
               disabled={resend2FAMutation.isPending}
-              className="text-xs font-bold text-accent hover:text-accent-hover disabled:opacity-50 transition-colors"
+              className="text-sm font-medium text-accent hover:text-accent-hover disabled:opacity-50 transition-colors py-1"
             >
               {resend2FAMutation.isPending ? "Sending code..." : "Resend verification code"}
             </button>
-
-
           </div>
         </div>
       </AuthLayout>
@@ -242,72 +233,69 @@ const Login: React.FC = () => {
     >
       <div className="space-y-5">
         {error && (
-          <div className="bg-red-50 text-red-600 p-3 rounded-lg text-xs font-medium flex items-center gap-2 border border-red-100">
-            <span className="w-1 h-1 bg-red-600 rounded-full shrink-0" />
+          <div className="bg-red-50 text-red-700 px-3.5 py-2.5 rounded-[var(--radius-sm)] text-sm border border-red-200">
             {error}
           </div>
         )}
 
         <form onSubmit={handleLogin} className="space-y-4">
           <div>
-            <label className={labelClass}>Email or Employee ID</label>
-            <div className={inputContainerClass}>
-              <Mail className={iconClass} size={16} />
-              <input
-                type="text"
-                value={identifier}
-                onChange={(e) => {
-                    setIdentifier(e.target.value);
-                }}
-                className={inputClass}
-                placeholder="name@agency.gov.ph"
-                required
-              />
-            </div>
+            <label htmlFor="login-identifier" className={labelClass}>Email or Employee ID</label>
+            <input
+              id="login-identifier"
+              type="text"
+              value={identifier}
+              onChange={(e) => {
+                setIdentifier(e.target.value);
+              }}
+              className={inputClass}
+              placeholder="name@agency.gov.ph"
+              autoComplete="username"
+              required
+            />
           </div>
 
           <div>
-            <div className="flex justify-between items-center">
-              <label className={labelClass}>Password</label>
-              <Link to="/forgot-password" className="text-xs font-semibold text-accent hover:text-accent-hover mb-1.5 mr-1">
+            <div className="flex justify-between items-center mb-1.5">
+              <label htmlFor="login-password" className="text-sm font-medium text-zinc-900">Password</label>
+              <Link to="/forgot-password" className="text-sm font-medium text-accent hover:text-accent-hover">
                 Forgot?
               </Link>
             </div>
-            <div className={inputContainerClass}>
-              <Lock className={iconClass} size={16} />
+            <div className="relative">
               <input
+                id="login-password"
                 type={showPassword ? "text" : "password"}
                 value={password}
                 onChange={(e) => {
-                    setPassword(e.target.value);
+                  setPassword(e.target.value);
                 }}
-                className={inputClass}
-                placeholder="••••••••"
+                className="saas-input pr-11"
+                placeholder="Enter your password"
+                autoComplete="current-password"
                 required
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3.5 text-gray-400 hover:text-gray-600 transition-colors"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-900 p-1"
               >
-                {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
               </button>
             </div>
           </div>
 
-          <div className="flex items-center py-1">
-            <label className="flex items-center gap-2 cursor-pointer group">
-              <div className="relative flex items-center">
-                <input
-                  type="checkbox"
-                  checked={rememberMe}
-                  onChange={(e) => setRememberMe(e.target.checked)}
-                  className="peer sr-only"
-                />
-                <div className="w-4 h-4 border-2 border-gray-300 rounded peer-checked:bg-accent peer-checked:border-accent transition-all" />
-                <CheckCircle className="absolute inset-0 text-white opacity-0 peer-checked:opacity-100 scale-50 peer-checked:scale-75 transition-all" size={16} />
-              </div>
-              <span className="text-xs font-medium text-gray-500 group-hover:text-gray-900 transition-colors">Keep me signed in</span>
+          <div className="flex items-center">
+            <label htmlFor="remember-me" className="inline-flex items-center gap-2.5 cursor-pointer select-none py-1">
+              <input
+                id="remember-me"
+                type="checkbox"
+                checked={rememberMe}
+                onChange={(e) => setRememberMe(e.target.checked)}
+                className="h-4 w-4 rounded-[3px] border-zinc-300 accent-emerald-700 cursor-pointer"
+              />
+              <span className="text-sm text-zinc-700">Keep me signed in</span>
             </label>
           </div>
 
@@ -324,12 +312,12 @@ const Login: React.FC = () => {
           </button>
         </form>
 
-        <div className="text-center pt-2">
+        <div className="text-center pt-1">
           <Link 
             to="/setup-portal" 
             onClick={handleSetupClick}
-            className={`text-xs font-bold transition-colors tracking-tight ${
-              showSetupLink ? 'text-gray-600 hover:text-gray-900 underline underline-offset-4 ring-offset-4' : 'text-gray-400 hover:text-gray-900'
+            className={`text-sm font-medium transition-colors ${
+              showSetupLink ? 'text-zinc-700 hover:text-zinc-950 underline underline-offset-4' : 'text-zinc-600 hover:text-zinc-950 underline underline-offset-4'
             }`}
           >
             Initialize portal

@@ -1,8 +1,8 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { login, googleLogin, logout, verifyTwoFactorOTP, resendTwoFactorOTP, register, forgotPassword, resetPassword, setupPortal } from '@/Service/Auth';
+import { login, googleLogin, logout, verifyTwoFactorOTP, resendTwoFactorOTP, forgotPassword, resetPassword, setupPortal } from '@/Service/Auth';
 import { useAuthStore } from '@/stores/authStore';
 import { useNavigate } from 'react-router-dom';
-import { LoginInput, RegisterInput, VerifyOTPInput, ResendOTPInput } from '@/schemas/authSchema';
+import { LoginInput, VerifyOTPInput, ResendOTPInput } from '@/schemas/authSchema';
 
 export const useLoginMutation = () => {
     const setUser = useAuthStore((state) => state.setUser);
@@ -76,12 +76,6 @@ export const useVerify2FAMutation = () => {
 export const useResend2FAMutation = () => {
     return useMutation({
         mutationFn: (data: ResendOTPInput) => resendTwoFactorOTP(data)
-    });
-};
-
-export const useRegisterMutation = () => {
-    return useMutation({
-        mutationFn: ({ data, mode }: { data: RegisterInput | FormData; mode?: string }) => register(data, mode)
     });
 };
 

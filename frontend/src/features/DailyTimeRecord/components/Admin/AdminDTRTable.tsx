@@ -1,8 +1,16 @@
-import React from "react";
-import { Edit, FileText } from "lucide-react";
-import { TABLE_COLUMNS, TableColumn } from "../../Constants/adminDTR.constant";
-import { DTRRecord, DTRFilters } from "../../Utils/adminDTRUtils";
-import { formatDuration } from "@/utils/formatters";
+import React from 'react';
+import { SquarePen, FileText, Clock } from 'lucide-react';
+import { TABLE_COLUMNS, TableColumn } from '../../Constants/adminDTR.constant';
+import { DTRRecord, DTRFilters } from '../../Utils/adminDTRUtils';
+import { formatDuration } from '@/utils/formatters';
+import {
+  TableFrame,
+  TableStatusBadge,
+  TablePersonCell,
+  TableMonoCell,
+  TableActionButton,
+  TableEmptyState,
+} from '@/components/CustomUI/DataTablePrimitives';
 
 interface AdminDTRTableProps {
   currentItems: DTRRecord[];
@@ -13,156 +21,166 @@ interface AdminDTRTableProps {
   onReview?: (item: DTRRecord) => void;
 }
 
-// Helper to get alignment class
 const getAlignClass = (align: TableColumn['align']): string => {
   switch (align) {
-    case 'center': return 'text-center';
-    case 'right': return 'text-right';
-    default: return 'text-left';
+    case 'center':
+      return 'text-center';
+    case 'right':
+      return 'text-right';
+    default:
+      return 'text-left';
   }
 };
 
-// Type-safe cell renderer
-const renderCell = (
-  item: DTRRecord, 
-  column: TableColumn, 
-  getStatusBadge: (status: string) => string
-): React.ReactNode => {
+const renderCell = (item: DTRRecord, column: TableColumn): React.ReactNode => {
   const value = item[column.key];
-  
-  // Special rendering for status column
+
   if (column.key === 'status') {
-    return (
-      <span 
-        className={`${getStatusBadge(String(value))} px-2 py-1 text-xs font-xs inline-block rounded-full`}
-      >
-        {String(value)}
-      </span>
-    );
+    return <TableStatusBadge label={String(value || 'Pending')} />;
   }
-  
-  // Special rendering for name column to include department
+
   if (column.key === 'name') {
-    const employeeName = item.name || 'Unknown Employee';
-    const departmentName = item.department || 'No Department';
-    
+    const employeeName = item.name || 'Unknown employee';
+    const departmentName = item.department || 'No department';
     return (
-      <div className="flex flex-col">
-        <span className={`text-sm font-medium ${employeeName === 'Unknown Employee' ? 'text-gray-400 italic' : 'text-gray-900'}`}>
-          {employeeName}
-        </span>
-        <span className="text-xs text-gray-500">{departmentName}</span>
-      </div>
+      <TablePersonCell
+        name={employeeName}
+        subtitle={departmentName}
+        muted={employeeName === 'Unknown employee'}
+      />
     );
   }
 
-  // Special rendering for lates/undertime
-  if (column.key === 'lateMinutes' || column.key === 'undertimeMinutes') {
-    return formatDuration(Number(value || 0));
+  if (column.key === 'lateMinutes') {
+    const mins = Number(value || 0);
+    return (
+      <TableMonoCell
+        value={formatDuration(mins)}
+        tone={mins > 0 ? 'danger' : 'muted'}
+      />
+    );
   }
 
-  // Special rendering for duties
+  if (column.key === 'undertimeMinutes') {
+    const mins = Number(value || 0);
+    return (
+      <TableMonoCell
+        value={formatDuration(mins)}
+        tone={mins > 0 ? 'warning' : 'muted'}
+      />
+    );
+  }
+
   if (column.key === 'duties') {
-    const rawValue = String(value);
-    // Don't render the badge if it's N/A, undefined, or empty
-    if (!rawValue || rawValue === 'undefined' || rawValue === 'null' || rawValue === 'N/A' || rawValue === 'No Schedule') {
-       return <span className="text-gray-400 text-xs">-</span>;
+    const rawValue = String(value ?? '').trim();
+    if (
+      !rawValue ||
+      rawValue === 'undefined' ||
+      rawValue === 'null' ||
+      rawValue === 'N/A' ||
+      rawValue === 'No Schedule'
+    ) {
+      return <span className="text-zinc-400">—</span>;
     }
 
     const isIrregular = rawValue.toLowerCase().includes('irregular');
     return (
-      <span className={`px-2 py-1 text-xs font-semibold rounded-full ${isIrregular ? 'bg-purple-100 text-purple-800' : 'bg-blue-50 text-blue-700'}`}>
-        {rawValue}
-      </span>
+      <TableStatusBadge
+        label={rawValue}
+        tone={isIrregular ? 'amber' : 'blue'}
+        showDot={false}
+      />
     );
   }
-  
-  const cellValue = item[column.key];
-  return String(cellValue ?? '-');
+
+  if (
+    column.key === 'employeeId' ||
+    column.key === 'date' ||
+    column.key === 'timeIn' ||
+    column.key === 'timeOut' ||
+    column.key === 'hoursWorked' ||
+    column.key === 'shift'
+  ) {
+    return <TableMonoCell value={value ? String(value) : null} />;
+  }
+
+  return value ? String(value) : <span className="text-zinc-400">—</span>;
 };
 
-export const AdminDTRTable: React.FC<AdminDTRTableProps> = ({ 
-  currentItems,  
-  getStatusBadge, 
-  debouncedSearchQuery, 
+export const AdminDTRTable: React.FC<AdminDTRTableProps> = ({
+  currentItems,
+  debouncedSearchQuery,
   filters,
   onEdit,
   onReview,
 }) => {
-  const hasActiveFilters = debouncedSearchQuery || Object.values(filters).some(v => v);
-  
+  const hasActiveFilters = Boolean(
+    debouncedSearchQuery || Object.values(filters).some((v) => v)
+  );
+
   return (
-    <div className="flex-1 overflow-hidden rounded-xl bg-[#F8F9FA] p-1">
-      <div className="overflow-x-auto bg-gray-50 rounded-lg">
-        <table className="w-full min-w-[1200px]">
-          <thead className="bg-gray-200 shadow-md text-gray-700">
-            <tr>
-              {TABLE_COLUMNS.map((column) => (
-                <th 
-                  key={column.key} 
-                  className={`px-6 py-4 ${getAlignClass(column.align)} text-sm font-bold tracking-wide whitespace-nowrap`}
-                >
-                  {column.header}
-                </th>
-              ))}
-              <th className="px-6 py-4 text-center text-sm font-bold tracking-wide whitespace-nowrap">
-                Actions
+    <TableFrame>
+      <table className="saas-table min-w-[1160px]">
+        <thead>
+          <tr>
+            {TABLE_COLUMNS.map((column) => (
+              <th key={column.key} className={getAlignClass(column.align)}>
+                {column.header}
               </th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-slate-100">
-            {currentItems.length > 0 ? (
-              <>
-                {currentItems.map((item) => (
-                  <tr key={item.id} className="hover:bg-[#F8F9FA] hover:shadow-xl transition-colors">
-                    {TABLE_COLUMNS.map((column) => (
-                      <td 
-                        key={column.key} 
-                        className={`px-6 py-4 text-sm text-gray-800 whitespace-nowrap ${getAlignClass(column.align)}`}
-                      >
-                        {renderCell(item, column, getStatusBadge)}
-                      </td>
-                    ))}
-                    <td className="px-6 py-4 text-sm text-gray-800 text-center whitespace-nowrap">
-                      <div className="flex justify-center space-x-2">
-                        {item.correctionStatus === 'Pending' && (
-                          <button
-                            onClick={() => onReview && onReview(item)}
-                            className="p-2 text-gray-400 hover:bg-gray-100 rounded-full transition-colors"
-                            title="Review Correction Request"
-                          >
-                            <FileText size={18} />
-                          </button>
-                        )}
-                        <button
-                          onClick={() => onEdit(item)}
-                          className="p-2 text-gray-400 hover:bg-gray-100 rounded-full transition-colors"
-                          title="Edit Record"
-                        >
-                          <Edit size={18} />
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
+            ))}
+            <th className="text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {currentItems.length > 0 ? (
+            currentItems.map((item) => (
+              <tr key={item.id}>
+                {TABLE_COLUMNS.map((column) => (
+                  <td
+                    key={column.key}
+                    className={`whitespace-nowrap ${getAlignClass(column.align)}`}
+                  >
+                    {renderCell(item, column)}
+                  </td>
                 ))}
-              </>
-            ) : (
-              <tr>
-                <td colSpan={TABLE_COLUMNS.length + 1} className="px-6 py-12 text-center">
-                  <div className="flex flex-col items-center justify-center text-gray-500">
-                    <p className="text-lg font-medium">No records found</p>
-                    <p className="text-sm mt-1">
-                      {hasActiveFilters
-                        ? "Try adjusting your filters or search terms" 
-                        : "No data available"}
-                    </p>
+                <td className="text-right whitespace-nowrap">
+                  <div className="inline-flex items-center justify-end gap-1">
+                    {item.correctionStatus === 'Pending' && onReview && (
+                      <TableActionButton
+                        variant="primary"
+                        onClick={() => onReview(item)}
+                        title="Review correction request"
+                        aria-label="Review correction request"
+                      >
+                        <FileText className="w-4 h-4" />
+                        <span>Review</span>
+                      </TableActionButton>
+                    )}
+                    <TableActionButton
+                      onClick={() => onEdit(item)}
+                      title="Edit record"
+                      aria-label="Edit DTR record"
+                    >
+                      <SquarePen className="w-4 h-4" />
+                    </TableActionButton>
                   </div>
                 </td>
               </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
-    </div>
+            ))
+          ) : (
+            <TableEmptyState
+              colSpan={TABLE_COLUMNS.length + 1}
+              icon={<Clock className="w-5 h-5" strokeWidth={1.75} />}
+              title="No DTR records found"
+              description={
+                hasActiveFilters
+                  ? 'Try adjusting your filters or search terms.'
+                  : 'No daily time records are available yet.'
+              }
+            />
+          )}
+        </tbody>
+      </table>
+    </TableFrame>
   );
 };

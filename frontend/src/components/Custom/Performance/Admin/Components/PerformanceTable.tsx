@@ -1,8 +1,16 @@
 import React from 'react';
-import { Search, ArrowRight } from "lucide-react";
-import { TABLE_HEADERS } from "@/components/Custom/Performance/constants/adminPerformance.constant";
+import { ArrowRight, BarChart3 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { TABLE_HEADERS } from '@/components/Custom/Performance/constants/adminPerformance.constant';
 import { PerformanceTableItem } from '@/components/Custom/Performance/Utils/adminPerformanceUtils';
+import TableSkeleton from '@/components/Custom/Shared/TableSkeleton';
+import {
+  TableFrame,
+  TableStatusBadge,
+  TableMonoCell,
+  TableActionButton,
+  TableEmptyState,
+} from '@/components/CustomUI/DataTablePrimitives';
 
 interface FiltersState {
   department: string;
@@ -19,105 +27,121 @@ interface PerformanceTableProps {
   isLoading: boolean;
 }
 
-export const PerformanceTable: React.FC<PerformanceTableProps> = ({ 
-  currentItems, 
-  getStatusBadge, 
-  debouncedSearchQuery, 
-  filters, 
-  isLoading 
+export const PerformanceTable: React.FC<PerformanceTableProps> = ({
+  currentItems,
+  debouncedSearchQuery,
+  filters,
+  isLoading,
 }) => {
   const navigate = useNavigate();
-  const hasActiveFilters = debouncedSearchQuery || Object.values(filters).some(v => v && v !== 'All Status');
+  const hasActiveFilters = Boolean(
+    debouncedSearchQuery ||
+      Object.values(filters).some((v) => v && v !== 'All Status')
+  );
 
-  const handleView = (reviewId?: string | number, employeeDbId?: string | number) => {
+  const handleView = (
+    reviewId?: string | number,
+    employeeDbId?: string | number
+  ) => {
     if (reviewId) {
-        navigate(`/admin-dashboard/performance/reviews/${reviewId}`);
+      navigate(`/admin-dashboard/performance/reviews/${reviewId}`);
     } else if (employeeDbId) {
-        navigate(`/admin-dashboard/performance/reviews/new?employeeId=${employeeDbId}`);
+      navigate(`/admin-dashboard/performance/reviews/new?employeeId=${employeeDbId}`);
     }
   };
-  
-  // Master Design: Minimalist Monochrome Badge Logic
-  const getBadgeStyle = (status?: string) => {
-      const s = status?.toLowerCase() || '';
-      if (s.includes('completed') || s.includes('finalized') || s.includes('acknowledged')) return 'bg-white text-gray-800 border border-gray-300';
-      if (s.includes('pending') || s.includes('process')) return 'bg-black text-white border border-black';
-      if (s.includes('draft')) return 'bg-gray-50 text-gray-400 border border-gray-100';
-      return 'bg-gray-50 text-gray-500 border border-gray-200';
-  }
 
   if (isLoading) {
     return (
-      <div className="w-full h-64 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-100 mt-6">
-        <div className="flex flex-col items-center gap-3">
-          <div className="w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
-          <p className="text-gray-500 text-sm font-medium">Loading performance records...</p>
-        </div>
+      <div className="mt-6">
+        <TableSkeleton rows={6} cols={TABLE_HEADERS.length} />
       </div>
     );
   }
 
   return (
-    <div className="flex-1 overflow-hidden rounded-xl bg-[#F8F9FA] p-1 mt-6">
-      <div className="overflow-x-auto bg-gray-50 rounded-lg">
-        <table className="w-full min-w-[1000px]">
-          <thead className="bg-gray-200 shadow-md text-gray-700">
+    <div className="mt-6">
+      <TableFrame>
+        <table className="saas-table min-w-[980px]">
+          <thead>
             <tr>
               {TABLE_HEADERS.map((header: string) => (
-                <th key={header} className="px-6 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap">
+                <th
+                  key={header}
+                  className={
+                    header.toLowerCase().includes('score') ||
+                    header.toLowerCase().includes('rating')
+                      ? 'text-right'
+                      : 'text-left'
+                  }
+                >
                   {header}
                 </th>
               ))}
-              <th className="px-6 py-4 text-right text-sm font-bold tracking-wide whitespace-nowrap">Action</th>
+              <th className="text-right">Action</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
-            {currentItems.length ? (
+          <tbody>
+            {currentItems.length > 0 ? (
               currentItems.map((item) => (
-                <tr 
-                    key={`${item.id}-${item.reviewId || 'new'}`} 
-                    className="hover:bg-[#F8F9FA] hover:shadow-xl transition-colors cursor-pointer group"
-                    onClick={() => handleView(item.reviewId, item.employeeDbId)}
+                <tr
+                  key={`${item.id}-${item.reviewId || 'new'}`}
+                  className="cursor-pointer"
+                  onClick={() => handleView(item.reviewId, item.employeeDbId)}
                 >
-                  <td className="px-6 py-4">
-                    <span className={`${getBadgeStyle(item.status)} px-2.5 py-1 text-[10px] font-bold tracking-wider rounded inline-block`}>
-                      {item.status}
-                    </span>
+                  <td>
+                    <TableStatusBadge label={item.status} />
                   </td>
-                  <td className="px-6 py-4 text-xs font-bold text-gray-900">{item.id}</td>
-                  <td className="px-6 py-4">
-                      <div className="text-sm font-bold text-gray-900">{item.name}</div>
+                  <td>
+                    <TableMonoCell value={item.id} />
                   </td>
-                  <td className="px-6 py-4 text-xs text-gray-500 font-medium">{item.department}</td>
-                  <td className="px-6 py-4 text-xs text-gray-500 font-medium">{item.jobTitle}</td>
-                  <td className="px-6 py-4 text-xs text-gray-400 font-medium">{item.lastEvaluation}</td>
-                  <td className="px-6 py-4">
-                      {item.score ? <span className="text-lg font-black text-gray-900">{item.score}</span> : <span className="text-gray-300 text-xs italic">Pending</span>}
+                  <td className="font-medium text-zinc-950 whitespace-nowrap">
+                    {item.name}
                   </td>
-                  <td className="px-6 py-4 text-right">
-                    <div className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white border border-gray-100 text-gray-300 group-hover:border-gray-300 group-hover:text-gray-900 transition-all">
-                        <ArrowRight size={16} />
-                    </div>
+                  <td className="text-zinc-700 whitespace-nowrap">
+                    {item.department}
+                  </td>
+                  <td className="text-zinc-700 whitespace-nowrap">
+                    {item.jobTitle}
+                  </td>
+                  <td>
+                    <TableMonoCell value={item.lastEvaluation || null} tone="muted" />
+                  </td>
+                  <td className="text-right">
+                    {item.score ? (
+                      <span className="saas-table-mono text-zinc-950 font-semibold text-sm">
+                        {item.score}
+                      </span>
+                    ) : (
+                      <span className="text-xs text-zinc-400 italic">Pending</span>
+                    )}
+                  </td>
+                  <td className="text-right">
+                    <TableActionButton
+                      stopPropagation
+                      onClick={() => handleView(item.reviewId, item.employeeDbId)}
+                      title="Open review"
+                      aria-label={`Open review for ${item.name}`}
+                    >
+                      <ArrowRight className="w-4 h-4" />
+                    </TableActionButton>
                   </td>
                 </tr>
               ))
             ) : (
-              <tr>
-                <td colSpan={TABLE_HEADERS.length + 1} className="px-6 py-16 text-center">
-                  <div className="flex flex-col items-center justify-center text-gray-400">
-                    <p className="text-sm font-bold text-gray-600">No records found</p>
-                    <p className="text-xs mt-1 text-gray-400">
-                      {hasActiveFilters
-                        ? "Try adjusting your filters" 
-                        : "No performance data available"}
-                    </p>
-                  </div>
-                </td>
-              </tr>
+              <TableEmptyState
+                colSpan={TABLE_HEADERS.length + 1}
+                icon={<BarChart3 className="w-5 h-5" strokeWidth={1.75} />}
+                title="No performance records found"
+                description={
+                  hasActiveFilters
+                    ? 'Try adjusting your filters or search terms.'
+                    : 'No performance data available yet.'
+                }
+              />
             )}
           </tbody>
         </table>
-      </div>
+      </TableFrame>
     </div>
   );
 };

@@ -1,7 +1,15 @@
 import React, { memo, useMemo, useCallback } from 'react';
-import { RefreshCw, Eye, SquarePen, Trash2 } from 'lucide-react';
-// @ts-ignore
-import { formatDate, getStatusBadge, getPriorityBadge } from '../Shared/memoUtils';
+import { Eye, SquarePen, Trash2, FileText } from 'lucide-react';
+import { formatDate } from '../Shared/memoUtils';
+import {
+  TableFrame,
+  TableStatusBadge,
+  TablePersonCell,
+  TableMonoCell,
+  TableActionButton,
+  TableEmptyState,
+} from '@/components/CustomUI/DataTablePrimitives';
+import TableSkeleton from '@/components/Custom/Shared/TableSkeleton';
 
 interface Memo {
   id: number;
@@ -28,61 +36,61 @@ interface MemoRowProps {
   onDelete: (memo: Memo) => void;
 }
 
-// Memoized table row component
 const MemoRow: React.FC<MemoRowProps> = memo(({ memo, onView, onEdit, onDelete }) => {
   const handleView = useCallback(() => onView(memo), [memo, onView]);
   const handleEdit = useCallback(() => onEdit(memo), [memo, onEdit]);
   const handleDelete = useCallback(() => onDelete(memo), [memo, onDelete]);
 
   return (
-    <tr className="hover:bg-[#F8F9FA] hover:shadow-xl transition-colors group bg-white">
-      <td className="px-6 py-4">
-        <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold tracking-wider ${getStatusBadge(memo.status)}`}>
-          {memo.status}
-        </span>
+    <tr>
+      <td>
+        <TableStatusBadge label={memo.status} />
       </td>
-      <td className="px-6 py-4 text-sm font-medium text-gray-700 whitespace-nowrap">{memo.memoNumber}</td>
-      <td className="px-6 py-4 text-sm text-gray-800 whitespace-nowrap">{memo.memoType}</td>
-      <td className="px-6 py-4 text-sm text-gray-800">
-        <div>
-          <div className="text-sm font-semibold text-gray-800 whitespace-nowrap">{memo.employeeName}</div>
-          <div className="text-xs text-gray-500 truncate max-w-[200px]" title={memo.department}>{memo.department || 'N/A'}</div>
-        </div>
+      <td>
+        <TableMonoCell value={memo.memoNumber} />
       </td>
-      <td className="px-6 py-4 text-sm text-gray-600 min-w-[300px] max-w-[400px]">
+      <td className="text-zinc-800 whitespace-nowrap">{memo.memoType}</td>
+      <td>
+        <TablePersonCell
+          name={memo.employeeName}
+          subtitle={memo.department || 'No department'}
+        />
+      </td>
+      <td className="text-zinc-800 min-w-[240px] max-w-[380px]">
         <div className="truncate" title={memo.subject}>
           {memo.subject}
         </div>
       </td>
-      <td className="px-6 py-4">
-        <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold tracking-wider ${getPriorityBadge(memo.priority)}`}>
-          {memo.priority}
-        </span>
+      <td>
+        <TableStatusBadge label={memo.priority} />
       </td>
-      <td className="px-6 py-4 text-xs font-mono text-gray-400 whitespace-nowrap">{formatDate(memo.createdAt)}</td>
-      <td className="px-6 py-4">
-        <div className="flex items-center justify-center gap-2 transition-opacity">
-          <button
+      <td>
+        <TableMonoCell value={formatDate(memo.createdAt)} tone="muted" />
+      </td>
+      <td className="text-right">
+        <div className="inline-flex items-center justify-end gap-1">
+          <TableActionButton
             onClick={handleView}
-            className="p-2 border border-gray-100 bg-white hover:bg-blue-50 text-gray-400 hover:text-blue-600 rounded-lg transition-colors shadow-sm"
-            title="View"
+            title="View memo"
+            aria-label={`View ${memo.memoNumber}`}
           >
-            <Eye size={16} />
-          </button>
-          <button
+            <Eye className="w-4 h-4" />
+          </TableActionButton>
+          <TableActionButton
             onClick={handleEdit}
-            className="p-2 border border-gray-100 bg-white hover:bg-amber-50 text-gray-400 hover:text-amber-600 rounded-lg transition-colors shadow-sm"
-            title="Edit"
+            title="Edit memo"
+            aria-label={`Edit ${memo.memoNumber}`}
           >
-            <SquarePen size={16} />
-          </button>
-          <button
+            <SquarePen className="w-4 h-4" />
+          </TableActionButton>
+          <TableActionButton
+            variant="danger"
             onClick={handleDelete}
-            className="p-2 border border-gray-100 bg-white hover:bg-red-50 text-gray-400 hover:text-red-600 rounded-lg transition-colors shadow-sm"
-            title="Delete"
+            title="Delete memo"
+            aria-label={`Delete ${memo.memoNumber}`}
           >
-            <Trash2 size={16} />
-          </button>
+            <Trash2 className="w-4 h-4" />
+          </TableActionButton>
         </div>
       </td>
     </tr>
@@ -102,8 +110,16 @@ interface MemoTableProps {
   onDelete: (memo: Memo) => void;
 }
 
-const MemoTable: React.FC<MemoTableProps> = memo(({ memos, loading, page = 1, totalPages = 1, onPageChange, onView, onEdit, onDelete }) => {
-  // Memoize the rows rendering
+const MemoTable: React.FC<MemoTableProps> = memo(({
+  memos,
+  loading,
+  page = 1,
+  totalPages = 1,
+  onPageChange,
+  onView,
+  onEdit,
+  onDelete,
+}) => {
   const tableRows = useMemo(() => {
     return memos.map((memo) => (
       <MemoRow
@@ -117,81 +133,65 @@ const MemoTable: React.FC<MemoTableProps> = memo(({ memos, loading, page = 1, to
   }, [memos, onView, onEdit, onDelete]);
 
   if (loading) {
-    return (
-      <div className="bg-white rounded-xl shadow-sm flex-1 overflow-hidden">
-        <div className="flex items-center justify-center h-64">
-          <RefreshCw className="w-8 h-8 text-gray-400 animate-spin" />
-        </div>
-      </div>
-    );
+    return <TableSkeleton rows={6} cols={7} />;
   }
 
   if (memos.length === 0) {
     return (
-      <div className="bg-white rounded-xl shadow-sm flex-1 overflow-hidden">
-        <div className="flex flex-col items-center justify-center h-64 text-gray-400">
-          <p className="text-gray-600 font-medium">No memos found</p>
-          <p className="text-sm text-gray-400">Create a new memo to get started</p>
-        </div>
-      </div>
+      <TableFrame>
+        <TableEmptyState
+          icon={<FileText className="w-5 h-5" strokeWidth={1.75} />}
+          title="No memos found"
+          description="Create a new memo to get started."
+        />
+      </TableFrame>
     );
   }
 
-  return (
-    <div className="bg-white rounded-xl shadow-sm flex-1 overflow-hidden border border-gray-100">
-      <div className="overflow-x-auto">
-        <table className="w-full">
-          <thead className="bg-gray-200 shadow-md text-gray-700">
-            <tr>
-              <th className="px-6 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap">Status</th>
-              <th className="px-6 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap">Memo #</th>
-              <th className="px-6 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap">Type</th>
-              <th className="px-6 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap">Employee</th>
-              <th className="px-6 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap">Subject</th>
-              <th className="px-6 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap">Priority</th>
-              <th className="px-6 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap">Date</th>
-              <th className="px-6 py-4 text-center text-sm font-bold tracking-wide whitespace-nowrap">Actions</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-slate-100">
-            {tableRows}
-          </tbody>
-        </table>
-      </div>
-      
-      {/* Pagination Footer */}
-      {totalPages > 1 && onPageChange && (
-        <div className="flex items-center justify-between px-6 py-4 border-t border-gray-100 bg-gray-50">
-          <div className="text-sm text-gray-600">
-            Page <span className="font-medium text-gray-900">{page}</span> of <span className="font-medium text-gray-900">{totalPages}</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => onPageChange(page - 1)}
-              disabled={page <= 1}
-              className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
-                page <= 1 
-                  ? 'bg-gray-100 text-gray-400 cursor-not-allowed' 
-                  : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50 active:bg-gray-100'
-              }`}
-            >
-              Previous
-            </button>
-            <button
-              onClick={() => onPageChange(page + 1)}
-              disabled={page >= totalPages}
-              className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
-                page >= totalPages 
-                  ? 'bg-gray-100 text-gray-400 cursor-not-allowed' 
-                  : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50 active:bg-gray-100'
-              }`}
-            >
-              Next
-            </button>
-          </div>
+  const footer =
+    totalPages > 1 && onPageChange ? (
+      <>
+        <div className="text-sm text-zinc-600 tabular-nums">
+          Page <span className="font-semibold text-zinc-950">{page}</span> of{' '}
+          <span className="font-semibold text-zinc-950">{totalPages}</span>
         </div>
-      )}
-    </div>
+        <div className="flex items-center gap-1.5">
+          <TableActionButton
+            variant="bordered"
+            onClick={() => onPageChange(page - 1)}
+            disabled={page <= 1}
+          >
+            Previous
+          </TableActionButton>
+          <TableActionButton
+            variant="bordered"
+            onClick={() => onPageChange(page + 1)}
+            disabled={page >= totalPages}
+          >
+            Next
+          </TableActionButton>
+        </div>
+      </>
+    ) : undefined;
+
+  return (
+    <TableFrame footer={footer}>
+      <table className="saas-table min-w-[980px]">
+        <thead>
+          <tr>
+            <th className="text-left">Status</th>
+            <th className="text-left">Memo no.</th>
+            <th className="text-left">Type</th>
+            <th className="text-left">Employee</th>
+            <th className="text-left">Subject</th>
+            <th className="text-left">Priority</th>
+            <th className="text-left">Date</th>
+            <th className="text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody>{tableRows}</tbody>
+      </table>
+    </TableFrame>
   );
 });
 

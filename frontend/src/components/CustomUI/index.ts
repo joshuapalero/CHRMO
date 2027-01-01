@@ -5,3 +5,14 @@ export { default as EventsList } from '@/components/CustomUI/EventsList';
 export { default as HolidaysList } from '@/components/CustomUI/HolidaysList';
 export { default as NotificationMenu } from '@/components/CustomUI/NotificationMenu';
 export { default as AttendanceDistribution } from './AttendanceDistribution';
+export {
+  TableFrame,
+  TableStatusBadge,
+  TablePersonCell,
+  TableMonoCell,
+  TableActionButton,
+  TableEmptyState,
+  getHRStatusTone,
+  formatSentenceCase,
+} from '@/components/CustomUI/DataTablePrimitives';
+export type { StatusTone, MonoTone, TableActionVariant } from '@/components/CustomUI/DataTablePrimitives';

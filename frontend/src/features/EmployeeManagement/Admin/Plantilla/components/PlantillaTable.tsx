@@ -1,7 +1,14 @@
 import React, { memo } from 'react';
-import { SquarePen, Trash2, UserPlus, UserMinus, History, Printer } from 'lucide-react';
-
+import { SquarePen, Trash2, UserPlus, UserMinus, History, Briefcase } from 'lucide-react';
 import { type Position } from '@api/plantillaApi';
+import {
+  TableFrame,
+  TableStatusBadge,
+  TableMonoCell,
+  TableActionButton,
+  TableEmptyState,
+} from '@/components/CustomUI/DataTablePrimitives';
+import TableSkeleton from '@/components/Custom/Shared/TableSkeleton';
 
 interface PlantillaTableProps {
   loading: boolean;
@@ -14,137 +21,145 @@ interface PlantillaTableProps {
   onDelete: (id: number) => void;
 }
 
-const PlantillaTable: React.FC<PlantillaTableProps> = ({ 
-    loading, 
-    error = null, 
-    positions, 
-    onAssign, 
-    onVacate, 
-    onViewHistory, 
-    onEdit, 
-    onDelete,
+const PlantillaTable: React.FC<PlantillaTableProps> = ({
+  loading,
+  error = null,
+  positions,
+  onAssign,
+  onVacate,
+  onViewHistory,
+  onEdit,
+  onDelete,
 }) => {
+  if (loading) {
+    return <TableSkeleton rows={6} cols={7} />;
+  }
+
+  if (error) {
     return (
-        <div className="flex-1 overflow-hidden rounded-xl bg-[#F8F9FA] p-1 relative min-h-[400px]">
-            {loading ? (
-            <div className="w-full h-64 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-100">
-                <div className="flex flex-col items-center gap-3">
-                    <div className="w-8 h-8 border-4 border-green-500 border-t-transparent rounded-full animate-spin"></div>
-                    <p className="text-gray-500 text-sm font-medium">Loading positions...</p>
-                </div>
-            </div>
-            ) : error ? (
-            <div className="w-full h-64 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-100">
-                <p className="text-red-500 font-medium">{error}</p>
-            </div>
-            ) : (
-            <div className="overflow-x-auto bg-gray-50 rounded-lg">
-                <table className="w-full min-w-[1000px]">
-                <thead className="bg-gray-200 shadow-md text-gray-700">
-                    <tr>
-                    <th className="px-6 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap">Status</th>
-                    <th className="px-6 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap">Item No.</th>
-                    <th className="px-6 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap">Position Title</th>
-                    <th className="px-6 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap">SG</th>
-                    <th className="px-6 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap">Department</th>
-                    <th className="px-6 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap">Area</th>
-                    <th className="px-6 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap">Incumbent</th>
-                    <th className="px-6 py-4 text-center text-sm font-bold tracking-wide whitespace-nowrap">Actions</th>
-                    </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
-                    {positions.length > 0 ? positions.map(pos => {
-                      if (!pos) return null;
-                      return (
-                    <tr key={pos.id} className="hover:bg-[#F8F9FA] hover:shadow-xl transition-colors group">
-                        <td className="px-6 py-4 whitespace-nowrap">
-                            <span className={`px-3 py-1 text-[11px] font-bold rounded-full border transition-all ${
-                                pos.isVacant 
-                                    ? 'bg-transparent text-gray-400 border-gray-200 group-hover:bg-amber-50 group-hover:text-amber-700 group-hover:border-amber-100' 
-                                    : 'bg-transparent text-gray-400 border-gray-200 group-hover:bg-green-50 group-hover:text-green-700 group-hover:border-green-100'
-                            }`}>
-                                {pos.isVacant ? 'VACANT' : 'FILLED'}
-                            </span>
-                        </td>
-                        <td className="px-6 py-4 text-sm font-medium text-gray-700 whitespace-nowrap">{pos.itemNumber}</td>
-                        <td className="px-6 py-4 text-sm font-semibold text-gray-800">{pos.positionTitle}</td>
-                        <td className="px-6 py-4 text-sm text-gray-600 font-medium">{pos.salaryGrade}-{pos.stepIncrement}</td>
-                        <td className="px-6 py-4 text-sm text-gray-600">{pos.departmentName || pos.department || '-'}</td>
-                        <td className="px-6 py-4 text-sm">
-                            <div className="flex flex-col">
-                                <span className="font-bold text-gray-700 text-xs">{pos.areaCode || '-'}</span>
-                                {(pos.areaType || pos.areaLevel) && (
-                                    <span className="text-[10px] text-gray-400 font-bold uppercase">
-                                        {pos.areaType || '?'}/{pos.areaLevel || '?'}
-                                    </span>
-                                )}
-                            </div>
-                        </td>
-                        <td className="px-6 py-4 text-sm text-gray-700">
-                        {pos.incumbentName ? (
-                            <span className="font-bold text-gray-900">{pos.incumbentName}</span>
-                        ) : (
-                            <span className="text-gray-300 italic">No appointee</span>
-                        )}
-                        </td>
-                        <td className="px-6 py-4">
-                        <div className="flex justify-center gap-3">
-                            {pos.isVacant ? (
-                            <button 
-                                onClick={() => onAssign(pos)}
-                                className="text-gray-500 hover:text-blue-600 transition-colors"
-                                title="Assign Employee"
-                            >
-                                <UserPlus size={18} />
-                            </button>
-                            ) : (
-                            <button 
-                                onClick={() => onVacate(pos)}
-                                className="text-gray-500 hover:text-amber-600 transition-colors"
-                                title="Vacate Position"
-                            >
-                                <UserMinus size={18} />
-                            </button>
-                            )}
- 
-                            <button 
-                                onClick={() => onViewHistory(pos)}
-                                className="text-gray-500 hover:text-purple-600 transition-colors"
-                                title="View History"
-                            >
-                                <History size={18} />
-                            </button>
-                            <button 
-                                onClick={() => onEdit(pos)}
-                                className="text-gray-500 hover:text-blue-600 transition-colors"
-                                title="Edit"
-                            >
-                                <SquarePen size={18} />
-                            </button>
-                            <button 
-                                onClick={() => onDelete(pos.id)}
-                                className="text-gray-500 hover:text-red-600 transition-colors"
-                                title="Delete"
-                            >
-                                <Trash2 size={18} />
-                            </button>
-                        </div>
-                        </td>
-                    </tr>
-                    );
-                    }) : (
-                    <tr>
-                        <td colSpan={8} className="p-8 text-center text-gray-400 text-sm font-medium">
-                        No positions found matching your criteria.
-                        </td>
-                    </tr>
-                    )}
-                </tbody>
-                </table>
-            </div>
-            )}
+      <TableFrame>
+        <div className="py-12 px-6 text-center">
+          <p className="text-sm font-medium text-red-700">{error}</p>
         </div>
+      </TableFrame>
     );
+  }
+
+  return (
+    <TableFrame>
+      <table className="saas-table min-w-[1000px]">
+        <thead>
+          <tr>
+            <th className="text-left">Status</th>
+            <th className="text-left">Item no.</th>
+            <th className="text-left">Position title</th>
+            <th className="text-right">SG / Step</th>
+            <th className="text-left">Department</th>
+            <th className="text-left">Area</th>
+            <th className="text-left">Incumbent</th>
+            <th className="text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {positions.length > 0 ? (
+            positions.map((pos) => {
+              if (!pos) return null;
+              return (
+                <tr key={pos.id}>
+                  <td>
+                    <TableStatusBadge
+                      label={pos.isVacant ? 'Vacant' : 'Filled'}
+                      tone={pos.isVacant ? 'amber' : 'emerald'}
+                    />
+                  </td>
+                  <td>
+                    <TableMonoCell value={pos.itemNumber} />
+                  </td>
+                  <td className="font-medium text-zinc-950">
+                    {pos.positionTitle}
+                  </td>
+                  <td className="text-right">
+                    <TableMonoCell value={`SG ${pos.salaryGrade}-${pos.stepIncrement}`} />
+                  </td>
+                  <td className="text-zinc-700">
+                    {pos.departmentName || pos.department || '—'}
+                  </td>
+                  <td>
+                    <div className="flex flex-col">
+                      <TableMonoCell value={pos.areaCode} />
+                      {(pos.areaType || pos.areaLevel) && (
+                        <span className="saas-table-mono text-xs text-zinc-500 mt-0.5">
+                          {pos.areaType || '?'}/{pos.areaLevel || '?'}
+                        </span>
+                      )}
+                    </div>
+                  </td>
+                  <td>
+                    {pos.incumbentName ? (
+                      <span className="font-medium text-zinc-950">{pos.incumbentName}</span>
+                    ) : (
+                      <span className="text-zinc-400 italic">Unassigned</span>
+                    )}
+                  </td>
+                  <td className="text-right">
+                    <div className="inline-flex items-center justify-end gap-1">
+                      {pos.isVacant ? (
+                        <TableActionButton
+                          variant="primary"
+                          onClick={() => onAssign(pos)}
+                          title="Assign employee"
+                          aria-label={`Assign employee to ${pos.itemNumber}`}
+                        >
+                          <UserPlus className="w-4 h-4" />
+                        </TableActionButton>
+                      ) : (
+                        <TableActionButton
+                          onClick={() => onVacate(pos)}
+                          title="Vacate position"
+                          aria-label={`Vacate ${pos.itemNumber}`}
+                        >
+                          <UserMinus className="w-4 h-4" />
+                        </TableActionButton>
+                      )}
+                      <TableActionButton
+                        onClick={() => onViewHistory(pos)}
+                        title="View history"
+                        aria-label={`View history for ${pos.itemNumber}`}
+                      >
+                        <History className="w-4 h-4" />
+                      </TableActionButton>
+                      <TableActionButton
+                        onClick={() => onEdit(pos)}
+                        title="Edit position"
+                        aria-label={`Edit ${pos.itemNumber}`}
+                      >
+                        <SquarePen className="w-4 h-4" />
+                      </TableActionButton>
+                      <TableActionButton
+                        variant="danger"
+                        onClick={() => onDelete(pos.id)}
+                        title="Delete position"
+                        aria-label={`Delete ${pos.itemNumber}`}
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </TableActionButton>
+                    </div>
+                  </td>
+                </tr>
+              );
+            })
+          ) : (
+            <TableEmptyState
+              colSpan={8}
+              icon={<Briefcase className="w-5 h-5" strokeWidth={1.75} />}
+              title="No positions found"
+              description="No plantilla positions match your current filters."
+            />
+          )}
+        </tbody>
+      </table>
+    </TableFrame>
+  );
 };
 
 export default memo(PlantillaTable);

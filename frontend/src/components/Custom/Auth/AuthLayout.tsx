@@ -107,7 +107,7 @@ export default function AuthLayout({
   image,
   showQuotes = true,
   showBranding = true,
-  leftBgGradient = "from-green-900 to-emerald-700",
+  leftBgGradient = "from-emerald-950 to-green-800",
   maxWidth = "max-w-sm"
 }: AuthLayoutProps) {
   const [currentQuote, setCurrentQuote] = useState(0);

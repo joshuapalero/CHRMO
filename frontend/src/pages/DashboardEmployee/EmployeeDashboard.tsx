@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { useNavigate, Outlet, useLocation } from "react-router-dom";
 
 import { useAuth } from "@hooks/useAuth";
-import { LayoutDashboard, CheckSquare, FileText, Settings, Award, type LucideIcon } from 'lucide-react';
+import { LayoutGrid, Clock, CalendarDays, FileClock, CalendarOff, Award, BookOpen, Settings, UserCircle, type LucideIcon } from 'lucide-react';
 import Sidebar from "@components/Custom/DashboardEmployeeComponents/Sidebar";
 import Header from "@components/Custom/DashboardEmployeeComponents/Header";
 import WelcomeBanner from "@components/Custom/DashboardEmployeeComponents/WelcomeBanner";
@@ -35,9 +35,9 @@ interface StatCardData {
 
 interface NavItem {
   name: string;
-  icon: LucideIcon; // Lucide icon component type
+  icon: LucideIcon;
   action?: string;
-  children?: { name: string; action: string }[];
+  children?: { name: string; icon?: LucideIcon; action?: string; path?: string }[];
 }
 
 interface Stats {
@@ -186,23 +186,23 @@ export default function EmployeeDashboard(): React.ReactElement {
   }, [navigate]);
 
   const NAV_ITEMS: NavItem[] = useMemo(() => [
-    { name: 'Dashboard', icon: LayoutDashboard, action: 'dashboard' },
+    { name: 'Dashboard', icon: LayoutGrid, action: 'dashboard' },
     { 
       name: 'Timekeeping',
-      icon: CheckSquare,
+      icon: Clock,
       children: [
-        { name: 'Calendar', action: 'calendar' },
-        { name: 'Daily Time Record', action: 'daily-time-record' },
-        { name: 'Leave Request', action: 'leave-request' },
+        { name: 'Calendar', icon: CalendarDays, action: 'calendar' },
+        { name: 'Daily Time Record', icon: FileClock, action: 'daily-time-record' },
+        { name: 'Leave Request', icon: CalendarOff, action: 'leave-request' },
       ],
     },
     { name: 'Performance Evaluation', icon: Award, action: 'performance' },
-    { name: 'Internal Policies', icon: FileText, action: 'internal-policies' },
+    { name: 'Internal Policies', icon: BookOpen, action: 'internal-policies' },
     { 
       name: 'Settings',
       icon: Settings,
       children: [
-        { name: 'Profile Settings', action: 'profile' },
+        { name: 'Profile Settings', icon: UserCircle, action: 'profile' },
       ],
     },
   ], []);

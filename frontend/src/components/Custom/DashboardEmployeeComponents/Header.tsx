@@ -1,66 +1,61 @@
-import { useState, useCallback, memo, useMemo } from "react";
+import { useCallback, memo, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
-import { Menu, Search, User, Camera } from "lucide-react";
+import { PanelLeft, Search, User as UserIcon } from "lucide-react";
 import EmployeeNotificationMenu from "../../CustomUI/EmployeeNotificationMenu";
 import { useAuth } from "../../../hooks/useAuth";
 import type { User as UserType } from "@/types";
 
-interface ProfilePictureProps {
-  hasProfilePicture: boolean;
+const getInitials = (name?: string): string => {
+  if (!name) return "";
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "";
+  if (parts.length === 1) return parts[0].charAt(0).toUpperCase();
+  return `${parts[0].charAt(0)}${parts[parts.length - 1].charAt(0)}`.toUpperCase();
+};
+
+interface AccountButtonProps {
   user: UserType | null;
-  isHovered: boolean;
-  onMouseEnter: () => void;
-  onMouseLeave: () => void;
   onClick: () => void;
 }
 
-/* -------------------- Memoized Components -------------------- */
-const ProfilePicture = memo<ProfilePictureProps>(
-  ({ hasProfilePicture, user, isHovered, onMouseEnter, onMouseLeave, onClick }) => (
-    <div
-      className="relative w-14 h-14 rounded-full overflow-hidden flex-shrink-0 cursor-pointer group transition-transform hover:scale-110 shadow-sm"
-      onMouseEnter={onMouseEnter}
-      onMouseLeave={onMouseLeave}
+const AccountButton = memo<AccountButtonProps>(({ user, onClick }) => {
+  const hasAvatar = Boolean(user?.avatarUrl);
+  const initials = useMemo(() => getInitials(user?.name), [user?.name]);
+  const roleLabel = user?.role || "Employee";
+
+  return (
+    <button
+      type="button"
       onClick={onClick}
-      role="button"
       aria-label="Go to profile settings"
-      tabIndex={0}
+      className="flex items-center gap-2.5 pl-1.5 pr-2.5 py-1 rounded-[var(--radius-sm)] hover:bg-zinc-100 transition-colors text-left"
     >
-      {hasProfilePicture ? (
-        <img
-          src={user?.avatarUrl ?? undefined}
-          alt={`${user?.name ?? 'User'}'s profile`}
-          className="w-full h-full object-cover transition-all"
-          loading="lazy"
-        />
-      ) : (
-        <div className="w-full h-full bg-[var(--zed-bg-dark)] text-white flex items-center justify-center font-bold text-lg">
-          {user?.name?.charAt(0)?.toUpperCase() || <User className="w-6 h-6" />}
-        </div>
-      )}
-
-      {isHovered && (
-        <div className="absolute inset-0 bg-black/50 flex items-center justify-center transition-opacity">
-          <Camera className="w-4 h-4 text-white" />
-        </div>
-      )}
-    </div>
-  )
-);
-ProfilePicture.displayName = "ProfilePicture";
-
-interface UserInfoProps {
-  name: string;
-  role: string;
-}
-
-const UserInfo = memo<UserInfoProps>(({ name, role }) => (
-  <div className="text-right">
-    <p className="text-sm font-bold text-[var(--zed-text-dark)] leading-tight">{name}</p>
-    <p className="text-xs text-[var(--zed-text-muted)] font-medium mt-0.5 capitalize tracking-wide">{role || "Employee"}</p>
-  </div>
-));
-UserInfo.displayName = "UserInfo";
+      <div className="w-9 h-9 rounded-full overflow-hidden shrink-0 ring-1 ring-zinc-200 bg-emerald-950 text-white flex items-center justify-center">
+        {hasAvatar ? (
+          <img
+            src={user?.avatarUrl ?? undefined}
+            alt={`${user?.name ?? "User"} avatar`}
+            className="w-full h-full object-cover"
+            loading="lazy"
+          />
+        ) : initials ? (
+          <span className="text-xs font-semibold tracking-wide">{initials}</span>
+        ) : (
+          <UserIcon strokeWidth={1.75} className="w-4 h-4" />
+        )}
+      </div>
+      <div className="hidden sm:block leading-tight min-w-0">
+        <p className="text-sm font-medium text-zinc-950 truncate max-w-[160px]">
+          {user?.name || "Employee"}
+        </p>
+        <p className="text-xs text-zinc-500 capitalize truncate max-w-[160px] mt-0.5">
+          {roleLabel}
+        </p>
+      </div>
+    </button>
+  );
+});
+AccountButton.displayName = "AccountButton";
 
 interface SearchBarProps {
   searchQuery: string;
@@ -68,19 +63,22 @@ interface SearchBarProps {
 }
 
 const SearchBar = memo<SearchBarProps>(({ searchQuery, setSearchQuery }) => {
-  const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => setSearchQuery && setSearchQuery(e.target.value), [setSearchQuery]);
+  const handleChange = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => setSearchQuery(e.target.value),
+    [setSearchQuery]
+  );
   return (
-    <div className="relative">
-      <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--zed-text-muted)] pointer-events-none" />
+    <div className="relative hidden sm:block">
+      <Search
+        strokeWidth={1.75}
+        className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400 pointer-events-none"
+      />
       <input
         type="text"
         placeholder="Search records..."
         value={searchQuery}
         onChange={handleChange}
-        className="pl-10 pr-4 py-2 rounded-[var(--radius-sm)] border border-[var(--zed-border-light)] bg-[var(--zed-bg-surface)] 
-             text-[15px] w-72 text-[var(--zed-text-dark)] font-medium
-             transition-colors duration-150
-             focus:outline-none focus:ring-2 focus:ring-[var(--zed-accent)]/20 focus:border-[var(--zed-accent)] focus:bg-white"
+        className="h-9 pl-9 pr-3.5 w-60 md:w-72 rounded-[var(--radius-sm)] border border-[var(--zed-border-light)] bg-zinc-50 text-sm text-zinc-950 placeholder:text-zinc-500 transition-colors focus:outline-none focus:bg-white focus:border-[var(--zed-accent)] focus:ring-2 focus:ring-[var(--zed-accent)]/15"
       />
     </div>
   );
@@ -93,7 +91,6 @@ interface HeaderProps {
   setSearchQuery: (query: string) => void;
 }
 
-/* -------------------- Header Component -------------------- */
 export default function Header({
   onToggleSidebar,
   searchQuery,
@@ -101,52 +98,32 @@ export default function Header({
 }: HeaderProps) {
   const navigate = useNavigate();
   const { user } = useAuth();
-  const [isHovered, setIsHovered] = useState(false);
-
-  // Check if user has a profile picture - depends on both avatar and profilePicture fields
-  const hasProfilePicture = useMemo(() => {
-    const avatarUrl = user?.avatarUrl;
-    return !!avatarUrl;
-  }, [user?.avatarUrl]);
 
   const handleProfileClick = useCallback(() => {
-     navigate('/employee-dashboard/profile');
+    navigate("/employee-dashboard/profile");
   }, [navigate]);
 
-  const handleMouseEnter = useCallback(() => setIsHovered(true), []);
-  const handleMouseLeave = useCallback(() => setIsHovered(false), []);
-
   return (
-    <header className="bg-white border-b border-[var(--zed-border-light)] px-6 py-4 flex items-center justify-between z-30">
-      {/* Left Section */}
-      <div className="flex items-center gap-4">
+    <header className="h-16 bg-white border-b border-[var(--zed-border-subtle)] px-6 flex items-center justify-between gap-4 z-30 shrink-0">
+      {/* Left: Sidebar Toggle + Search */}
+      <div className="flex items-center gap-3 min-w-0">
         <button
+          type="button"
           onClick={onToggleSidebar}
-          className="p-2 rounded-[var(--radius-sm)] hover:bg-[var(--zed-bg-surface)] border border-transparent transition-colors"
+          className="h-9 w-9 flex items-center justify-center rounded-[var(--radius-sm)] text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950 transition-colors shrink-0"
           aria-label="Toggle sidebar"
         >
-          <Menu className="w-5 h-5 text-[var(--zed-text-dark)]" />
+          <PanelLeft strokeWidth={1.75} className="w-[18px] h-[18px]" />
         </button>
 
         <SearchBar searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
       </div>
 
-      {/* Right Section */}
-      <div className="flex items-center gap-6">
+      {/* Right: Notifications + Unified Account Button */}
+      <div className="flex items-center gap-3 shrink-0">
         <EmployeeNotificationMenu />
-
-        <div className="flex items-center gap-3 pl-6 border-l border-[var(--zed-border-light)]">
-          <UserInfo name={user?.name || ''} role={user?.role || ''} />
-          
-          <ProfilePicture
-            hasProfilePicture={hasProfilePicture}
-            user={user}
-            isHovered={isHovered}
-            onMouseEnter={handleMouseEnter}
-            onMouseLeave={handleMouseLeave}
-            onClick={handleProfileClick}
-          />
-        </div>
+        <div className="h-6 w-px bg-zinc-200" />
+        <AccountButton user={user} onClick={handleProfileClick} />
       </div>
     </header>
   );

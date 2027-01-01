@@ -28,8 +28,11 @@ import RegularizationWidget from "../../features/Dashboard/components/Regulariza
 
 // Icons
 import { 
-  LayoutDashboard, Clock, Users, Briefcase, 
-  Award, Settings, LucideIcon
+  LayoutGrid, Clock, Users, Briefcase, 
+  Award, Settings, UserCheck, CalendarDays,
+  FileClock, CalendarOff, Megaphone, UserSearch,
+  Kanban, MessageSquare, Inbox, ShieldCheck,
+  UserCircle, LucideIcon
 } from "lucide-react";
 
 // --- Interfaces ---
@@ -249,16 +252,16 @@ export default function HDashboard(): React.ReactElement {
 
   // --- Navigation Definition ---
   const navItems: NavItem[] = useMemo(() => [
-    { name: "Dashboard", icon: LayoutDashboard, action: "dashboard" },
+    { name: "Dashboard", icon: LayoutGrid, action: "dashboard" },
     {
       name: "Timekeeping",
       icon: Clock,
       action: "timekeeping",
       children: [
-        { name: "Attendance", action: "attendance" },
-        { name: "Calendar", action: "calendar" },
-        { name: "Daily Time Record", action: "daily-time-record" },
-        { name: "Leave Request", action: "leave-request" },
+        { name: "Attendance", icon: UserCheck, action: "attendance" },
+        { name: "Calendar", icon: CalendarDays, action: "calendar" },
+        { name: "Daily Time Record", icon: FileClock, action: "daily-time-record" },
+        { name: "Leave Request", icon: CalendarOff, action: "leave-request" },
       ],
     },
     {
@@ -272,12 +275,12 @@ export default function HDashboard(): React.ReactElement {
       action: "recruitment",
       count: pendingInquiriesCount + pendingChatCount, // Sum of both notifications
       children: [
-        { name: "Job Postings", action: "recruitment/jobs" },
-        { name: "Applicant List", action: "recruitment/applicants" },
-        { name: "Interview Pipeline", action: "recruitment/interviews" },
-        { name: "Live Support Chat", action: "recruitment/support", count: pendingChatCount },
-        { name: "Public Inquiries", action: "recruitment/inquiries", count: pendingInquiriesCount },
-        { name: "Security Audit Logs", action: "recruitment/audit" },
+        { name: "Job Postings", icon: Megaphone, action: "recruitment/jobs" },
+        { name: "Applicant List", icon: UserSearch, action: "recruitment/applicants" },
+        { name: "Interview Pipeline", icon: Kanban, action: "recruitment/interviews" },
+        { name: "Live Support Chat", icon: MessageSquare, action: "recruitment/support", count: pendingChatCount },
+        { name: "Public Inquiries", icon: Inbox, action: "recruitment/inquiries", count: pendingInquiriesCount },
+        { name: "Security Audit Logs", icon: ShieldCheck, action: "recruitment/audit" },
       ]
     },
     { name: "Performance Evaluation", icon: Award, action: "performance-reviews" },
@@ -286,7 +289,7 @@ export default function HDashboard(): React.ReactElement {
       icon: Settings,
       action: "settings",
       children: [
-        { name: "User Profile", action: "profile" },
+        { name: "User Profile", icon: UserCircle, action: "profile" },
       ],
     },
   ], [pendingInquiriesCount, pendingChatCount]);

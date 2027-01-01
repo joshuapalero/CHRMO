@@ -1,15 +1,22 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { LogOut, ChevronDown, ChevronRight, LucideIcon, Shield } from 'lucide-react';
+import { LogOut, ChevronDown, ChevronRight, LucideIcon, ArrowLeftRight } from 'lucide-react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useAuthStore } from '@/stores/authStore';
+
+interface NavChild {
+  name: string;
+  icon?: LucideIcon;
+  action?: string;
+  path?: string;
+}
 
 interface NavItem {
   name: string;
   icon: LucideIcon;
   path?: string;
   action?: string;
-  children?: { name: string; action?: string; path?: string }[];
+  children?: NavChild[];
 }
 
 interface SidebarProps {
@@ -25,7 +32,7 @@ export default function Sidebar({ isOpen, navItems, onLogout, onSectionChange, u
   const location = useLocation();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const sidebarOpen = isOpen; 
+  const sidebarOpen = isOpen;
   const setPortalView = useAuthStore((state) => state.setPortalView);
 
   const toggleDropdown = (name: string) => {
@@ -38,47 +45,59 @@ export default function Sidebar({ isOpen, navItems, onLogout, onSectionChange, u
   const isActive = (action?: string) => {
     if (!action) return false;
     if (action === 'dashboard') {
-        return location.pathname === '/employee-dashboard' || location.pathname === '/employee-dashboard/';
+      return location.pathname === '/employee-dashboard' || location.pathname === '/employee-dashboard/';
     }
     return location.pathname.includes(action);
   };
 
   const handleSwitchToAdminPortal = (e: React.MouseEvent) => {
     e.preventDefault();
-    // 100% SUCCESS: Revert portal view to admin/hr to see all data
     setPortalView(false);
-    // Clear all cached queries to prevent showing employee data in admin portal
     queryClient.invalidateQueries();
     navigate('/admin-dashboard');
   };
 
   return (
-    <aside 
-      className={`saas-sidebar bg-gradient-to-r from-emerald-950 to-green-800 text-white shadow-[var(--zed-shadow-sm)] flex flex-col justify-between transition-all duration-300 z-40 min-h-screen sticky top-0 overflow-y-auto border-r border-white/15 ${sidebarOpen ? 'w-72' : 'w-20'}`}
-      style={{
-        scrollbarWidth: 'none',
-      }}
+    <aside
+      className={`saas-sidebar bg-gradient-to-r from-emerald-950 to-green-800 text-white flex flex-col justify-between transition-[width] duration-200 z-40 min-h-screen sticky top-0 overflow-y-auto border-r border-white/10 scrollbar-hide ${
+        sidebarOpen ? 'w-64' : 'w-[72px]'
+      }`}
     >
       <div className="flex flex-col">
-        <div className={`border-b border-white/15 flex flex-col items-center justify-center flex-shrink-0 py-8 transition-all duration-300 ${
-              sidebarOpen ? 'px-6' : 'px-2'}`}>
-            <img 
-              src="/Logo.Municipal of Meycuayan.png" 
-              alt="Meycauayan Logo" 
-              className={`transition-all duration-300 object-contain drop-shadow-sm ${sidebarOpen ? 'w-20 h-20' : 'w-12 h-12'}`}
-            />
-             {sidebarOpen && (<div className="mt-5 text-center transition-all duration-300">
-                <h1 className="text-[15px] font-bold tracking-tight text-white leading-snug">Employee Portal</h1>
-                <p className="text-xs font-medium text-emerald-100 mt-1.5 leading-snug">City Human Resource Management Officer</p>
-              </div>
-            )}
+        {/* Compact Brand Header aligned with 64px topbar */}
+        <div
+          className={`h-16 border-b border-white/10 flex items-center flex-shrink-0 ${
+            sidebarOpen ? 'px-4 gap-3' : 'justify-center px-2'
+          }`}
+        >
+          <img
+            src="/Logo.Municipal of Meycuayan.png"
+            alt="Meycauayan Logo"
+            className="w-9 h-9 object-contain shrink-0"
+          />
+          {sidebarOpen && (
+            <div className="min-w-0">
+              <h1 className="text-sm font-semibold text-white truncate leading-tight">
+                Employee Portal
+              </h1>
+              <p className="text-xs text-emerald-200/80 truncate leading-tight mt-0.5">
+                City of Meycauayan
+              </p>
+            </div>
+          )}
         </div>
 
-        <nav className="p-4 flex-1 space-y-1">
+        {/* Navigation */}
+        <nav className="px-3 py-4 flex-1 space-y-1">
+          {sidebarOpen && (
+            <p className="px-3 mb-2 text-xs font-medium text-emerald-200/80">
+              Menu
+            </p>
+          )}
           {navItems.map((item) => {
             const Icon = item.icon;
-            const hasChildren = item.children && item.children.length > 0;
-            const isOpen = openDropdowns[item.name];
+            const hasChildren = Boolean(item.children && item.children.length > 0);
+            const isOpenMenu = openDropdowns[item.name];
             const active = isActive(item.action);
 
             const mainOnClick = () => {
@@ -90,43 +109,47 @@ export default function Sidebar({ isOpen, navItems, onLogout, onSectionChange, u
               }
             };
 
+            const MainComponent = (item.path ? Link : 'button') as React.ElementType;
+
             return (
               <div key={item.name} className="w-full">
-                {item.path ? (
-                  <Link
-                    to={item.path}
-                    onClick={mainOnClick}
-                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-[var(--radius-sm)] text-[15px] transition-colors duration-150 group relative ${
-                      active && !hasChildren 
-                      ? 'bg-white/20 text-white font-semibold border border-white/25' 
-                      : 'text-emerald-50/95 hover:bg-white/10 hover:text-white font-medium border border-transparent'
+                <MainComponent
+                  {...(item.path ? { to: item.path } : { type: 'button' })}
+                  onClick={mainOnClick}
+                  title={!sidebarOpen ? item.name : undefined}
+                  className={`w-full flex items-center rounded-[var(--radius-sm)] h-10 text-sm transition-colors duration-150 group relative ${
+                    sidebarOpen ? 'gap-3 px-3' : 'justify-center px-0'
+                  } ${
+                    active && !hasChildren
+                      ? 'bg-white/15 text-white font-medium'
+                      : 'text-emerald-100/85 hover:bg-white/[0.08] hover:text-white font-normal'
+                  }`}
+                >
+                  {active && !hasChildren && (
+                    <span className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r bg-emerald-300" />
+                  )}
+                  <Icon
+                    strokeWidth={1.75}
+                    className={`w-[18px] h-[18px] shrink-0 transition-colors ${
+                      active && !hasChildren
+                        ? 'text-white'
+                        : 'text-emerald-200/80 group-hover:text-white'
                     }`}
-                  >
-                    <Icon className={`w-5 h-5 flex-shrink-0 transition-colors duration-150 ${active && !hasChildren ? 'text-white' : 'text-emerald-100/90 group-hover:text-white'}`} />
-                    {sidebarOpen && <span className="flex-1 text-left">{item.name}</span>}
-                    {sidebarOpen && hasChildren && (
-                      isOpen ? <ChevronDown className="w-4 h-4 opacity-80" /> : <ChevronRight className="w-4 h-4 opacity-80" />
-                    )}
-                  </Link>
-                ) : (
-                  <button
-                    onClick={mainOnClick}
-                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-[var(--radius-sm)] text-[15px] transition-colors duration-150 group relative ${
-                      active && !hasChildren 
-                      ? 'bg-white/20 text-white font-semibold border border-white/25' 
-                      : 'text-emerald-50/95 hover:bg-white/10 hover:text-white font-medium border border-transparent'
-                    }`}
-                  >
-                    <Icon className={`w-5 h-5 flex-shrink-0 transition-colors duration-150 ${active && !hasChildren ? 'text-white' : 'text-emerald-100/90 group-hover:text-white'}`} />
-                    {sidebarOpen && <span className="flex-1 text-left">{item.name}</span>}
-                    {sidebarOpen && hasChildren && (
-                      isOpen ? <ChevronDown className="w-4 h-4 opacity-80" /> : <ChevronRight className="w-4 h-4 opacity-80" />
-                    )}
-                  </button>
-                )}
-                {hasChildren && isOpen && sidebarOpen && (
-                  <div className="ml-5 pl-3 mt-1.5 mb-2 space-y-1 border-l border-white/20">
+                  />
+                  {sidebarOpen && <span className="flex-1 text-left truncate">{item.name}</span>}
+                  {sidebarOpen && hasChildren && (
+                    isOpenMenu ? (
+                      <ChevronDown className="w-4 h-4 text-emerald-200/70 shrink-0" />
+                    ) : (
+                      <ChevronRight className="w-4 h-4 text-emerald-200/70 shrink-0" />
+                    )
+                  )}
+                </MainComponent>
+
+                {hasChildren && isOpenMenu && sidebarOpen && (
+                  <div className="ml-5 pl-3 mt-1 mb-1.5 space-y-0.5 border-l border-white/15">
                     {item.children?.map((child) => {
+                      const ChildIcon = child.icon;
                       const childActive = isActive(child.action);
 
                       const childOnClick = () => {
@@ -135,35 +158,30 @@ export default function Sidebar({ isOpen, navItems, onLogout, onSectionChange, u
                         }
                       };
 
+                      const ChildComponent = (child.path ? Link : 'button') as React.ElementType;
+
                       return (
-                        <div key={child.name} className="w-full">
-                          {child.path ? (
-                            <Link
-                              to={child.path}
-                              onClick={childOnClick}
-                              className={`w-full flex items-center gap-2 px-3 py-2 rounded-[var(--radius-sm)] text-sm transition-colors duration-150 ${
-                              childActive 
-                                  ? 'bg-white/20 text-white font-semibold border border-white/20' 
-                                  : 'text-emerald-50/90 hover:bg-white/10 hover:text-white font-medium border border-transparent'
-                              }`}
-                          >
-                            <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${childActive ? 'bg-white' : 'bg-emerald-200/60'}`}></span>
-                            <span>{child.name}</span>
-                            </Link>
+                        <ChildComponent
+                          key={child.name}
+                          {...(child.path ? { to: child.path } : { type: 'button' })}
+                          onClick={childOnClick}
+                          className={`w-full flex items-center gap-2.5 h-9 px-2.5 rounded-[var(--radius-sm)] text-[13.5px] transition-colors duration-150 ${
+                            childActive
+                              ? 'bg-white/15 text-white font-medium'
+                              : 'text-emerald-100/80 hover:bg-white/[0.08] hover:text-white font-normal'
+                          }`}
+                        >
+                          {ChildIcon ? (
+                            <ChildIcon strokeWidth={1.75} className="w-4 h-4 shrink-0 opacity-90" />
                           ) : (
-                             <button
-                               onClick={childOnClick}
-                               className={`w-full flex items-center gap-2 px-3 py-2 rounded-[var(--radius-sm)] text-sm transition-colors duration-150 ${
-                                 childActive 
-                                     ? 'bg-white/20 text-white font-semibold border border-white/20' 
-                                     : 'text-emerald-50/90 hover:bg-white/10 hover:text-white font-medium border border-transparent'
-                                 }`}
-                             >
-                               <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${childActive ? 'bg-white' : 'bg-emerald-200/60'}`}></span>
-                               <span>{child.name}</span>
-                             </button>
+                            <span
+                              className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                                childActive ? 'bg-emerald-300' : 'bg-emerald-200/50'
+                              }`}
+                            />
                           )}
-                        </div>
+                          <span className="truncate">{child.name}</span>
+                        </ChildComponent>
                       );
                     })}
                   </div>
@@ -174,23 +192,36 @@ export default function Sidebar({ isOpen, navItems, onLogout, onSectionChange, u
         </nav>
       </div>
 
-      <div className="p-4 border-t border-white/15 flex-shrink-0 bg-black/15 space-y-2.5">
+      {/* Calm Tonal Footer */}
+      <div className="p-3 border-t border-white/10 flex-shrink-0 space-y-1">
         {['Administrator', 'Human Resource'].includes(userRole || '') && (
           <button
+            type="button"
             onClick={handleSwitchToAdminPortal}
-            className="w-full flex items-center justify-center gap-2 py-2.5 px-3 text-white font-semibold bg-white/15 hover:bg-white/25 rounded-[var(--radius-sm)] transition-colors border border-white/25 text-sm"
+            title={!sidebarOpen ? (userRole === 'Human Resource' ? 'Switch to HR Portal' : 'Switch to Admin Portal') : undefined}
+            className={`w-full flex items-center h-9 rounded-[var(--radius-sm)] text-sm font-medium text-emerald-100/90 hover:bg-white/10 hover:text-white transition-colors ${
+              sidebarOpen ? 'gap-3 px-3' : 'justify-center px-0'
+            }`}
           >
-            <Shield className="w-4 h-4 flex-shrink-0" />
-            {sidebarOpen && (userRole === 'Human Resource' ? 'Switch to HR Portal' : 'Switch to Admin Portal')}
+            <ArrowLeftRight strokeWidth={1.75} className="w-[18px] h-[18px] shrink-0" />
+            {sidebarOpen && (
+              <span className="truncate">
+                {userRole === 'Human Resource' ? 'HR Portal' : 'Admin Portal'}
+              </span>
+            )}
           </button>
         )}
 
         <button
+          type="button"
           onClick={onLogout}
-          className="w-full flex items-center justify-center gap-2 py-2.5 px-3 text-white font-semibold bg-red-600 hover:bg-red-700 rounded-[var(--radius-sm)] transition-colors border border-red-500/40 text-sm"
+          title={!sidebarOpen ? 'Sign Out' : undefined}
+          className={`w-full flex items-center h-9 rounded-[var(--radius-sm)] text-sm font-medium text-emerald-100/85 hover:bg-red-500/20 hover:text-red-100 transition-colors ${
+            sidebarOpen ? 'gap-3 px-3' : 'justify-center px-0'
+          }`}
         >
-          <LogOut className="w-4 h-4 flex-shrink-0" />
-          {sidebarOpen && 'Sign Out'}
+          <LogOut strokeWidth={1.75} className="w-[18px] h-[18px] shrink-0" />
+          {sidebarOpen && <span className="truncate">Sign Out</span>}
         </button>
       </div>
     </aside>

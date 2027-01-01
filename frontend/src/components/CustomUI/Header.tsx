@@ -1,8 +1,7 @@
-import React, { useState, useCallback, useMemo } from "react";
-import { Menu, Search, User as UserIcon, Camera } from "lucide-react";
+import React, { useCallback, useMemo } from "react";
+import { PanelLeftClose, PanelLeftOpen, Search, User as UserIcon } from "lucide-react";
 import NotificationMenu from "./NotificationMenu";
 
-/* -------------------- Helper Components -------------------- */
 export interface HeaderUser {
   name?: string;
   firstName?: string;
@@ -12,61 +11,56 @@ export interface HeaderUser {
   avatarUrl?: string | null;
 }
 
-interface ProfilePictureProps {
-  hasProfilePicture: boolean;
+const getInitials = (name?: string): string => {
+  if (!name) return "";
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "";
+  if (parts.length === 1) return parts[0].charAt(0).toUpperCase();
+  return `${parts[0].charAt(0)}${parts[parts.length - 1].charAt(0)}`.toUpperCase();
+};
+
+interface AccountButtonProps {
   user: HeaderUser;
-  isHovered: boolean;
-  onMouseEnter: () => void;
-  onMouseLeave: () => void;
   onClick?: () => void;
 }
 
-const ProfilePicture = React.memo<ProfilePictureProps>(
-  ({ hasProfilePicture, user, isHovered, onMouseEnter, onMouseLeave, onClick }) => (
-    <div
-      className="relative w-12 h-12 rounded-full overflow-hidden flex-shrink-0 cursor-pointer group transition-transform hover:scale-105"
-      onMouseEnter={onMouseEnter}
-      onMouseLeave={onMouseLeave}
+const AccountButton = React.memo<AccountButtonProps>(({ user, onClick }) => {
+  const avatarSrc = user.avatar ?? user.profilePicture ?? user.avatarUrl ?? undefined;
+  const initials = useMemo(() => getInitials(user?.name), [user?.name]);
+
+  return (
+    <button
+      type="button"
       onClick={onClick}
-      role="button"
       aria-label="Go to profile settings"
-      tabIndex={0}
+      className="flex items-center gap-2.5 pl-1.5 pr-2.5 py-1 rounded-[var(--radius-sm)] hover:bg-zinc-100 transition-colors text-left"
     >
-      {hasProfilePicture ? (
-        <img
-          src={(user.avatar ?? user.profilePicture) ?? undefined}
-          alt={`${user.name || 'User'}'s profile`}
-          className="w-full h-full object-cover transition-all group-hover:brightness-75"
-          loading="lazy"
-        />
-      ) : (
-        <div className="w-full h-full bg-slate-900 text-white flex items-center justify-center font-semibold text-lg group-hover:bg-slate-800">
-          {user?.name?.charAt(0)?.toUpperCase() || <UserIcon className="w-6 h-6" />}
-        </div>
-      )}
-
-      {isHovered && onClick && (
-        <div className="absolute inset-0 bg-black/50 flex items-center justify-center transition-opacity">
-          <Camera className="w-5 h-5 text-white" />
-        </div>
-      )}
-    </div>
-  )
-);
-ProfilePicture.displayName = "ProfilePicture";
-
-interface UserInfoProps {
-  name?: string;
-  role?: string;
-}
-
-const UserInfo = React.memo<UserInfoProps>(({ name, role }) => (
-  <div className="text-right hidden sm:block">
-    <p className="text-sm font-semibold text-slate-800 leading-tight">{name || 'User'}</p>
-    <p className="text-xs text-gray-500 mt-0.5 capitalize">{role}</p>
-  </div>
-));
-UserInfo.displayName = "UserInfo";
+      <div className="w-9 h-9 rounded-full overflow-hidden shrink-0 ring-1 ring-zinc-200 bg-emerald-950 text-white flex items-center justify-center">
+        {avatarSrc ? (
+          <img
+            src={avatarSrc}
+            alt={`${user.name || "User"} avatar`}
+            className="w-full h-full object-cover"
+            loading="lazy"
+          />
+        ) : initials ? (
+          <span className="text-xs font-semibold tracking-wide">{initials}</span>
+        ) : (
+          <UserIcon strokeWidth={1.75} className="w-4 h-4" />
+        )}
+      </div>
+      <div className="hidden sm:block leading-tight min-w-0">
+        <p className="text-sm font-medium text-zinc-950 truncate max-w-[160px]">
+          {user.name || "User"}
+        </p>
+        <p className="text-xs text-zinc-500 capitalize truncate max-w-[160px] mt-0.5">
+          {user.role || "Member"}
+        </p>
+      </div>
+    </button>
+  );
+});
+AccountButton.displayName = "AccountButton";
 
 interface SearchBarProps {
   searchQuery: string;
@@ -74,20 +68,22 @@ interface SearchBarProps {
 }
 
 const SearchBar = React.memo<SearchBarProps>(({ searchQuery, setSearchQuery }) => {
-  const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => setSearchQuery && setSearchQuery(e.target.value), [setSearchQuery]);
+  const handleChange = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => setSearchQuery(e.target.value),
+    [setSearchQuery]
+  );
   return (
     <div className="relative hidden md:block">
-      <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-600 pointer-events-none" />
+      <Search
+        strokeWidth={1.75}
+        className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400 pointer-events-none"
+      />
       <input
         type="text"
         placeholder="Search..."
         value={searchQuery}
         onChange={handleChange}
-        className="pl-10 pr-4 py-2 rounded-md border border-gray-300 bg-white 
-             text-sm w-64 
-             transition-shadow duration-200 
-             hover:shadow-md 
-             focus:outline-none focus:ring-0 focus:border-gray-300"
+        className="h-9 pl-9 pr-3.5 w-60 rounded-[var(--radius-sm)] border border-[var(--zed-border-light)] bg-zinc-50 text-sm text-zinc-950 placeholder:text-zinc-500 transition-colors focus:outline-none focus:bg-white focus:border-[var(--zed-accent)] focus:ring-2 focus:ring-[var(--zed-accent)]/15"
       />
     </div>
   );
@@ -104,62 +100,45 @@ interface HeaderProps {
   children?: React.ReactNode;
 }
 
-/* -------------------- Header Component -------------------- */
 export default function Header({
-    sidebarOpen, 
-    setSidebarOpen, 
-    searchQuery = '', 
-    setSearchQuery,
-    user,
-    onProfileClick,
-    children
+  sidebarOpen,
+  setSidebarOpen,
+  searchQuery = "",
+  setSearchQuery,
+  user,
+  onProfileClick,
+  children,
 }: HeaderProps) {
-  const [isHovered, setIsHovered] = useState(false);
-
-  const hasProfilePicture = useMemo(() => !!(user?.avatar || user?.profilePicture), [user]);
-
   const toggleSidebar = useCallback(() => setSidebarOpen(!sidebarOpen), [setSidebarOpen, sidebarOpen]);
-  const handleMouseEnter = useCallback(() => setIsHovered(true), []);
-  const handleMouseLeave = useCallback(() => setIsHovered(false), []);
 
   return (
-    <header className="bg-[#F8F9FA] border-b border-gray-200 shadow-sm px-6 py-3 flex items-center justify-between z-30 min-h-[72px]">
-      {/* Left Section */}
-      <div className="flex items-center gap-4">
+    <header className="h-16 bg-white border-b border-[var(--zed-border-subtle)] px-6 flex items-center justify-between gap-4 z-30 shrink-0">
+      {/* Left: Sidebar Toggle + Search */}
+      <div className="flex items-center gap-3 min-w-0">
         <button
+          type="button"
           onClick={toggleSidebar}
-          className="p-2 rounded hover:bg-gray-100 transition-colors"
+          className="h-9 w-9 flex items-center justify-center rounded-[var(--radius-sm)] text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950 transition-colors shrink-0"
           aria-label={sidebarOpen ? "Close sidebar" : "Open sidebar"}
         >
-          <Menu className="w-5 h-5 text-gray-700" />
+          {sidebarOpen ? (
+            <PanelLeftClose strokeWidth={1.75} className="w-[18px] h-[18px]" />
+          ) : (
+            <PanelLeftOpen strokeWidth={1.75} className="w-[18px] h-[18px]" />
+          )}
         </button>
 
-        {setSearchQuery && (
-            <SearchBar searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
-        )}
+        {setSearchQuery && <SearchBar searchQuery={searchQuery} setSearchQuery={setSearchQuery} />}
       </div>
 
-       {/* Middle Widget Section */}
-       <div className="flex-1 flex justify-center px-4">
-            {children}
-       </div>
+      {/* Middle Widget Section */}
+      {children && <div className="flex-1 flex justify-center px-4">{children}</div>}
 
-      {/* Right Section */}
-      <div className="flex items-center gap-4">
+      {/* Right: Notifications + Unified Account Button */}
+      <div className="flex items-center gap-3 shrink-0">
         <NotificationMenu />
-
-        <div className="flex items-center gap-3">
-          <ProfilePicture
-            hasProfilePicture={hasProfilePicture}
-            user={user || {}}
-            isHovered={isHovered}
-            onMouseEnter={handleMouseEnter}
-            onMouseLeave={handleMouseLeave}
-            onClick={onProfileClick}
-          />
-
-          <UserInfo name={user?.name || user?.firstName} role={user?.role} />
-        </div>
+        <div className="h-6 w-px bg-zinc-200" />
+        <AccountButton user={user || {}} onClick={onProfileClick} />
       </div>
     </header>
   );

@@ -128,7 +128,7 @@ export default function MyProfile() {
       {activeTab === 'docs' && (
         <div className="p-4 bg-slate-50/30 rounded-2xl border border-gray-100 animate-in fade-in slide-in-from-bottom-2">
            <div className="mb-8">
-              <h3 className="text-lg font-black text-gray-800 uppercase tracking-tight">Personal Document Repository</h3>
+              <h3 className="text-lg font-black text-gray-800 tracking-tight">Personal Document Repository</h3>
               <p className="text-sm text-gray-500 font-medium">Manage your official 2x2 photo, PDS, Resume, and Eligibility certificates.</p>
            </div>
            <DocumentGallery 

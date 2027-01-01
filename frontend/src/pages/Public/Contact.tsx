@@ -121,7 +121,6 @@ const Contact = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
               className="text-5xl sm:text-6xl md:text-7xl font-bold text-gray-900 leading-tight mb-8"
-              style={{ fontFamily: "IBM Plex Sans, sans-serif" }}
             >
               {" "}
               Get in touch{" "}
@@ -131,7 +130,6 @@ const Contact = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
               className="text-2xl text-gray-700 leading-relaxed font-medium"
-              style={{ fontFamily: "IBM Plex Sans, sans-serif" }}
             >
               {" "}
               Have questions about careers or applications? Our HR team is here

@@ -58,7 +58,7 @@ const AdminLeaveRequestProcess: React.FC<ProcessModalProps> = ({ isOpen, request
     <div className="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50" onClick={onCancel}>
       <div className="bg-white rounded-lg shadow-xl w-full max-w-md overflow-hidden" onClick={e => e.stopPropagation()}>
         {/* Header */}
-        <div className="bg-gray-200 shadow-md p-6 flex justify-between items-center">
+        <div className="bg-zinc-50 border-b border-zinc-200 p-6 flex justify-between items-center">
           <h2 className="text-xl font-bold text-gray-800">Process Leave Request</h2>
           <button onClick={onCancel} className="text-gray-400 hover:text-gray-600 transition-colors">
             <X className="w-5 h-5" />

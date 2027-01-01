@@ -78,10 +78,10 @@ const ProfileEducation: React.FC<ProfileEducationProps> = ({ profile, onUpdate }
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center pb-4 border-b border-gray-100">
-        <h2 className="text-sm font-black text-gray-700 uppercase tracking-wider">Education & Certifications</h2>
+        <h2 className="text-sm font-black text-gray-700 tracking-wider">Education & Certifications</h2>
         <button
           onClick={() => setIsAdding(true)}
-          className="flex items-center gap-2 px-4 py-1.5 bg-gray-200 text-gray-700 rounded-lg text-xs font-black uppercase border border-gray-300 shadow-sm hover:bg-gray-300 transition-all"
+          className="flex items-center gap-2 px-4 py-1.5 bg-gray-200 text-gray-700 rounded-lg text-xs font-black border border-gray-300 shadow-sm hover:bg-gray-300 transition-all"
         >
           <Plus size={14} />
           <span>Add Record</span>
@@ -96,7 +96,7 @@ const ProfileEducation: React.FC<ProfileEducationProps> = ({ profile, onUpdate }
         >
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="md:col-span-2">
-              <label className="block text-[10px] font-black text-gray-400 uppercase mb-1">Institution / Issuer</label>
+              <label className="block text-[10px] font-black text-gray-400 mb-1">Institution / Issuer</label>
               <input
                 type="text"
                 {...register('institution')}
@@ -105,7 +105,7 @@ const ProfileEducation: React.FC<ProfileEducationProps> = ({ profile, onUpdate }
               {errors.institution && <p className="text-red-500 text-xs mt-1">{errors.institution.message}</p>}
             </div>
             <div>
-              <label className="block text-[10px] font-black text-gray-400 uppercase mb-1">Degree / Certificate Name</label>
+              <label className="block text-[10px] font-black text-gray-400 mb-1">Degree / Certificate Name</label>
               <input
                 type="text"
                 {...register('degree')}
@@ -113,7 +113,7 @@ const ProfileEducation: React.FC<ProfileEducationProps> = ({ profile, onUpdate }
               />
             </div>
             <div>
-              <label className="block text-[10px] font-black text-gray-400 uppercase mb-1">Field of Study</label>
+              <label className="block text-[10px] font-black text-gray-400 mb-1">Field of Study</label>
               <input
                 type="text"
                 {...register('fieldOfStudy')}
@@ -121,7 +121,7 @@ const ProfileEducation: React.FC<ProfileEducationProps> = ({ profile, onUpdate }
               />
             </div>
             <div>
-              <label className="block text-[10px] font-black text-gray-400 uppercase mb-1">Start Date</label>
+              <label className="block text-[10px] font-black text-gray-400 mb-1">Start Date</label>
               <input
                 type="date"
                 {...register('startDate')}
@@ -129,7 +129,7 @@ const ProfileEducation: React.FC<ProfileEducationProps> = ({ profile, onUpdate }
               />
             </div>
             <div>
-              <label className="block text-[10px] font-black text-gray-400 uppercase mb-1">End Date</label>
+              <label className="block text-[10px] font-black text-gray-400 mb-1">End Date</label>
               <input
                 type="date"
                 {...register('endDate')}
@@ -144,10 +144,10 @@ const ProfileEducation: React.FC<ProfileEducationProps> = ({ profile, onUpdate }
                   {...register('isCurrent')}
                   className="w-4 h-4 text-emerald-600 rounded focus:ring-gray-500"
                 />
-                <span className="text-xs font-bold text-gray-700 uppercase">Currently studying here</span>
+                <span className="text-xs font-bold text-gray-700">Currently studying here</span>
               </label>
               <div className="flex-grow relative z-[50]">
-                <label className="block text-[10px] font-black text-gray-400 uppercase mb-1">Type</label>
+                <label className="block text-[10px] font-black text-gray-400 mb-1">Type</label>
                 <Controller
                   name="type"
                   control={control}
@@ -172,13 +172,13 @@ const ProfileEducation: React.FC<ProfileEducationProps> = ({ profile, onUpdate }
             <button
               type="button"
               onClick={() => { setIsAdding(false); reset(); }}
-              className="px-3 py-1.5 text-[10px] font-black uppercase text-gray-500 hover:text-gray-800"
+              className="px-3 py-1.5 text-[10px] font-black text-gray-500 hover:text-gray-800"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-4 py-1.5 bg-gray-900 text-white rounded text-[10px] font-black uppercase shadow-sm hover:bg-gray-800"
+              className="px-4 py-1.5 bg-gray-900 text-white rounded text-[10px] font-black shadow-sm hover:bg-gray-800"
             >
               Save Record
             </button>
@@ -196,8 +196,8 @@ const ProfileEducation: React.FC<ProfileEducationProps> = ({ profile, onUpdate }
               <div className="flex items-start gap-4">
                 <div className="flex flex-col">
                   <div className="flex items-center gap-2 mb-1">
-                    <h3 className="text-sm font-bold text-gray-800 uppercase tracking-tight">{edu.institution}</h3>
-                    <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded ${
+                    <h3 className="text-sm font-bold text-gray-800 tracking-tight">{edu.institution}</h3>
+                    <span className={`text-[9px] font-black px-2 py-0.5 rounded ${
                       edu.type === 'Certification' ? 'bg-blue-50 text-blue-700' : 'bg-emerald-50 text-emerald-700'
                     }`}>
                       {edu.type}
@@ -207,7 +207,7 @@ const ProfileEducation: React.FC<ProfileEducationProps> = ({ profile, onUpdate }
                   {edu.fieldOfStudy && (
                     <p className="text-[10px] text-gray-400 font-semibold">{edu.fieldOfStudy}</p>
                   )}
-                  <div className="flex items-center gap-2 mt-2 text-[9px] font-black text-gray-400 uppercase tracking-widest">
+                  <div className="flex items-center gap-2 mt-2 text-[9px] font-black text-gray-400 tracking-widest">
                     <span>
                       {edu.startDate ? new Date(edu.startDate).getFullYear() : 'N/A'} - 
                       {edu.isCurrent ? 'Present' : (edu.endDate ? new Date(edu.endDate).getFullYear() : 'N/A')}
@@ -224,7 +224,7 @@ const ProfileEducation: React.FC<ProfileEducationProps> = ({ profile, onUpdate }
             </div>
           ))
         ) : (
-          <div className="py-8 text-center text-gray-400 text-xs font-bold uppercase tracking-widest">
+          <div className="py-8 text-center text-gray-400 text-xs font-bold tracking-widest">
             No education records found
           </div>
         )}

@@ -103,79 +103,85 @@ const AddEmployeeModal: React.FC<AddEmployeeModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 overflow-y-auto">
-      <div className="bg-white rounded-xl w-full max-w-md shadow-2xl my-8 border border-gray-100 flex flex-col overflow-hidden animate-in fade-in zoom-in duration-200">
-        <div className="flex justify-between items-center px-6 py-4">
-          <h2 className="text-xl font-bold text-gray-900">Add New Employee</h2>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-600 transition-colors p-1 rounded-full hover:bg-gray-100">
-            <X className="w-5 h-5" />
+    <div className="saas-modal-backdrop overflow-y-auto">
+      <div className="saas-modal max-w-lg my-8 flex flex-col max-h-[90vh]" role="dialog" aria-modal="true" aria-labelledby="add-employee-modal-title">
+        <div className="saas-modal-header">
+          <h2 id="add-employee-modal-title" className="text-base font-semibold text-zinc-950">Add new employee</h2>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close modal"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-sm text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 transition-colors"
+          >
+            <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="flex border-b border-gray-200">
+        <div className="flex border-b border-zinc-200 bg-zinc-50 px-3">
           {tabs.map(tab => (
             <button
+              type="button"
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex-1 px-4 py-3 text-sm font-medium transition-colors ${
-                activeTab === tab.id 
-                  ? 'text-gray-900 border-b-2 border-gray-900 font-bold' 
-                  : 'text-gray-500 hover:text-gray-700'
+              className={`flex-1 px-3 py-2.5 text-sm transition-colors border-b-2 -mb-px ${
+                activeTab === tab.id
+                  ? 'text-emerald-800 border-emerald-700 font-semibold'
+                  : 'text-zinc-600 border-transparent hover:text-zinc-950 font-medium'
               }`}
             >
               {tab.label}
             </button>
           ))}
         </div>
-        
-        <form onSubmit={handleSubmit(handleFormSubmit)} className="p-6 space-y-4 max-h-[60vh] overflow-y-auto">
-          
+
+        <form onSubmit={handleSubmit(handleFormSubmit)} className="saas-modal-body space-y-4 max-h-[60vh]">
+
           {/* Basic Info Tab */}
           {activeTab === 'basic' && (
             <>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-sm text-gray-600 mb-1 block flex items-center gap-1">
-                    <User size={14} className="text-gray-400" /> First Name *
+                  <label className="saas-label flex items-center gap-1.5">
+                    <User className="w-3.5 h-3.5 text-zinc-500" /> First name *
                   </label>
-                  <input 
+                  <input
                     {...register('firstName')}
-                    className={`w-full px-3 py-2 bg-[#F8F9FA] border-2 border-gray-200 rounded-lg focus:outline-none focus:border-gray-900 text-sm ${errors.firstName ? 'border-red-500' : ''}`}
+                    className={`saas-input ${errors.firstName ? 'border-red-600' : ''}`}
                     placeholder="e.g. Juan"
                   />
-                  {errors.firstName && <p className="text-red-500 text-xs mt-1">{errors.firstName.message}</p>}
+                  {errors.firstName && <p className="text-red-600 text-xs mt-1">{errors.firstName.message}</p>}
                 </div>
                 <div>
-                  <label className="text-sm text-gray-600 mb-1 block flex items-center gap-1">
-                    <User size={14} className="text-gray-400" /> Last Name *
+                  <label className="saas-label flex items-center gap-1.5">
+                    <User className="w-3.5 h-3.5 text-zinc-500" /> Last name *
                   </label>
-                  <input 
+                  <input
                     {...register('lastName')}
-                    className={`w-full px-3 py-2 bg-[#F8F9FA] border-2 border-gray-200 rounded-lg focus:outline-none focus:border-gray-900 text-sm ${errors.lastName ? 'border-red-500' : ''}`}
+                    className={`saas-input ${errors.lastName ? 'border-red-600' : ''}`}
                     placeholder="e.g. Dela Cruz"
                   />
-                   {errors.lastName && <p className="text-red-500 text-xs mt-1">{errors.lastName.message}</p>}
+                  {errors.lastName && <p className="text-red-600 text-xs mt-1">{errors.lastName.message}</p>}
                 </div>
               </div>
 
               <div>
-                <label className="text-sm text-gray-600 mb-1 block flex items-center gap-1">
-                  <Mail size={14} className="text-gray-400" /> Email Address *
+                <label className="saas-label flex items-center gap-1.5">
+                  <Mail className="w-3.5 h-3.5 text-zinc-500" /> Email address *
                 </label>
-                <input 
+                <input
                   type="email"
                   {...register('email')}
-                  className={`w-full px-3 py-2 bg-[#F8F9FA] border-2 border-gray-200 rounded-lg focus:outline-none focus:border-gray-900 text-sm ${errors.email ? 'border-red-500' : ''}`}
+                  className={`saas-input ${errors.email ? 'border-red-600' : ''}`}
                   placeholder="juan@example.com"
                 />
-                {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email.message}</p>}
+                {errors.email && <p className="text-red-600 text-xs mt-1">{errors.email.message}</p>}
               </div>
 
               <div>
-                <label className="text-sm text-gray-600 mb-1 block flex items-center gap-1">
-                  <Shield size={14} className="text-gray-400" /> System Role *
+                <label className="saas-label flex items-center gap-1.5">
+                  <Shield className="w-3.5 h-3.5 text-zinc-500" /> System role *
                 </label>
-                <Combobox 
+                <Combobox
                   options={ROLE_OPTIONS}
                   value={watch('role')}
                   onChange={(val) => setValue('role', val as CreateEmployeeInput['role'])}
@@ -183,9 +189,9 @@ const AddEmployeeModal: React.FC<AddEmployeeModalProps> = ({
                 />
               </div>
 
-              <div className="bg-blue-50 p-3 rounded-lg border border-blue-100">
-                <p className="text-[10px] text-blue-600 font-bold uppercase tracking-wider mb-1">Security Note</p>
-                <p className="text-xs text-blue-800">A default password will be generated. The employee must change it upon first login.</p>
+              <div className="bg-emerald-50/70 p-3 rounded-sm border border-emerald-200">
+                <p className="text-xs font-semibold text-emerald-900 mb-0.5">Security note</p>
+                <p className="text-xs text-emerald-800 leading-relaxed">A default password will be generated. The employee must change it upon first login.</p>
               </div>
             </>
           )}
@@ -195,20 +201,20 @@ const AddEmployeeModal: React.FC<AddEmployeeModalProps> = ({
             <>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-sm text-gray-600 mb-1 block flex items-center gap-1">
-                    <Calendar size={14} className="text-gray-400" /> Birth Date
+                  <label className="saas-label flex items-center gap-1.5">
+                    <Calendar className="w-3.5 h-3.5 text-zinc-500" /> Birth date
                   </label>
-                  <input 
+                  <input
                     type="date"
                     {...register('birthDate')}
-                    className="w-full px-3 py-2 bg-[#F8F9FA] border-2 border-gray-200 rounded-lg focus:outline-none focus:border-gray-900 text-sm"
+                    className="saas-input"
                   />
                 </div>
                 <div>
-                  <label className="text-sm text-gray-600 mb-1 block flex items-center gap-1">
-                    <User size={14} className="text-gray-400" /> Sex
+                  <label className="saas-label flex items-center gap-1.5">
+                    <User className="w-3.5 h-3.5 text-zinc-500" /> Sex
                   </label>
-                  <Combobox 
+                  <Combobox
                     options={GENDER_OPTIONS}
                     value={watch('gender')}
                     onChange={(val) => setValue('gender', val)}
@@ -219,8 +225,8 @@ const AddEmployeeModal: React.FC<AddEmployeeModalProps> = ({
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-sm text-gray-600 mb-1 block">Civil Status</label>
-                  <Combobox 
+                  <label className="saas-label">Civil status</label>
+                  <Combobox
                     options={CIVIL_STATUS_OPTIONS}
                     value={watch('civilStatus')}
                     onChange={(val) => setValue('civilStatus', val)}
@@ -228,33 +234,33 @@ const AddEmployeeModal: React.FC<AddEmployeeModalProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="text-sm text-gray-600 mb-1 block">Nationality</label>
-                  <input 
+                  <label className="saas-label">Nationality</label>
+                  <input
                     {...register('nationality')}
-                    className="w-full px-3 py-2 bg-[#F8F9FA] border-2 border-gray-200 rounded-lg focus:outline-none focus:border-gray-900 text-sm"
+                    className="saas-input"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-sm text-gray-600 mb-1 block flex items-center gap-1">
-                  <Phone size={14} className="text-gray-400" /> Mobile Number
+                <label className="saas-label flex items-center gap-1.5">
+                  <Phone className="w-3.5 h-3.5 text-zinc-500" /> Mobile number
                 </label>
-                <input 
+                <input
                   {...register('phoneNumber')}
-                  className="w-full px-3 py-2 bg-[#F8F9FA] border-2 border-gray-200 rounded-lg focus:outline-none focus:border-gray-900 text-sm"
+                  className="saas-input tabular-nums"
                   placeholder="09xx-xxx-xxxx"
                 />
               </div>
 
               <div>
-                <label className="text-sm text-gray-600 mb-1 block flex items-center gap-1">
-                  <MapPin size={14} className="text-gray-400" /> Current Address
+                <label className="saas-label flex items-center gap-1.5">
+                  <MapPin className="w-3.5 h-3.5 text-zinc-500" /> Current address
                 </label>
-                <textarea 
+                <textarea
                   {...register('address')}
                   rows={2}
-                  className="w-full px-3 py-2 bg-[#F8F9FA] border-2 border-gray-200 rounded-lg focus:outline-none focus:border-gray-900 text-sm resize-none"
+                  className="saas-input resize-none"
                 />
               </div>
             </>
@@ -265,42 +271,42 @@ const AddEmployeeModal: React.FC<AddEmployeeModalProps> = ({
             <>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-sm text-gray-600 mb-1 block flex items-center gap-1">
-                    <CreditCard size={14} className="text-gray-400" /> PhilHealth No.
+                  <label className="saas-label flex items-center gap-1.5">
+                    <CreditCard className="w-3.5 h-3.5 text-zinc-500" /> PhilHealth no.
                   </label>
-                  <input 
+                  <input
                     {...register('philhealthNumber')}
-                    className="w-full px-3 py-2 bg-[#F8F9FA] border-2 border-gray-200 rounded-lg focus:outline-none focus:border-gray-900 text-sm"
+                    className="saas-input saas-cell-mono"
                   />
                 </div>
                 <div>
-                  <label className="text-sm text-gray-600 mb-1 block flex items-center gap-1">
-                    <CreditCard size={14} className="text-gray-400" /> Pag-IBIG No.
+                  <label className="saas-label flex items-center gap-1.5">
+                    <CreditCard className="w-3.5 h-3.5 text-zinc-500" /> Pag-IBIG no.
                   </label>
-                  <input 
+                  <input
                     {...register('pagibigNumber')}
-                    className="w-full px-3 py-2 bg-[#F8F9FA] border-2 border-gray-200 rounded-lg focus:outline-none focus:border-gray-900 text-sm"
+                    className="saas-input saas-cell-mono"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-sm text-gray-600 mb-1 block flex items-center gap-1">
-                    <CreditCard size={14} className="text-gray-400" /> TIN No.
+                  <label className="saas-label flex items-center gap-1.5">
+                    <CreditCard className="w-3.5 h-3.5 text-zinc-500" /> TIN no.
                   </label>
-                  <input 
+                  <input
                     {...register('tinNumber')}
-                    className="w-full px-3 py-2 bg-[#F8F9FA] border-2 border-gray-200 rounded-lg focus:outline-none focus:border-gray-900 text-sm"
+                    className="saas-input saas-cell-mono"
                   />
                 </div>
                 <div>
-                  <label className="text-sm text-gray-600 mb-1 block flex items-center gap-1">
-                    <CreditCard size={14} className="text-gray-400" /> GSIS BP No.
+                  <label className="saas-label flex items-center gap-1.5">
+                    <CreditCard className="w-3.5 h-3.5 text-zinc-500" /> GSIS BP no.
                   </label>
-                  <input 
+                  <input
                     {...register('gsisNumber')}
-                    className="w-full px-3 py-2 bg-[#F8F9FA] border-2 border-gray-200 rounded-lg focus:outline-none focus:border-gray-900 text-sm"
+                    className="saas-input saas-cell-mono"
                   />
                 </div>
               </div>
@@ -312,10 +318,10 @@ const AddEmployeeModal: React.FC<AddEmployeeModalProps> = ({
             <>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-sm text-gray-600 mb-1 block flex items-center gap-1">
-                    <Building size={14} className="text-gray-400" /> Department *
+                  <label className="saas-label flex items-center gap-1.5">
+                    <Building className="w-3.5 h-3.5 text-zinc-500" /> Department *
                   </label>
-                  <Combobox 
+                  <Combobox
                     options={departments.map(dept => ({ value: dept.name, label: dept.name }))}
                     value={watch('department')}
                     onChange={(val) => {
@@ -328,20 +334,20 @@ const AddEmployeeModal: React.FC<AddEmployeeModalProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="text-sm text-gray-600 mb-1 block flex items-center gap-1">
-                    <Briefcase size={14} className="text-gray-400" /> Position Title
+                  <label className="saas-label flex items-center gap-1.5">
+                    <Briefcase className="w-3.5 h-3.5 text-zinc-500" /> Position title
                   </label>
-                  <input 
+                  <input
                     {...register('positionTitle')}
-                    className="w-full px-3 py-2 bg-[#F8F9FA] border-2 border-gray-200 rounded-lg focus:outline-none focus:border-gray-900 text-sm"
+                    className="saas-input"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-sm text-gray-600 mb-1 block">Appointment Type</label>
-                  <Combobox 
+                  <label className="saas-label">Appointment type</label>
+                  <Combobox
                     options={APPOINTMENT_TYPE_OPTIONS}
                     value={watch('appointmentType')}
                     onChange={(val) => setValue('appointmentType', val)}
@@ -349,8 +355,8 @@ const AddEmployeeModal: React.FC<AddEmployeeModalProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="text-sm text-gray-600 mb-1 block">Employment Type</label>
-                  <Combobox 
+                  <label className="saas-label">Employment type</label>
+                  <Combobox
                     options={EMPLOYMENT_TYPE_OPTIONS}
                     value={watch('employmentType')}
                     onChange={(val) => setValue('employmentType', val as CreateEmployeeInput['employmentType'])}
@@ -361,22 +367,22 @@ const AddEmployeeModal: React.FC<AddEmployeeModalProps> = ({
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-sm text-gray-600 mb-1 block flex items-center gap-1">
-                    <Calendar size={14} className="text-gray-400" /> Date Hired
+                  <label className="saas-label flex items-center gap-1.5">
+                    <Calendar className="w-3.5 h-3.5 text-zinc-500" /> Date hired
                   </label>
-                  <input 
+                  <input
                     type="date"
                     {...register('dateHired')}
-                    className="w-full px-3 py-2 bg-[#F8F9FA] border-2 border-gray-200 rounded-lg focus:outline-none focus:border-gray-900 text-sm"
+                    className="saas-input"
                   />
                 </div>
                 <div>
-                  <label className="text-sm text-gray-600 mb-1 block flex items-center gap-1">
-                    <FileText size={14} className="text-gray-400" /> Employee ID
+                  <label className="saas-label flex items-center gap-1.5">
+                    <FileText className="w-3.5 h-3.5 text-zinc-500" /> Employee ID
                   </label>
-                  <input 
+                  <input
                     {...register('employeeId')}
-                    className="w-full px-3 py-2 bg-[#F8F9FA] border-2 border-gray-200 rounded-lg focus:outline-none focus:border-gray-900 text-sm"
+                    className="saas-input saas-cell-mono"
                     placeholder="Leave blank for auto"
                   />
                 </div>
@@ -386,22 +392,22 @@ const AddEmployeeModal: React.FC<AddEmployeeModalProps> = ({
 
         </form>
 
-        <div className="p-6 bg-gray-50 border-t border-gray-100 flex gap-3">
-          <button 
+        <div className="saas-modal-footer">
+          <button
             type="button"
             onClick={onClose}
-            className="flex-1 px-4 py-2 border-2 border-gray-200 rounded-lg text-sm font-bold text-gray-600 hover:bg-gray-100 transition-all"
+            className="saas-btn saas-btn-secondary"
           >
             Cancel
           </button>
-          <button 
+          <button
             type="button"
             onClick={handleSubmit(handleFormSubmit)}
             disabled={addEmployeeMutation.isPending}
-            className="flex-1 px-4 py-2 bg-gray-900 text-white rounded-lg text-sm font-bold hover:bg-gray-800 transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-50"
+            className="saas-btn saas-btn-primary"
           >
-            {addEmployeeMutation.isPending && <Loader className="animate-spin" size={16} />}
-            Onboard Member
+            {addEmployeeMutation.isPending && <Loader className="animate-spin w-4 h-4" />}
+            Onboard member
           </button>
         </div>
       </div>

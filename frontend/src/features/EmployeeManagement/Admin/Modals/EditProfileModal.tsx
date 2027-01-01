@@ -169,7 +169,7 @@ const EditProfileModal: React.FC<EditProfileModalProps> = ({
           {/* Fields */}
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label className="text-[10px] font-black text-[var(--zed-text-muted)] tracking-widest ml-1 flex items-center gap-1 uppercase">
+              <label className="text-[10px] font-black text-[var(--zed-text-muted)] tracking-widest ml-1 flex items-center gap-1">
                 First name
               </label>
               <input
@@ -180,7 +180,7 @@ const EditProfileModal: React.FC<EditProfileModalProps> = ({
               {errors.firstName && <p className="text-red-500 text-[9px] font-bold ml-1">{errors.firstName.message}</p>}
             </div>
             <div className="space-y-1.5">
-              <label className="text-[10px] font-black text-[var(--zed-text-muted)] tracking-widest ml-1 flex items-center gap-1 uppercase">
+              <label className="text-[10px] font-black text-[var(--zed-text-muted)] tracking-widest ml-1 flex items-center gap-1">
                 Last name
               </label>
               <input
@@ -193,7 +193,7 @@ const EditProfileModal: React.FC<EditProfileModalProps> = ({
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-[10px] font-black text-[var(--zed-text-muted)] tracking-widest ml-1 flex items-center gap-1 uppercase">
+            <label className="text-[10px] font-black text-[var(--zed-text-muted)] tracking-widest ml-1 flex items-center gap-1">
               Email address
             </label>
             <input

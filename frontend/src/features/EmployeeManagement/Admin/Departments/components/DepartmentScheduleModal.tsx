@@ -161,11 +161,11 @@ const DepartmentScheduleModal: React.FC<DepartmentScheduleModalProps> = ({ isOpe
                 )}
 
                 <div className="flex items-center justify-between">
-                    <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider ml-1">Quick Actions</label>
+                    <label className="block text-xs font-bold text-gray-500 tracking-wider ml-1">Quick Actions</label>
                     <button 
                         type="button"
                         onClick={handleSetStandard}
-                        className="text-[10px] font-black uppercase px-2.5 py-1 bg-emerald-50 text-emerald-700 border border-emerald-100 rounded hover:bg-emerald-100 transition-all"
+                        className="text-[10px] font-black px-2.5 py-1 bg-emerald-50 text-emerald-700 border border-emerald-100 rounded hover:bg-emerald-100 transition-all"
                     >
                         Set to {defaultShift?.name || 'Standard'} ({defaultShift ? `${defaultShift.startTime.substring(0, 5)}-${defaultShift.endTime.substring(0, 5)}` : '8-5'})
                     </button>
@@ -174,7 +174,7 @@ const DepartmentScheduleModal: React.FC<DepartmentScheduleModalProps> = ({ isOpe
                 <div className="space-y-2">
                   <div className="flex items-center gap-2 mb-1.5 ml-1">
                     <Sparkles size={14} className="text-blue-500" />
-                    <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider">Use Shift Template</label>
+                    <label className="block text-xs font-bold text-gray-500 tracking-wider">Use Shift Template</label>
                   </div>
                   <div className="relative z-[60]">
                     <Combobox
@@ -195,7 +195,7 @@ const DepartmentScheduleModal: React.FC<DepartmentScheduleModalProps> = ({ isOpe
                 </div>
 
                 <div className="space-y-2">
-                  <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">Schedule Title</label>
+                  <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">Schedule Title</label>
                   <input
                     type="text"
                     required
@@ -208,7 +208,7 @@ const DepartmentScheduleModal: React.FC<DepartmentScheduleModalProps> = ({ isOpe
 
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">Start Date</label>
+                    <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">Start Date</label>
                     <input
                       type="date"
                       required
@@ -218,7 +218,7 @@ const DepartmentScheduleModal: React.FC<DepartmentScheduleModalProps> = ({ isOpe
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">End Date</label>
+                    <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">End Date</label>
                     <input
                       type="date"
                       required
@@ -231,7 +231,7 @@ const DepartmentScheduleModal: React.FC<DepartmentScheduleModalProps> = ({ isOpe
 
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">Start Time</label>
+                    <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">Start Time</label>
                     <input
                       type="time"
                       required
@@ -241,7 +241,7 @@ const DepartmentScheduleModal: React.FC<DepartmentScheduleModalProps> = ({ isOpe
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">End Time</label>
+                    <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">End Time</label>
                     <input
                       type="time"
                       required

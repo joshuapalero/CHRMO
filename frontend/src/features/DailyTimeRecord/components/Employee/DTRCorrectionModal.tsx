@@ -131,7 +131,7 @@ export const DTRCorrectionModal: React.FC<DTRCorrectionModalProps> = ({
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">Corrected Time In</label>
+                <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">Corrected Time In</label>
                 <div className="relative">
                   <input
                     type="time"
@@ -142,7 +142,7 @@ export const DTRCorrectionModal: React.FC<DTRCorrectionModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">Corrected Time Out</label>
+                <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">Corrected Time Out</label>
                 <div className="relative">
                   <input
                     type="time"
@@ -154,7 +154,7 @@ export const DTRCorrectionModal: React.FC<DTRCorrectionModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">Reason for Correction</label>
+              <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">Reason for Correction</label>
               <textarea
                 {...register('reason')}
                 rows={3}

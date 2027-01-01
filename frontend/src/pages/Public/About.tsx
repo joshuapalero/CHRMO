@@ -63,7 +63,6 @@ const About = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
               className="text-5xl sm:text-6xl md:text-7xl font-bold text-[var(--zed-text-dark)] leading-tight mb-8"
-              style={{ fontFamily: "IBM Plex Sans, sans-serif" }}
             >
               Excellence in public service
             </motion.h1>
@@ -73,7 +72,6 @@ const About = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
               className="text-2xl text-gray-700 leading-relaxed font-medium"
-              style={{ fontFamily: "IBM Plex Sans, sans-serif" }}
             >
               To uphold the highest standards of human resource management in
               the City Government of Meycauayan, fostering a workforce that is
@@ -99,13 +97,11 @@ const About = () => {
                 </div>
                 <h2
                   className="text-3xl font-bold text-[var(--zed-text-dark)] mb-6"
-                  style={{ fontFamily: "IBM Plex Sans, sans-serif" }}
                 >
                   Our Mission
                 </h2>
                 <p
                   className="text-lg text-[var(--zed-text-muted)] leading-relaxed font-medium mb-6"
-                  style={{ fontFamily: "IBM Plex Sans, sans-serif" }}
                 >
                   To provide efficient, transparent, and accessible public
                   service. We value integrity and excellence in all our
@@ -134,13 +130,11 @@ const About = () => {
                 </div>
                 <h2
                   className="text-3xl font-bold text-[var(--zed-text-dark)] mb-6"
-                  style={{ fontFamily: "IBM Plex Sans, sans-serif" }}
                 >
                   Our Vision
                 </h2>
                 <p
                   className="text-lg text-[var(--zed-text-muted)] leading-relaxed font-medium mb-6"
-                  style={{ fontFamily: "IBM Plex Sans, sans-serif" }}
                 >
                   To be a model Local Government Unit that empowers its citizens
                   through innovative and sustainable public service programs and
@@ -165,7 +159,6 @@ const About = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 className="text-4xl sm:text-5xl font-bold text-[var(--zed-text-dark)] mb-6"
-                style={{ fontFamily: "IBM Plex Sans, sans-serif" }}
               >
                 Why work with us
               </motion.h2>
@@ -175,7 +168,6 @@ const About = () => {
                 viewport={{ once: true }}
                 transition={{ delay: 0.1 }}
                 className="text-xl text-[var(--zed-text-muted)] font-medium max-w-2xl mx-auto"
-                style={{ fontFamily: "IBM Plex Sans, sans-serif" }}
               >
                 Join a team dedicated to making a meaningful difference in our
                 community
@@ -197,13 +189,11 @@ const About = () => {
                   </div>
                   <h3
                     className="text-xl font-bold text-[var(--zed-text-dark)] mb-4"
-                    style={{ fontFamily: "IBM Plex Sans, sans-serif" }}
                   >
                     {value.title}
                   </h3>
                   <p
                     className="text-base text-[var(--zed-text-muted)] leading-relaxed font-medium"
-                    style={{ fontFamily: "IBM Plex Sans, sans-serif" }}
                   >
                     {value.description}
                   </p>

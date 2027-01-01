@@ -169,15 +169,15 @@ export default function EmailVerificationModal({
 
                   <div className="bg-gray-50/50 rounded-2xl p-5 border border-gray-100 space-y-3 shadow-inner">
                     <div className="flex justify-between items-center border-b border-gray-200 pb-3">
-                      <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Employee ID</span>
+                      <span className="text-[10px] font-black text-gray-400 tracking-widest">Employee ID</span>
                       <span className="text-sm font-bold text-gray-900 font-mono tracking-tighter bg-white px-2 py-0.5 rounded border border-gray-100 shadow-sm">{verifiedData.employeeId}</span>
                     </div>
                     <div className="flex justify-between items-center border-b border-gray-200 pb-3">
-                      <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Full Name</span>
+                      <span className="text-[10px] font-black text-gray-400 tracking-widest">Full Name</span>
                       <span className="text-sm font-bold text-gray-900">{verifiedData.fullName}</span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Login Email</span>
+                      <span className="text-[10px] font-black text-gray-400 tracking-widest">Login Email</span>
                       <span className="text-sm font-bold text-gray-900">{verifiedData.email}</span>
                     </div>
                   </div>

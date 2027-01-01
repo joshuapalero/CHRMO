@@ -42,7 +42,7 @@ const DepartmentTable: React.FC<DepartmentTableProps> = memo(({ departments, loa
     <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse">
-          <thead className="bg-gray-200 shadow-md text-gray-700">
+          <thead className="bg-zinc-50 border-b border-zinc-200 text-gray-700">
             <tr>
               {DEPARTMENT_TABLE_HEADERS.map((header: { key: string; label: string; align?: string }) => (
                 <th key={header.key} className={`px-6 py-4 font-bold text-sm tracking-wide whitespace-nowrap ${header.align === 'right' ? 'text-right' : ''}`}>
@@ -53,7 +53,7 @@ const DepartmentTable: React.FC<DepartmentTableProps> = memo(({ departments, loa
           </thead>
           <tbody className="divide-y divide-slate-100">
             {departments.map((dept, index) => (
-              <tr key={dept.id} className="hover:bg-[#F8F9FA] hover:shadow-xl transition-colors group bg-white">
+              <tr key={dept.id} className="hover:bg-[#F8F9FA] hover:bg-zinc-50 transition-colors group bg-white">
                 <td className="px-6 py-4 text-sm font-medium text-gray-700 whitespace-nowrap">
                     DEPT-{String(index + 1).padStart(3, '0')}
                 </td>

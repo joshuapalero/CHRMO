@@ -194,7 +194,7 @@ export const HistoryModal: React.FC<HistoryModalProps> = memo(({ isOpen, onClose
             <div className="max-h-[70vh] overflow-y-auto text-gray-800">
               <div className="flex justify-between items-start mb-4">
                 <div>
-                  <p className="text-sm text-gray-600 font-bold uppercase tracking-wider">{position?.itemNumber}</p>
+                  <p className="text-sm text-gray-600 font-bold tracking-wider">{position?.itemNumber}</p>
                   <p className="text-xl font-black text-gray-900 leading-tight">{position?.positionTitle}</p>
                 </div>
                 {position && !position.isVacant && onPreviewForm33 && (
@@ -210,17 +210,17 @@ export const HistoryModal: React.FC<HistoryModalProps> = memo(({ isOpen, onClose
               {history.length > 0 ? (
                 <div className="overflow-x-auto bg-gray-50 rounded-lg border border-gray-100 mt-4">
                   <table className="w-full min-w-[700px]">
-                    <thead className="bg-gray-200 shadow-md text-gray-700">
+                    <thead className="bg-zinc-50 border-b border-zinc-200 text-gray-700">
                       <tr>
-                        <th className="px-6 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap uppercase">Employee Name</th>
-                        <th className="px-6 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap uppercase">Start Date</th>
-                        <th className="px-6 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap uppercase">End Date</th>
-                        <th className="px-6 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap uppercase">Reason</th>
+                        <th className="px-6 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap">Employee Name</th>
+                        <th className="px-6 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap">Start Date</th>
+                        <th className="px-6 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap">End Date</th>
+                        <th className="px-6 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap">Reason</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
                       {history.map((h) => (
-                        <tr key={h.id} className="hover:bg-[#F8F9FA] hover:shadow-xl transition-colors bg-white group">
+                        <tr key={h.id} className="hover:bg-[#F8F9FA] hover:bg-zinc-50 transition-colors bg-white group">
                           <td className="px-6 py-4 text-sm font-bold text-gray-800">{h.employeeName}</td>
                           <td className="px-6 py-4 text-sm font-medium text-gray-600">{formatDate(h.startDate)}</td>
                           <td className="px-6 py-4 text-sm font-medium text-gray-600">
@@ -233,7 +233,7 @@ export const HistoryModal: React.FC<HistoryModalProps> = memo(({ isOpen, onClose
                   </table>
                 </div>
               ) : (
-                <div className="p-12 text-center text-gray-400 font-bold uppercase tracking-widest text-sm bg-gray-50 rounded-xl border border-gray-100 mt-4">
+                <div className="p-12 text-center text-gray-400 font-bold tracking-widest text-sm bg-gray-50 rounded-xl border border-gray-100 mt-4">
                   No history records found for this position.
                 </div>
               )}
@@ -275,7 +275,7 @@ export const GuideModal: React.FC<GuideModalProps> = memo(({ isOpen, onClose }) 
                 <p className="text-sm leading-relaxed">Salaries are pulled from the <strong>Salary Standardization Law (SSL)</strong> schedule. When creating a position, selecting an SG and Step auto-populates the monthly pay based on government standards.</p>
               </section>
               <section className="bg-blue-50 p-4 rounded-lg border border-blue-100">
-                <h3 className="font-bold text-blue-800 text-sm mb-1 uppercase tracking-wider">HRM Best Practice</h3>
+                <h3 className="font-bold text-blue-800 text-sm mb-1 tracking-wider">HRM Best Practice</h3>
                 <p className="text-xs text-blue-700 italic">"Ensure every Item Number corresponds exactly to the DBM PSIPOP report for audit-ready compliance."</p>
               </section>
             </div>

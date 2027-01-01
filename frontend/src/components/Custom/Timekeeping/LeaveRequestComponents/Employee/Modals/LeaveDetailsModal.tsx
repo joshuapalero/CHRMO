@@ -46,7 +46,7 @@ const LeaveDetailsModal: React.FC<LeaveDetailsModalProps> = ({ isOpen, onClose, 
         <div className="p-8 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
           <div>
             <h2 className="text-xl font-black text-slate-900 leading-tight">My Leave Request</h2>
-            <p className="text-sm text-indigo-600 font-bold tracking-tight uppercase">Request ID: #{leave.id.toString().padStart(5, '0')}</p>
+            <p className="text-sm text-indigo-600 font-bold tracking-tight">Request ID: #{leave.id.toString().padStart(5, '0')}</p>
           </div>
           <button onClick={onClose} className="p-3 text-slate-400 hover:bg-slate-100 rounded-2xl transition-all">
             <X size={24} />
@@ -56,17 +56,17 @@ const LeaveDetailsModal: React.FC<LeaveDetailsModalProps> = ({ isOpen, onClose, 
         <div className="p-8 space-y-6">
           <div className="grid grid-cols-2 gap-4">
             <div className="p-6 bg-slate-50 rounded-3xl border border-slate-100">
-              <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Type</p>
+              <p className="text-[10px] font-black text-slate-400 tracking-widest mb-2">Type</p>
               <div className="flex items-center gap-2">
                 <FileText size={18} className="text-indigo-600" />
                 <span className="font-black text-slate-900">{leave.leaveType}</span>
               </div>
             </div>
             <div className={`p-6 rounded-3xl border ${getStatusColor(leave.status)}`}>
-              <p className="text-[10px] font-black opacity-60 uppercase tracking-widest mb-2">Status</p>
+              <p className="text-[10px] font-black opacity-60 tracking-widest mb-2">Status</p>
               <div className="flex items-center gap-2">
                 {getStatusIcon(leave.status)}
-                <span className="font-black uppercase text-xs tracking-wider">{leave.status}</span>
+                <span className="font-black text-xs tracking-wider">{leave.status}</span>
               </div>
             </div>
           </div>
@@ -89,7 +89,7 @@ const LeaveDetailsModal: React.FC<LeaveDetailsModalProps> = ({ isOpen, onClose, 
           </div>
 
           <div className="space-y-2">
-            <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest ml-1">Reason</h3>
+            <h3 className="text-xs font-black text-slate-400 tracking-widest ml-1">Reason</h3>
             <div className="bg-slate-50 border border-slate-100 rounded-3xl p-6 italic text-slate-600 text-sm">
               "{leave.reason || 'No reason provided.'}"
             </div>

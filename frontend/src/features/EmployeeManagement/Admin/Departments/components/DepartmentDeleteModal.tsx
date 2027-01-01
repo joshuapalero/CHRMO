@@ -50,52 +50,46 @@ const DepartmentDeleteModal: React.FC<DepartmentDeleteModalProps> = memo(({ isOp
   if (!isOpen || !department) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 transition-all">
-      <div className="bg-white rounded-xl w-full max-w-md shadow-2xl border border-gray-100 overflow-hidden animate-in fade-in zoom-in duration-200">
-        {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4">
-          <h2 className="text-xl font-bold text-gray-900">Confirm Delete</h2>
+    <div className="saas-modal-backdrop">
+      <div className="saas-modal max-w-md" role="dialog" aria-modal="true" aria-labelledby="delete-department-title">
+        <div className="saas-modal-header">
+          <h2 id="delete-department-title" className="text-base font-semibold text-zinc-950">Confirm delete</h2>
           <button
+            type="button"
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-600 transition-colors p-1 rounded-full hover:bg-gray-100"
+            aria-label="Close modal"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-sm text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 transition-colors"
           >
-            <X size={20} />
+            <X className="w-4 h-4" />
           </button>
         </div>
-        
-        {/* Content */}
-        <div className="p-6">
-          <div className="bg-red-50 border border-red-100 rounded-lg p-4 mb-4">
-            <div className="flex gap-3">
-              <div className="bg-red-100 p-2 rounded-full h-fit">
-                <X className="w-5 h-5 text-red-600" />
-              </div>
-              <div>
-                <h4 className="text-sm font-bold text-red-800 mb-1">Warning</h4>
-                <p className="text-sm text-red-700">
-                  Are you sure you want to delete <strong>{department.name}</strong>?
-                </p>
-              </div>
-            </div>
+
+        <div className="saas-modal-body space-y-3">
+          <div className="bg-red-50 border border-red-200 rounded-sm p-3.5">
+            <h4 className="text-sm font-semibold text-red-900 mb-1">Warning</h4>
+            <p className="text-sm text-red-800 leading-relaxed">
+              Are you sure you want to delete <strong>{department.name}</strong>?
+            </p>
           </div>
-          <p className="text-sm text-gray-500 pl-1">This action cannot be undone and may affect assigned employees.</p>
+          <p className="text-sm text-zinc-600">This action cannot be undone and may affect assigned employees.</p>
         </div>
-        
-        {/* Footer */}
-        <div className="px-6 py-4 bg-gray-50 border-t border-gray-100 flex gap-3">
+
+        <div className="saas-modal-footer">
           <button
+            type="button"
             onClick={onClose}
-            className="flex-1 px-4 py-2 bg-white border border-gray-200 text-gray-700 rounded-lg text-sm font-semibold hover:bg-gray-50 hover:text-gray-900 transition-all shadow-sm"
+            className="saas-btn saas-btn-secondary"
           >
             Cancel
           </button>
           <button
+            type="button"
             onClick={handleDelete}
             disabled={deleteMutation.isPending}
-            className="flex-1 px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg text-sm font-semibold transition-all shadow-md disabled:opacity-50 flex items-center justify-center gap-2"
+            className="saas-btn saas-btn-danger"
           >
-            {deleteMutation.isPending && <Loader className="animate-spin" size={16} />}
-            {deleteMutation.isPending ? 'Deleting...' : 'Delete Department'}
+            {deleteMutation.isPending && <Loader className="animate-spin w-4 h-4" />}
+            {deleteMutation.isPending ? 'Deleting...' : 'Delete department'}
           </button>
         </div>
       </div>

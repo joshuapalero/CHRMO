@@ -168,7 +168,7 @@ export const StepIncrementDashboard: React.FC = () => {
                             className="bg-white hover:bg-gray-50 text-gray-900 border border-gray-300 px-4 py-2 rounded-lg shadow-sm flex items-center gap-3 transition-all"
                         >
                             <div className="text-left">
-                                <div className="text-[10px] font-bold uppercase tracking-widest text-gray-400">
+                                <div className="text-[10px] font-bold tracking-widest text-gray-400">
                                     {currentTranche?.circularNumber || 'SSL Circular'}
                                 </div>
                                 <div className="text-sm font-bold">
@@ -179,7 +179,7 @@ export const StepIncrementDashboard: React.FC = () => {
                         </button>
                         {showTrancheDropdown && tranchesData && (
                             <div className="absolute right-0 mt-2 w-72 bg-white rounded-lg shadow-xl border border-gray-200 z-50 overflow-hidden">
-                                <div className="p-3 border-b border-gray-100 bg-gray-50 text-[10px] font-bold text-gray-500 uppercase tracking-widest">
+                                <div className="p-3 border-b border-gray-100 bg-gray-50 text-[10px] font-bold text-gray-500 tracking-widest">
                                     Select Salary Tranche
                                 </div>
                                 <div className="max-h-80 overflow-y-auto">
@@ -281,7 +281,7 @@ export const StepIncrementDashboard: React.FC = () => {
                         </div>
                         <div className="overflow-x-auto">
                             <table className="w-full text-left">
-                                <thead className="bg-gray-200 shadow-md text-gray-700">
+                                <thead className="bg-zinc-50 border-b border-zinc-200 text-gray-700">
                                     <tr>
                                         <th className="px-5 py-4 text-sm font-bold tracking-wide whitespace-nowrap">Employee</th>
                                         <th className="px-5 py-4 text-sm font-bold tracking-wide whitespace-nowrap">Position</th>
@@ -292,7 +292,7 @@ export const StepIncrementDashboard: React.FC = () => {
                                 </thead>
                                 <tbody className="divide-y divide-slate-100">
                                     {eligibleEmployees.length > 0 ? (eligibleEmployees as EligibleEmployee[]).map((emp) => (
-                                        <tr key={emp.employeeId} className="hover:bg-[#F8F9FA] hover:shadow-xl transition-colors group bg-white">
+                                        <tr key={emp.employeeId} className="hover:bg-[#F8F9FA] hover:bg-zinc-50 transition-colors group bg-white">
                                             <td className="px-5 py-4">
                                                 <div className="font-bold text-gray-900">{emp.employeeName}</div>
                                                 <div className="text-[10px] text-gray-400 font-mono">{emp.employeeId}</div>
@@ -349,7 +349,7 @@ export const StepIncrementDashboard: React.FC = () => {
                     </div>
 
                     <div className="bg-white rounded-lg border border-gray-200 p-4 shadow-sm flex items-center gap-3 flex-wrap">
-                        <span className="text-xs font-bold text-gray-500 uppercase tracking-widest">Jump to Grade:</span>
+                        <span className="text-xs font-bold text-gray-500 tracking-widest">Jump to Grade:</span>
                         <div className="flex flex-wrap gap-1">
                             {salaryMatrix.grades.map((grade) => (
                                 <button
@@ -371,7 +371,7 @@ export const StepIncrementDashboard: React.FC = () => {
                                 <DollarSign size={16} />
                                 Salary Schedule Matrix (Steps 1-8)
                             </h3>
-                            <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
+                            <span className="text-[10px] font-bold text-gray-400 tracking-widest">
                                 {currentTranche?.name || ''} - {currentTranche?.circularNumber || ''}
                             </span>
                         </div>
@@ -383,7 +383,7 @@ export const StepIncrementDashboard: React.FC = () => {
                         ) : (
                             <div className="overflow-x-auto">
                                 <table className="w-full">
-                                    <thead className="bg-gray-200 shadow-md text-gray-700 sticky top-0 z-20">
+                                    <thead className="bg-zinc-50 border-b border-zinc-200 text-gray-700 sticky top-0 z-20">
                                         <tr className="border-b border-gray-300/50">
                                             <th rowSpan={2} className="px-3 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap bg-gray-200 sticky left-0 z-30 border-r border-gray-300/50">
                                                 SG
@@ -397,10 +397,10 @@ export const StepIncrementDashboard: React.FC = () => {
                                         <tr>
                                             {[1, 2, 3, 4, 5, 6, 7, 8].map((step) => (
                                                 <React.Fragment key={step}>
-                                                    <th className="px-2 py-2 text-center text-[10px] font-bold uppercase tracking-widest bg-blue-50/50 text-blue-700 border-l border-gray-300/50">
+                                                    <th className="px-2 py-2 text-center text-[10px] font-bold tracking-widest bg-blue-50/50 text-blue-700 border-l border-gray-300/50">
                                                         Monthly
                                                     </th>
-                                                    <th className="px-2 py-2 text-center text-[10px] font-bold uppercase tracking-widest bg-green-50/50 text-green-700 border-r border-gray-300/50">
+                                                    <th className="px-2 py-2 text-center text-[10px] font-bold tracking-widest bg-green-50/50 text-green-700 border-r border-gray-300/50">
                                                         Annual
                                                     </th>
                                                 </React.Fragment>
@@ -411,7 +411,7 @@ export const StepIncrementDashboard: React.FC = () => {
                                         {(selectedGrade ? [selectedGrade] : salaryMatrix.grades).map((grade) => (
                                             <tr 
                                                 key={grade} 
-                                                className="hover:bg-[#F8F9FA] hover:shadow-xl transition-all group bg-white"
+                                                className="hover:bg-[#F8F9FA] hover:bg-zinc-50 transition-all group bg-white"
                                             >
                                                 <td className={`px-3 py-3 text-sm font-bold text-gray-900 sticky left-0 border-r border-gray-200 z-10 bg-white group-hover:bg-[#F8F9FA] transition-colors ${
                                                     selectedGrade === grade ? 'bg-indigo-50' : 'bg-gray-50/30'

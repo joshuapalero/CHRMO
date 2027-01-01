@@ -128,7 +128,7 @@ const MemoTable: React.FC<MemoTableProps> = memo(({ memos, loading, onView, onEd
     <div className="bg-white rounded-xl shadow-sm flex-1 overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full">
-          <thead className="bg-gray-200 shadow-md text-gray-700">
+          <thead className="bg-zinc-50 border-b border-zinc-200 text-gray-700">
             <tr>
               <th className="px-6 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap">Status</th>
               <th className="px-6 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap">Memo #</th>

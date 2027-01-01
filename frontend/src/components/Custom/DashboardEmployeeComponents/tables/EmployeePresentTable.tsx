@@ -71,9 +71,9 @@ const EmployeePresentTable: React.FC<EmployeePresentTableProps> = ({ onClose }) 
           <table className="min-w-full bg-white border border-gray-100 rounded-xl overflow-hidden">
             <thead className="bg-gray-50 text-gray-600 sticky top-0">
               <tr>
-                <th className="py-3 px-4 text-left text-xs font-bold uppercase tracking-wider">Date</th>
-                <th className="py-3 px-4 text-left text-xs font-bold uppercase tracking-wider">Time In</th>
-                <th className="py-3 px-4 text-left text-xs font-bold uppercase tracking-wider">Time Out</th>
+                <th className="py-3 px-4 text-left text-xs font-bold tracking-wider">Date</th>
+                <th className="py-3 px-4 text-left text-xs font-bold tracking-wider">Time In</th>
+                <th className="py-3 px-4 text-left text-xs font-bold tracking-wider">Time Out</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">

@@ -356,7 +356,7 @@ const JobDetail = () => {
         </p>
         <button
           onClick={() => navigate("/careers/jobs")}
-          className="px-6 py-3 bg-accent text-white rounded-xl font-bold text-xs tracking-widest hover:bg-accent-hover transition-all active:scale-95 shadow-sm uppercase"
+          className="px-6 py-3 bg-accent text-white rounded-xl font-bold text-xs tracking-widest hover:bg-accent-hover transition-all active:scale-95 shadow-sm"
         >
           Back to Listings
         </button>
@@ -493,7 +493,7 @@ const JobDetail = () => {
           {/* Header Section */}
           <button
             onClick={() => navigate("/careers/jobs")}
-            className="flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 text-[10px] font-black uppercase tracking-widest text-slate-600 hover:text-slate-900 hover:border-slate-300 transition-all mb-12 group rounded-xl shadow-sm hover:shadow active:scale-95 w-fit"
+            className="flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 text-[10px] font-black tracking-widest text-slate-600 hover:text-slate-900 hover:border-slate-300 transition-all mb-12 group rounded-xl shadow-sm hover:shadow active:scale-95 w-fit"
           >
             <ArrowLeft
               size={14}
@@ -510,7 +510,7 @@ const JobDetail = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4 }}
               >
-                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-slate-100 text-slate-700 border border-slate-200 rounded-lg text-[10px] font-extrabold uppercase tracking-widest mb-6 shadow-sm">
+                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-slate-100 text-slate-700 border border-slate-200 rounded-lg text-[10px] font-extrabold tracking-widest mb-6 shadow-sm">
                   {job.department}
                 </span>
                 <h1 className="text-4xl md:text-6xl lg:text-7xl font-black text-slate-900 mb-8 tracking-tighter leading-[0.9]">
@@ -518,15 +518,15 @@ const JobDetail = () => {
                 </h1>
 
                 <div className="flex flex-wrap gap-4">
-                  <div className="flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 text-slate-600 font-bold text-[11px] uppercase tracking-widest rounded-xl shadow-[0_2px_10px_-4px_rgba(0,0,0,0.05)]">
+                  <div className="flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 text-slate-600 font-bold text-[11px] tracking-widest rounded-xl shadow-[0_2px_10px_-4px_rgba(0,0,0,0.05)]">
                     <Briefcase size={14} className="text-slate-400" />
                     {job.employmentType}
                   </div>
-                  <div className="flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 text-slate-600 font-bold text-[11px] uppercase tracking-widest rounded-xl shadow-[0_2px_10px_-4px_rgba(0,0,0,0.05)]">
+                  <div className="flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 text-slate-600 font-bold text-[11px] tracking-widest rounded-xl shadow-[0_2px_10px_-4px_rgba(0,0,0,0.05)]">
                     <MapPin size={14} className="text-slate-400" />
                     {job.location}
                   </div>
-                  <div className="flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 text-slate-600 font-bold text-[11px] uppercase tracking-widest rounded-xl shadow-[0_2px_10px_-4px_rgba(0,0,0,0.05)]">
+                  <div className="flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 text-slate-600 font-bold text-[11px] tracking-widest rounded-xl shadow-[0_2px_10px_-4px_rgba(0,0,0,0.05)]">
                     <Send size={14} className="text-slate-400" />
                     Posted {formatDate(job.createdAt)}
                   </div>
@@ -542,7 +542,7 @@ const JobDetail = () => {
                   transition={{ delay: 0.1, duration: 0.4 }}
                   className="max-w-3xl"
                 >
-                  <h3 className="text-lg font-black text-slate-900 mb-6 uppercase tracking-widest flex items-center gap-3">
+                  <h3 className="text-lg font-black text-slate-900 mb-6 tracking-widest flex items-center gap-3">
                     <span className="w-1.5 h-1.5 bg-slate-500 rounded-full"></span>
                     Description
                   </h3>
@@ -557,7 +557,7 @@ const JobDetail = () => {
                   transition={{ delay: 0.2, duration: 0.4 }}
                   className="max-w-3xl"
                 >
-                  <h3 className="text-lg font-black text-slate-900 mb-8 uppercase tracking-widest flex items-center gap-3">
+                  <h3 className="text-lg font-black text-slate-900 mb-8 tracking-widest flex items-center gap-3">
                     <span className="w-1.5 h-1.5 bg-slate-500 rounded-full"></span>
                     Qualifications
                   </h3>
@@ -570,7 +570,7 @@ const JobDetail = () => {
                     <div className="space-y-4">
                       {job.education && (
                         <div className="p-6 bg-white border border-slate-200 rounded-2xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.02)] hover:shadow-[0_8px_30px_-4px_rgba(0,0,0,0.06)] hover:border-slate-300 transition-all duration-300 group">
-                          <div className="text-[10px] font-black text-slate-400 group-hover:text-slate-900 uppercase tracking-[0.2em] mb-2 transition-colors">
+                          <div className="text-[10px] font-black text-slate-400 group-hover:text-slate-900 tracking-[0.2em] mb-2 transition-colors">
                             Education
                           </div>
                           <div className="text-sm md:text-base font-bold text-slate-800 leading-tight">
@@ -580,7 +580,7 @@ const JobDetail = () => {
                       )}
                       {job.experience && (
                         <div className="p-6 bg-white border border-slate-200 rounded-2xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.02)] hover:shadow-[0_8px_30px_-4px_rgba(0,0,0,0.06)] hover:border-slate-300 transition-all duration-300 group">
-                          <div className="text-[10px] font-black text-slate-400 group-hover:text-slate-900 uppercase tracking-[0.2em] mb-2 transition-colors">
+                          <div className="text-[10px] font-black text-slate-400 group-hover:text-slate-900 tracking-[0.2em] mb-2 transition-colors">
                             Experience
                           </div>
                           <div className="text-sm md:text-base font-bold text-slate-800 leading-tight">
@@ -590,7 +590,7 @@ const JobDetail = () => {
                       )}
                       {job.training && (
                         <div className="p-6 bg-white border border-slate-200 rounded-2xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.02)] hover:shadow-[0_8px_30px_-4px_rgba(0,0,0,0.06)] hover:border-slate-300 transition-all duration-300 group">
-                          <div className="text-[10px] font-black text-slate-400 group-hover:text-slate-900 uppercase tracking-[0.2em] mb-2 transition-colors">
+                          <div className="text-[10px] font-black text-slate-400 group-hover:text-slate-900 tracking-[0.2em] mb-2 transition-colors">
                             Training
                           </div>
                           <div className="text-sm md:text-base font-bold text-slate-800 leading-tight">
@@ -600,7 +600,7 @@ const JobDetail = () => {
                       )}
                       {job.eligibility && (
                         <div className="p-6 bg-white border border-slate-200 rounded-2xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.02)] hover:shadow-[0_8px_30px_-4px_rgba(0,0,0,0.06)] hover:border-slate-300 transition-all duration-300 group">
-                          <div className="text-[10px] font-black text-slate-400 group-hover:text-slate-900 uppercase tracking-[0.2em] mb-2 transition-colors">
+                          <div className="text-[10px] font-black text-slate-400 group-hover:text-slate-900 tracking-[0.2em] mb-2 transition-colors">
                             Eligibility
                           </div>
                           <div className="text-sm md:text-base font-bold text-slate-800 leading-tight">
@@ -610,7 +610,7 @@ const JobDetail = () => {
                       )}
                       {job.otherQualifications && (
                         <div className="p-6 bg-white border border-slate-200 rounded-2xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.02)] hover:shadow-[0_8px_30px_-4px_rgba(0,0,0,0.06)] hover:border-slate-300 transition-all duration-300 group">
-                          <div className="text-[10px] font-black text-slate-400 group-hover:text-slate-900 uppercase tracking-[0.2em] mb-2 transition-colors">
+                          <div className="text-[10px] font-black text-slate-400 group-hover:text-slate-900 tracking-[0.2em] mb-2 transition-colors">
                             Other Qualifications
                           </div>
                           <div className="text-sm md:text-base font-bold text-slate-800 leading-relaxed whitespace-pre-wrap">
@@ -645,7 +645,7 @@ const JobDetail = () => {
                         <FileText size={20} />
                       </div>
                       <div>
-                        <h4 className="text-[13px] font-black text-slate-900 uppercase tracking-widest mb-1.5">
+                        <h4 className="text-[13px] font-black text-slate-900 tracking-widest mb-1.5">
                           Reference Docs
                         </h4>
                         <p className="text-[11px] text-slate-500 font-bold leading-relaxed">
@@ -657,7 +657,7 @@ const JobDetail = () => {
                       href={job.attachmentPath}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="relative z-10 flex items-center justify-center gap-2.5 w-full py-3.5 bg-accent text-white text-[11px] font-black rounded-xl hover:bg-accent-hover transition-all shadow-lg active:scale-95 uppercase tracking-widest border border-slate-800"
+                      className="relative z-10 flex items-center justify-center gap-2.5 w-full py-3.5 bg-accent text-white text-[11px] font-black rounded-xl hover:bg-accent-hover transition-all shadow-lg active:scale-95 tracking-widest border border-slate-800"
                     >
                       <Download size={14} /> Download
                     </a>
@@ -701,7 +701,7 @@ const JobDetail = () => {
                   </div>
                   <button
                     onClick={() => navigate("/careers/jobs")}
-                    className="relative z-10 px-10 py-4 bg-accent text-white rounded-xl font-black text-[11px] uppercase tracking-[0.2em] hover:bg-accent-hover transition-all shadow-lg active:scale-95 border border-slate-800 mt-4 mx-auto block"
+                    className="relative z-10 px-10 py-4 bg-accent text-white rounded-xl font-black text-[11px] tracking-[0.2em] hover:bg-accent-hover transition-all shadow-lg active:scale-95 border border-slate-800 mt-4 mx-auto block"
                   >
                     Return to Portal
                   </button>
@@ -715,10 +715,10 @@ const JobDetail = () => {
                   className="space-y-12 md:space-y-16"
                 >
                   <div className="text-center space-y-4">
-                    <h2 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tighter uppercase">
+                    <h2 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tighter">
                       Submit Credentials
                     </h2>
-                    <p className="text-[10px] font-black text-slate-700 border border-slate-200 bg-slate-100 px-4 py-1.5 rounded-full inline-block uppercase tracking-[0.4em] shadow-sm">
+                    <p className="text-[10px] font-black text-slate-700 border border-slate-200 bg-slate-100 px-4 py-1.5 rounded-full inline-block tracking-[0.4em] shadow-sm">
                       Official Registry Entry
                     </p>
                   </div>
@@ -748,7 +748,7 @@ const JobDetail = () => {
                             />
                           </svg>
                           <div className="flex-1">
-                            <h4 className="text-sm font-black text-red-900 uppercase tracking-wider mb-3">
+                            <h4 className="text-sm font-black text-red-900 tracking-wider mb-3">
                               Please Complete Required Fields ({validationErrors.length})
                             </h4>
                             <ul className="space-y-2">
@@ -792,7 +792,7 @@ const JobDetail = () => {
                                 {currentStep > step.id ? "✓" : step.id}
                               </div>
                               <span
-                                className={`text-[10px] font-bold uppercase tracking-wider mt-2 text-center max-w-[80px] ${
+                                className={`text-[10px] font-bold tracking-wider mt-2 text-center max-w-[80px] ${
                                   currentStep === step.id ? "text-accent" : "text-gray-500"
                                 }`}
                               >
@@ -842,13 +842,13 @@ const JobDetail = () => {
                               scrollToForm();
                             }}
                             disabled={currentStep === 1}
-                            className="w-full sm:w-auto px-8 py-3 bg-gray-200 text-gray-700 rounded-xl font-black text-[10px] uppercase tracking-widest hover:bg-gray-300 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                            className="w-full sm:w-auto px-8 py-3 bg-gray-200 text-gray-700 rounded-xl font-black text-[10px] tracking-widest hover:bg-gray-300 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
                           >
                             Previous
                           </button>
 
                           <div className="order-first sm:order-none">
-                            <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">
+                            <p className="text-[10px] font-black text-gray-400 tracking-widest">
                               Step {currentStep} / {allSteps.length}
                             </p>
                           </div>
@@ -857,7 +857,7 @@ const JobDetail = () => {
                             <button
                               type="button"
                               onClick={handleNext}
-                              className="w-full sm:w-auto px-8 py-3 bg-slate-900 text-white rounded-xl font-black text-[10px] uppercase tracking-widest hover:bg-slate-800 transition-all shadow-lg active:scale-95"
+                              className="w-full sm:w-auto px-8 py-3 bg-slate-900 text-white rounded-xl font-black text-[10px] tracking-widest hover:bg-slate-800 transition-all shadow-lg active:scale-95"
                             >
                               Next Step
                             </button>
@@ -865,7 +865,7 @@ const JobDetail = () => {
                             <button
                               type="submit"
                               disabled={mutation.isPending || isFormLoadingState}
-                              className={`w-full sm:w-auto px-10 py-3.5 rounded-xl font-black text-[10px] uppercase tracking-widest transition-all shadow-xl flex items-center justify-center gap-3 active:scale-95 border-b-4 ${
+                              className={`w-full sm:w-auto px-10 py-3.5 rounded-xl font-black text-[10px] tracking-widest transition-all shadow-xl flex items-center justify-center gap-3 active:scale-95 border-b-4 ${
                                 !mutation.isPending && !isFormLoadingState
                                   ? "bg-accent text-white hover:bg-accent-hover border-slate-900"
                                   : "bg-gray-300 text-gray-500 cursor-not-allowed border-gray-400"

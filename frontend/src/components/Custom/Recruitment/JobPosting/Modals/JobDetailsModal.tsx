@@ -94,7 +94,7 @@ const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
 
           {/* Job Description */}
           <div>
-            <h4 className="font-bold text-gray-800 mb-2 text-sm uppercase tracking-wide">Job Description</h4>
+            <h4 className="font-bold text-gray-800 mb-2 text-sm tracking-wide">Job Description</h4>
             <div className="text-sm text-gray-600 whitespace-pre-wrap leading-relaxed bg-gray-50/50 p-4 rounded-lg border border-gray-100">
                 {selectedJob.jobDescription}
             </div>
@@ -103,7 +103,7 @@ const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
           {/* Requirements */}
           {selectedJob.requirements && (
             <div>
-              <h4 className="font-bold text-gray-800 mb-2 text-sm uppercase tracking-wide">Requirements</h4>
+              <h4 className="font-bold text-gray-800 mb-2 text-sm tracking-wide">Requirements</h4>
                <div className="text-sm text-gray-600 whitespace-pre-wrap leading-relaxed bg-gray-50/50 p-4 rounded-lg border border-gray-100">
                 {Array.isArray(selectedJob.requirements) ? selectedJob.requirements.join('\n') : selectedJob.requirements}
               </div>
@@ -113,7 +113,7 @@ const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
            {/* Added Fields Summary */}
            {(selectedJob.education || selectedJob.experience || selectedJob.training || selectedJob.eligibility) && (
               <div>
-                  <h4 className="font-bold text-gray-800 mb-2 text-sm uppercase tracking-wide">Qualifications</h4>
+                  <h4 className="font-bold text-gray-800 mb-2 text-sm tracking-wide">Qualifications</h4>
                   <div className="text-sm text-gray-600 bg-gray-50/50 p-4 rounded-lg border border-gray-100 grid grid-cols-2 gap-2">
                       {selectedJob.education && <p><span className="font-semibold">Education:</span> {selectedJob.education}</p>}
                       {selectedJob.experience && <p><span className="font-semibold">Experience:</span> {selectedJob.experience}</p>}

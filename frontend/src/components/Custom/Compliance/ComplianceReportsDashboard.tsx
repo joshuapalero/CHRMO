@@ -340,7 +340,7 @@ const ComplianceReportsDashboard: React.FC = () => {
                                 report.id === 'form33' ? 'bg-emerald-500' :
                                 'bg-amber-500'
                             }`}></div>
-                            <span className="px-2.5 py-1 bg-gray-100 text-gray-500 text-[10px] font-bold rounded-full uppercase tracking-widest">
+                            <span className="px-2.5 py-1 bg-gray-100 text-gray-500 text-[10px] font-bold rounded-full tracking-widest">
                                 {report.frequency}
                             </span>
                         </div>

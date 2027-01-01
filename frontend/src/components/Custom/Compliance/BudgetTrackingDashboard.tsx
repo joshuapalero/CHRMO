@@ -301,7 +301,7 @@ const BudgetTrackingDashboard: React.FC<BudgetDashboardProps> = ({ selectedDeptN
                     
                     <div className="overflow-x-auto flex-1">
                         <table className="w-full text-sm text-left">
-                            <thead className="bg-gray-200 shadow-md text-gray-700">
+                            <thead className="bg-zinc-50 border-b border-zinc-200 text-gray-700">
                                 <tr>
                                     <th className="px-6 py-4 text-sm font-bold tracking-wide whitespace-nowrap">Department</th>
                                     <th className="px-6 py-4 text-sm font-bold tracking-wide text-right whitespace-nowrap">Total Budget</th>
@@ -313,7 +313,7 @@ const BudgetTrackingDashboard: React.FC<BudgetDashboardProps> = ({ selectedDeptN
                             </thead>
                             <tbody className="divide-y divide-slate-100">
                                 {paginatedData.map((item: BudgetAllocation) => (
-                                    <tr key={item.id} className="hover:bg-[#F8F9FA] hover:shadow-xl transition-colors group bg-white">
+                                    <tr key={item.id} className="hover:bg-[#F8F9FA] hover:bg-zinc-50 transition-colors group bg-white">
                                         <td className="px-6 py-4 font-semibold text-gray-900 border-l-2 border-transparent group-hover:border-blue-500 transition-all">
                                             {item.department}
                                         </td>

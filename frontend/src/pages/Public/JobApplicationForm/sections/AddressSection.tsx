@@ -64,7 +64,7 @@ const AddressSection: React.FC<AddressSectionProps> = ({
   return (
     <div className="space-y-6">
       <div>
-        <h3 className="text-lg font-black text-slate-900 mb-1 uppercase tracking-widest flex items-center gap-3">
+        <h3 className="text-lg font-black text-slate-900 mb-1 tracking-widest flex items-center gap-3">
           <span className="w-1.5 h-1.5 bg-slate-500 rounded-full"></span>
           Address Information
         </h3>
@@ -75,7 +75,7 @@ const AddressSection: React.FC<AddressSectionProps> = ({
 
       {/* Residential Address */}
       <div className="space-y-4">
-        <h4 className="text-sm font-bold text-slate-800 uppercase tracking-wider">
+        <h4 className="text-sm font-bold text-slate-800 tracking-wider">
           Residential Address
         </h4>
 
@@ -93,7 +93,7 @@ const AddressSection: React.FC<AddressSectionProps> = ({
       {/* Permanent Address */}
       <div className="pt-4 border-t border-gray-200 space-y-4">
         <div className="flex items-center justify-between">
-          <h4 className="text-sm font-bold text-slate-800 uppercase tracking-wider">
+          <h4 className="text-sm font-bold text-slate-800 tracking-wider">
             Permanent Address
           </h4>
 

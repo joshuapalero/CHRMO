@@ -248,7 +248,7 @@ const ReviewSection: React.FC<ReviewSectionProps> = ({
         )}{" "}
         {formData.totalExperienceYears !== undefined && (
           <div className="md:col-span-2 pt-3 mt-3 border-t border-slate-100 flex items-center justify-between bg-slate-50 p-3 rounded-lg">
-            <p className="text-xs font-black text-slate-500 uppercase tracking-widest">
+            <p className="text-xs font-black text-slate-500 tracking-widest">
               Total Relevant Experience
             </p>
             <p className="text-sm font-black text-slate-900 bg-white px-3 py-1 rounded-md border border-slate-200 shadow-sm">

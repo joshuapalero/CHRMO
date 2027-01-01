@@ -130,7 +130,7 @@ const EmployeeModal: React.FC<EmployeeModalProps> = ({ isOpen, onClose, onSubmit
           <form onSubmit={handleSubmit((data) => onFormSubmit(data as EmployeeModalInput))} className="p-6 space-y-6">
             {/* Personal Info */}
             <div className="space-y-4">
-              <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider">Personal Information</h3>
+              <h3 className="text-sm font-semibold text-gray-500 tracking-wider">Personal Information</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">First Name</label>
@@ -186,7 +186,7 @@ const EmployeeModal: React.FC<EmployeeModalProps> = ({ isOpen, onClose, onSubmit
 
             {/* Job Info */}
             <div className="space-y-4 pt-4 border-t border-gray-100">
-              <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider">Job Details</h3>
+              <h3 className="text-sm font-semibold text-gray-500 tracking-wider">Job Details</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">Department</label>
@@ -285,7 +285,7 @@ const EmployeeModal: React.FC<EmployeeModalProps> = ({ isOpen, onClose, onSubmit
 
             {/* Employment Details */}
             <div className="space-y-4 pt-4 border-t border-gray-100">
-                <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider">Employment Details</h3>
+                <h3 className="text-sm font-semibold text-gray-500 tracking-wider">Employment Details</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="relative z-[55]">
                       <label className="block text-sm font-medium text-gray-700 mb-1">Employment Type</label>

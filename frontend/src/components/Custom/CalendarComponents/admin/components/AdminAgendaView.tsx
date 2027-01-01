@@ -241,7 +241,7 @@ const AdminAgendaView = ({
             <div className="p-4">
               <div className="overflow-x-auto bg-gray-50 rounded-lg shadow-sm border border-gray-100">
                 <table className="w-full text-left border-collapse">
-                  <thead className="bg-gray-200 shadow-md text-gray-700">
+                  <thead className="bg-zinc-50 border-b border-zinc-200 text-gray-700">
                     <tr>
                       <th className="px-6 py-4 text-sm font-semibold tracking-wide whitespace-nowrap">Department Unit</th>
                       <th className="px-6 py-4 text-sm font-semibold tracking-wide whitespace-nowrap text-center">Duty Window</th>
@@ -258,10 +258,10 @@ const AdminAgendaView = ({
                        </tr>
                     ) : filteredDeptSummary.length > 0 ? (
                        filteredDeptSummary.map((item) => (
-                        <tr key={item.id} className="hover:bg-[#F8F9FA] hover:shadow-xl transition-colors">
+                        <tr key={item.id} className="hover:bg-[#F8F9FA] hover:bg-zinc-50 transition-colors">
                           <td className="px-6 py-4 whitespace-nowrap">
                             <div className="flex items-center gap-3">
-                              <span className="text-sm font-semibold text-gray-900 uppercase tracking-tight">{item.departmentName}</span>
+                              <span className="text-sm font-semibold text-gray-900 tracking-tight">{item.departmentName}</span>
                             </div>
                           </td>
                           <td className="px-6 py-4">
@@ -276,11 +276,11 @@ const AdminAgendaView = ({
                                   }`}
                                 >
                                   <div className="flex items-center gap-1.5 mb-0.5">
-                                    <span className={`text-[10px] font-black uppercase tracking-tight ${shift.isStandard ? 'text-emerald-700' : 'text-blue-600'}`}>
+                                    <span className={`text-[10px] font-black tracking-tight ${shift.isStandard ? 'text-emerald-700' : 'text-blue-600'}`}>
                                       {formatTime(shift.startTime)} - {formatTime(shift.endTime)}
                                     </span>
                                     {shift.isStandard && (
-                                      <span className="bg-emerald-600 text-white text-[8px] font-black px-1.5 py-0.5 rounded uppercase leading-none">Standard</span>
+                                      <span className="bg-emerald-600 text-white text-[8px] font-black px-1.5 py-0.5 rounded leading-none">Standard</span>
                                     )}
                                   </div>
                                   <span className="text-[11px] font-bold">{shift.personnelCount} Personnel</span>
@@ -307,7 +307,7 @@ const AdminAgendaView = ({
           {/* Announcements Table */}
           {activeTab === 'announcements' && (
             <table className="w-full">
-              <thead className="bg-gray-200 shadow-md text-gray-700">
+              <thead className="bg-zinc-50 border-b border-zinc-200 text-gray-700">
                 <tr>
                   <th className="px-6 py-4 text-left text-sm font-semibold tracking-wide whitespace-nowrap">Title</th>
                   <th className="px-6 py-4 text-left text-sm font-semibold tracking-wide whitespace-nowrap">Content</th>
@@ -362,7 +362,7 @@ const AdminAgendaView = ({
           {/* Events Table */}
           {activeTab === 'events' && (
             <table className="w-full">
-              <thead className="bg-gray-200 shadow-md text-gray-700">
+              <thead className="bg-zinc-50 border-b border-zinc-200 text-gray-700">
                 <tr>
                   <th className="px-6 py-4 text-left text-sm font-semibold tracking-wide whitespace-nowrap">Title</th>
                   <th className="px-6 py-4 text-left text-sm font-semibold tracking-wide whitespace-nowrap">Description</th>
@@ -383,7 +383,7 @@ const AdminAgendaView = ({
                       <td className="px-6 py-4 text-sm text-gray-600">{formatDate(item.date)}</td>
                       <td className="px-6 py-4 text-sm text-gray-600">{formatTime(item.time)}</td>
                       <td className="px-6 py-4">
-                        <span className={`px-2 py-1 text-[10px] font-semibold uppercase rounded ${
+                        <span className={`px-2 py-1 text-[10px] font-semibold rounded ${
                           item.recurringPattern && item.recurringPattern !== 'none'
                             ? 'bg-blue-100 text-blue-700'
                             : 'bg-gray-100 text-gray-600'
@@ -437,20 +437,20 @@ const AdminAgendaView = ({
                               <SquarePen className="w-5 h-5 text-white" />
                             </div>
                             <div className="flex flex-col">
-                              <span className="text-[10px] font-bold text-slate-100 uppercase tracking-widest mb-0.5">Incoming Cycle</span>
+                              <span className="text-[10px] font-bold text-slate-100 tracking-widest mb-0.5">Incoming Cycle</span>
                               <h3 className="text-lg font-black">{formatDate(cutOffPeriod.start)} — {formatDate(cutOffPeriod.end)}</h3>
                             </div>
                         </div>
                         <div className="bg-white/10 px-4 py-2 rounded-lg border border-white/20 backdrop-blur-sm shadow-inner transition-all hover:bg-white/20">
-                           <span className="text-[10px] font-bold text-slate-100/80 uppercase tracking-widest block mb-0.5 opacity-80">Planning Cycle Status</span>
-                           <span className="text-sm font-black uppercase tracking-tight drop-shadow-sm">Next Cut-off Assignments</span>
+                           <span className="text-[10px] font-bold text-slate-100/80 tracking-widest block mb-0.5 opacity-80">Planning Cycle Status</span>
+                           <span className="text-sm font-black tracking-tight drop-shadow-sm">Next Cut-off Assignments</span>
                         </div>
                     </div>
                 )}
 
                 <div className="overflow-x-auto bg-gray-50 rounded-lg shadow-sm border border-gray-100">
                    <table className="w-full text-left border-collapse">
-                    <thead className="bg-gray-200 shadow-md text-gray-700">
+                    <thead className="bg-zinc-50 border-b border-zinc-200 text-gray-700">
                       <tr>
                         <th className="px-6 py-4 text-sm font-semibold tracking-wide whitespace-nowrap">Department Unit</th>
                         <th className="px-6 py-4 text-sm font-semibold tracking-wide whitespace-nowrap text-center">New Shift Assignments</th>
@@ -460,9 +460,9 @@ const AdminAgendaView = ({
                     <tbody className="divide-y divide-slate-100 bg-white">
                       {Object.keys(groupedNextCutOff).length > 0 ? (
                         Object.entries(groupedNextCutOff).sort(([a], [b]) => a.localeCompare(b)).map(([dept, shifts]) => (
-                          <tr key={dept} className="hover:bg-[#F8F9FA] hover:shadow-xl transition-colors">
+                          <tr key={dept} className="hover:bg-[#F8F9FA] hover:bg-zinc-50 transition-colors">
                              <td className="px-6 py-4 whitespace-nowrap">
-                              <span className="text-sm font-semibold text-gray-900 uppercase tracking-tight">{dept}</span>
+                              <span className="text-sm font-semibold text-gray-900 tracking-tight">{dept}</span>
                             </td>
                             <td className="px-6 py-4">
                               <div className="flex flex-wrap gap-3 justify-center">
@@ -473,7 +473,7 @@ const AdminAgendaView = ({
                                     key={shiftTime} 
                                     className="flex flex-col items-center px-4 py-2 rounded-lg border shadow-sm transition-all bg-blue-50/50 border-blue-100/50 text-blue-900"
                                   >
-                                    <span className="text-[10px] font-black uppercase tracking-tight text-blue-600">
+                                    <span className="text-[10px] font-black tracking-tight text-blue-600">
                                       {shiftTime}
                                     </span>
                                     <span className="text-[11px] font-bold">{uniqueCount} Personnel</span>

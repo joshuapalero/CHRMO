@@ -116,7 +116,7 @@ const DocumentGallery: React.FC<DocumentGalleryProps> = ({ employeeId, documents
 
           return (
             <div key={slot.type} className="flex flex-col space-y-1 group">
-              <label className="text-[10px] font-black text-slate-400 tracking-widest flex items-center gap-1 px-1 uppercase">
+              <label className="text-[10px] font-black text-slate-400 tracking-widest flex items-center gap-1 px-1">
                  {slot.label} 
                  <span className="text-red-500">*</span>
               </label>
@@ -152,15 +152,15 @@ const DocumentGallery: React.FC<DocumentGalleryProps> = ({ employeeId, documents
                 <div className="flex-grow min-w-0">
                   {doc ? (
                     <div className="flex flex-col">
-                      <span className="text-xs font-black text-slate-700 truncate pr-2 uppercase tracking-tight">
+                      <span className="text-xs font-black text-slate-700 truncate pr-2 tracking-tight">
                         {doc.fileName || 'Untitled Document'}
                       </span>
-                      <span className="text-[9px] text-slate-400 font-bold uppercase tracking-wider">
+                      <span className="text-[9px] text-slate-400 font-bold tracking-wider">
                         {new Date((doc as any).createdAt || doc.uploadedAt || '').toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}
                       </span>
                     </div>
                   ) : (
-                    <span className="text-xs font-bold text-slate-300 italic uppercase">
+                    <span className="text-xs font-bold text-slate-300 italic">
                       {isUploading ? 'Syncing...' : 'Not Linked'}
                     </span>
                   )}
@@ -195,7 +195,7 @@ const DocumentGallery: React.FC<DocumentGalleryProps> = ({ employeeId, documents
                         onChange={(e) => handleUpload(e, slot.type)}
                         disabled={!!uploadingType}
                       />
-                      <div className="px-3 py-1.5 bg-slate-900 text-white text-[10px] font-black rounded-md hover:bg-black transition-all tracking-widest uppercase shadow-md">
+                      <div className="px-3 py-1.5 bg-slate-900 text-white text-[10px] font-black rounded-md hover:bg-black transition-all tracking-widest shadow-md">
                         Upload
                       </div>
                     </label>
@@ -217,7 +217,7 @@ const DocumentGallery: React.FC<DocumentGalleryProps> = ({ employeeId, documents
       {/* Additional Documents Section */}
       {otherDocs.length > 0 && (
         <div className="mt-8 pt-6 border-t border-slate-100">
-          <h4 className="text-[10px] font-black text-slate-400 tracking-[0.2em] uppercase mb-4 flex items-center gap-2">
+          <h4 className="text-[10px] font-black text-slate-400 tracking-[0.2em] mb-4 flex items-center gap-2">
             <Plus size={12} /> Additional Attachments
           </h4>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -227,8 +227,8 @@ const DocumentGallery: React.FC<DocumentGalleryProps> = ({ employeeId, documents
                   <FileCode size={16} />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-[11px] font-bold text-slate-700 truncate uppercase">{doc.fileName}</p>
-                  <p className="text-[9px] text-slate-400 font-bold uppercase">{doc.documentType}</p>
+                  <p className="text-[11px] font-bold text-slate-700 truncate">{doc.fileName}</p>
+                  <p className="text-[9px] text-slate-400 font-bold">{doc.documentType}</p>
                 </div>
                 <div className="flex items-center gap-1">
                   <button 
@@ -257,14 +257,14 @@ const DocumentGallery: React.FC<DocumentGalleryProps> = ({ employeeId, documents
             <RotateCcw size={24} className={isSyncing ? 'animate-spin' : ''} />
           </div>
           <div>
-            <h4 className="text-sm font-black text-blue-900 uppercase tracking-tight">Missing Application Documents?</h4>
+            <h4 className="text-sm font-black text-blue-900 tracking-tight">Missing Application Documents?</h4>
             <p className="text-xs text-blue-700/70 font-medium">Force a deep synchronization between your job application and your current profile.</p>
           </div>
         </div>
         <button
           onClick={handleSyncFromRecruitment}
           disabled={isSyncing}
-          className="px-6 py-3 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-[10px] font-black uppercase tracking-[0.2em] rounded-xl transition-all shadow-lg shadow-blue-900/20 active:scale-95 flex items-center gap-3"
+          className="px-6 py-3 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-[10px] font-black tracking-[0.2em] rounded-xl transition-all shadow-lg shadow-blue-900/20 active:scale-95 flex items-center gap-3"
         >
           {isSyncing ? <Loader2 size={14} className="animate-spin" /> : <Link size={14} />}
           Synchronize Protocol

@@ -61,12 +61,12 @@ const EmployeeTable: React.FC<EmployeeGridProps> = ({
     <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse">
-          <thead className="bg-gray-200 shadow-md text-gray-700">
+          <thead className="bg-zinc-50 border-b border-zinc-200 text-gray-700">
             <tr>
               {EMPLOYEE_TABLE_HEADERS.map(header => (
                 <th 
                   key={header.key} 
-                  className={`px-6 py-4 font-semibold text-xs uppercase tracking-wider whitespace-nowrap ${header.align === 'right' ? 'text-right' : ''}`}
+                  className={`px-6 py-4 font-semibold text-xs tracking-wider whitespace-nowrap ${header.align === 'right' ? 'text-right' : ''}`}
                 >
                   {header.label}
                 </th>

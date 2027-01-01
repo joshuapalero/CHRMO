@@ -71,7 +71,7 @@ const EvaluationTable: React.FC<EvaluationTableProps> = ({ employees, loading })
     <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
       <div className="overflow-x-auto bg-gray-50 rounded-lg">
         <table className="w-full text-left min-w-[1200px]">
-          <thead className="bg-gray-200 shadow-md text-gray-700">
+          <thead className="bg-zinc-50 border-b border-zinc-200 text-gray-700">
             <tr>
               <th className="px-6 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap">Employee</th>
               <th className="px-6 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap">Department</th>
@@ -85,7 +85,7 @@ const EvaluationTable: React.FC<EvaluationTableProps> = ({ employees, loading })
             {paginatedEmployees.map((employee) => {
                const statusConfig = getStatusConfig(employee.status);
                return (
-              <tr key={employee.id} className="hover:bg-[#F8F9FA] hover:shadow-xl transition-colors group">
+              <tr key={employee.id} className="hover:bg-[#F8F9FA] hover:bg-zinc-50 transition-colors group">
                 <td className="px-6 py-4">
                    <div className="flex items-center gap-3">
                       {employee.avatarUrl ? (

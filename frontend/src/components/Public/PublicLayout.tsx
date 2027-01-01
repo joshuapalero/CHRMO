@@ -49,7 +49,7 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
             {/* Contact Information */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 md:gap-16">
               <div className="space-y-4">
-                <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">Communication</p>
+                <p className="text-xs font-bold text-gray-400 tracking-wider mb-3">Communication</p>
                 <div className="flex items-center gap-3">
                   <Mail className="text-accent" size={18} />
                   <p className="text-gray-700 text-sm font-medium">hr@meycauayan.gov.ph</p>
@@ -60,7 +60,7 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
                 </div>
               </div>
               <div className="space-y-4">
-                <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">Location</p>
+                <p className="text-xs font-bold text-gray-400 tracking-wider mb-3">Location</p>
                 <div className="flex items-center gap-3">
                   <MapPin className="text-accent" size={18} />
                   <p className="text-gray-700 text-sm font-medium">City Hall, Meycauayan</p>

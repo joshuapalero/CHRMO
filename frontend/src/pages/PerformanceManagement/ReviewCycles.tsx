@@ -176,7 +176,7 @@ const ReviewCycles = () => {
                       {status.label}
                     </span>
                     {cycle.ratingPeriod && (
-                      <span className="w-fit px-2 py-0.5 rounded-md text-[8px] font-bold tracking-tight bg-blue-50 text-blue-700 border border-blue-100 uppercase">
+                      <span className="w-fit px-2 py-0.5 rounded-md text-[8px] font-bold tracking-tight bg-blue-50 text-blue-700 border border-blue-100">
                         {cycle.ratingPeriod.replace('_', ' ')}
                       </span>
                     )}

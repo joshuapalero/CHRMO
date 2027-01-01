@@ -51,7 +51,7 @@ const FinalizeModal: React.FC<FinalizeModalProps> = ({ isOpen, request, onConfir
 
           <div className="p-6 space-y-6">
             {error && (
-              <div className="flex items-center gap-2 p-3 bg-red-50 border border-red-100 rounded-lg text-red-600 text-xs font-bold uppercase">
+              <div className="flex items-center gap-2 p-3 bg-red-50 border border-red-100 rounded-lg text-red-600 text-xs font-bold">
                 <X size={14} />
                 {error}
               </div>
@@ -64,7 +64,7 @@ const FinalizeModal: React.FC<FinalizeModalProps> = ({ isOpen, request, onConfir
             </div>
             
             <div className="p-4 bg-gray-50 border border-gray-200 rounded-xl space-y-3">
-              <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wider ml-1">Confirmation Details</h3>
+              <h3 className="text-xs font-bold text-gray-500 tracking-wider ml-1">Confirmation Details</h3>
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
                   <span className="text-gray-500">Employee</span>

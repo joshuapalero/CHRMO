@@ -503,7 +503,7 @@ const initialData: PDSFormData = {
 
 const Field = ({ label, children, span = 1 }: { label: string; children: React.ReactNode; span?: number }) => (
   <div className="flex flex-col gap-1.5" style={{ gridColumn: `span ${span}` }}>
-    <label className="text-[10px] font-bold text-gray-400 uppercase ml-1 tracking-tight">{label}</label>
+    <label className="text-[10px] font-bold text-gray-400 ml-1 tracking-tight">{label}</label>
     {children}
   </div>
 );
@@ -541,7 +541,7 @@ const SectionCard = ({ title, roman, children, id }: { title: string; roman: str
   <div id={id} className="bg-white p-5 rounded-[15px] border border-gray-100 shadow-sm animate-in fade-in zoom-in-95 duration-300 relative overflow-hidden">
     <div className="flex items-center gap-3 mb-5 pb-2.5 border-b border-gray-100">
       <div className="w-7 h-7 rounded-lg bg-gray-50 text-gray-400 text-[10px] font-black flex items-center justify-center border border-gray-100">{roman}</div>
-      <h2 className="text-sm font-bold text-gray-800 tracking-wide uppercase">{title}</h2>
+      <h2 className="text-sm font-bold text-gray-800 tracking-wide">{title}</h2>
     </div>
     <div className="space-y-4">
       {children}
@@ -550,7 +550,7 @@ const SectionCard = ({ title, roman, children, id }: { title: string; roman: str
 );
 
 const Divider = ({ label }: { label: string }) => (
-  <div className="text-[9px] font-black text-gray-300 my-6 uppercase tracking-[0.2em] flex items-center gap-3 before:h-px before:bg-gray-100 before:flex-1 after:h-px after:bg-gray-100 after:flex-1">{label}</div>
+  <div className="text-[9px] font-black text-gray-300 my-6 tracking-[0.2em] flex items-center gap-3 before:h-px before:bg-gray-100 before:flex-1 after:h-px after:bg-gray-100 after:flex-1">{label}</div>
 );
 
 const YesNo = ({ value, onChange, label }: { value: string; onChange: (v: string) => void; label: string }) => (
@@ -868,7 +868,7 @@ const StepOtherInfo = ({ data, set, employeeId }: { data: PDSFormData; set: PDSS
       <Grid cols={1}>
         {data.references.map((ref, i) => (
           <div key={i} className="bg-gray-50/50 border border-gray-100 rounded-xl p-4 mb-4 last:mb-0">
-             <div className="text-[10px] font-bold text-gray-400 mb-3 opacity-50 uppercase tracking-widest">Reference {i + 1}</div>
+             <div className="text-[10px] font-bold text-gray-400 mb-3 opacity-50 tracking-widest">Reference {i + 1}</div>
              <Grid cols={3}>
                 <Field label="Full Name"><Input value={ref.name} onChange={e => { const updated = [...data.references]; updated[i] = { ...ref, name: e.target.value }; set("references", updated); }} /></Field>
                 <Field label="Address"><Input value={ref.address} onChange={e => { const updated = [...data.references]; updated[i] = { ...ref, address: e.target.value }; set("references", updated); }} /></Field>
@@ -881,7 +881,7 @@ const StepOtherInfo = ({ data, set, employeeId }: { data: PDSFormData; set: PDSS
       <div className="bg-gray-50/30 rounded-xl p-4 border border-gray-100">
         <div className="flex items-center gap-2 mb-4">
           <Paperclip size={14} className="text-gray-400" />
-          <span className="text-[10px] font-black text-gray-400 uppercase tracking-wider">Document Repository</span>
+          <span className="text-[10px] font-black text-gray-400 tracking-wider">Document Repository</span>
         </div>
         <DocumentGallery employeeId={employeeId} documents={docs} onDocumentChange={loadDocs} />
       </div>
@@ -904,7 +904,7 @@ const StepDocumentRepository = ({ employeeId }: { employeeId: number }) => {
           <div className="w-16 h-16 bg-[var(--zed-primary)]/10 rounded-full flex items-center justify-center mx-auto mb-4 border border-[var(--zed-primary)]/20">
             <Paperclip size={32} className="text-[var(--zed-primary)]" />
           </div>
-          <h3 className="text-2xl font-black text-gray-800 uppercase tracking-tight mb-2">Centralized Document Management</h3>
+          <h3 className="text-2xl font-black text-gray-800 tracking-tight mb-2">Centralized Document Management</h3>
           <p className="text-sm text-gray-500 font-medium">Your official identification, application history, and certification documents are stored here securely for HR compliance.</p>
         </div>
         <DocumentGallery 

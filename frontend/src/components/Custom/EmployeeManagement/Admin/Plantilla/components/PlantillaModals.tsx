@@ -284,7 +284,7 @@ export const GuideModal: React.FC<GuideModalProps> = memo(({ isOpen, onClose }) 
                 <p className="text-sm leading-relaxed">Salaries are pulled from the <strong>Salary Standardization Law (SSL)</strong> schedule. When creating a position, selecting an SG and Step auto-populates the monthly pay based on government standards.</p>
               </section>
               <section className="bg-blue-50 p-4 rounded-lg border border-blue-100">
-                <h3 className="font-bold text-blue-800 text-sm mb-1 uppercase tracking-wider">HRM Best Practice</h3>
+                <h3 className="font-bold text-blue-800 text-sm mb-1 tracking-wider">HRM Best Practice</h3>
                 <p className="text-xs text-blue-700 italic">"Ensure every Item Number corresponds exactly to the DBM PSIPOP report for audit-ready compliance."</p>
               </section>
             </div>

@@ -159,7 +159,7 @@ const DepartmentDetail: React.FC = () => {
         <div className="flex flex-col gap-4">
           <div className="overflow-x-auto bg-gray-50 rounded-lg scrollbar-bg-white">
             <table className="w-full text-left min-w-[1000px]">
-              <thead className="bg-gray-200 shadow-md text-gray-700">
+              <thead className="bg-zinc-50 border-b border-zinc-200 text-gray-700">
                 <tr>
                   <th className="px-6 py-4 font-bold text-gray-700 text-sm tracking-wide">Employee</th>
                   <th className="px-6 py-4 font-bold text-gray-700 text-sm tracking-wide">Employee ID</th>

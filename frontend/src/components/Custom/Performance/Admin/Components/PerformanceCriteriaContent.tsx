@@ -144,7 +144,7 @@ const PerformanceCriteriaContent: React.FC = () => {
                 className={`bg-white p-6 rounded-2xl border border-gray-100 hover:border-gray-200 hover:shadow-lg transition-all group border-l-4 ${borderColor} flex flex-col h-full shadow-sm`}
               >
                 <div className="flex justify-between items-start mb-4">
-                  <span className="px-3 py-1 bg-gray-50 text-gray-500 rounded-lg text-[9px] font-black uppercase tracking-widest border border-gray-100">
+                  <span className="px-3 py-1 bg-gray-50 text-gray-500 rounded-lg text-[9px] font-black tracking-widest border border-gray-100">
                     {String(item.category || '')}
                   </span>
                   <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-all transform translate-x-2 group-hover:translate-x-0">
@@ -166,7 +166,7 @@ const PerformanceCriteriaContent: React.FC = () => {
                       <Sliders size={14} className="text-gray-400 group-hover:text-blue-600 transition-colors" />
                     </div>
                     <div className="flex flex-col">
-                      <span className="text-[10px] font-bold text-gray-400 uppercase tracking-tighter leading-none mb-1">Weight</span>
+                      <span className="text-[10px] font-bold text-gray-400 tracking-tighter leading-none mb-1">Weight</span>
                       <span className="font-black text-gray-900 text-sm leading-none">{item.weight}%</span>
                     </div>
                   </div>
@@ -175,7 +175,7 @@ const PerformanceCriteriaContent: React.FC = () => {
                       <CheckCircle size={14} className="text-gray-400 group-hover:text-purple-600 transition-colors" />
                     </div>
                     <div className="flex flex-col items-end">
-                      <span className="text-[10px] font-bold text-gray-400 uppercase tracking-tighter leading-none mb-1">Max Score</span>
+                      <span className="text-[10px] font-bold text-gray-400 tracking-tighter leading-none mb-1">Max Score</span>
                       <span className="font-black text-gray-900 text-sm leading-none">{String(item.maxScore || '0')}</span>
                     </div>
                   </div>

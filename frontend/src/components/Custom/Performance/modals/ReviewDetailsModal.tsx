@@ -56,7 +56,7 @@ const ReviewDetailsModal: React.FC<ReviewDetailsModalProps> = ({
             <div className="grid grid-cols-2 gap-4">
               {selectedReview.selfRatingScore && (
                 <div className="bg-gray-50 p-5 rounded-xl border border-gray-100 text-center">
-                  <p className="text-xs font-bold text-gray-500 uppercase mb-2 tracking-wider">Your Self-Rating</p>
+                  <p className="text-xs font-bold text-gray-500 mb-2 tracking-wider">Your Self-Rating</p>
                   <p className="text-4xl font-extrabold text-gray-900 mb-1">{selectedReview.selfRatingScore}</p>
                   <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${selfRatingInfo?.color ? selfRatingInfo.color.replace('text-', 'bg-').replace('600', '100').replace('700', '100') + ' ' + selfRatingInfo.color : 'bg-gray-100 text-gray-800'}`}>
                     {selfRatingInfo?.rating}
@@ -64,7 +64,7 @@ const ReviewDetailsModal: React.FC<ReviewDetailsModalProps> = ({
                 </div>
               )}
               <div className="bg-gray-50 p-5 rounded-xl border border-gray-100 text-center">
-                  <p className="text-xs font-bold text-gray-500 uppercase mb-2 tracking-wider">Reviewer Rating</p>
+                  <p className="text-xs font-bold text-gray-500 mb-2 tracking-wider">Reviewer Rating</p>
                   <p className="text-4xl font-extrabold text-gray-900 mb-1">{selectedReview.totalScore ? `${((parseFloat(String(selectedReview.totalScore)) / 5) * 100).toFixed(0)}%` : '-'}</p>
                   {selectedReview.totalScore && (
                     <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${reviewerRatingInfo?.color ? reviewerRatingInfo.color.replace('text-', 'bg-').replace('600', '100').replace('700', '100') + ' ' + reviewerRatingInfo.color : 'bg-gray-100 text-gray-800'}`}>
@@ -90,31 +90,31 @@ const ReviewDetailsModal: React.FC<ReviewDetailsModalProps> = ({
               <div className="bg-gray-50 border border-gray-100 rounded-xl p-4 overflow-hidden">
                   <div className="flex items-center gap-2 mb-3">
                       <Clock size={16} className="text-gray-400" />
-                      <h4 className="text-xs font-bold text-gray-500 uppercase tracking-wider">Automated Attendance Summary</h4>
+                      <h4 className="text-xs font-bold text-gray-500 tracking-wider">Automated Attendance Summary</h4>
                   </div>
                   
                   <div className="grid grid-cols-2 gap-y-4 gap-x-2">
                       <div className="flex flex-col">
-                          <span className="text-[10px] text-gray-400 font-bold uppercase">Tardiness</span>
+                          <span className="text-[10px] text-gray-400 font-bold">Tardiness</span>
                           <span className="text-sm font-bold text-gray-800">
                                {selectedReview.attendanceDetails.totalLates || 0}x 
                                <span className="text-gray-500 font-normal ml-1">({formatDuration(selectedReview.attendanceDetails.totalLateMinutes || 0)})</span>
                           </span>
                       </div>
                       <div className="flex flex-col border-l border-gray-200 pl-3">
-                          <span className="text-[10px] text-gray-400 font-bold uppercase">Absences</span>
+                          <span className="text-[10px] text-gray-400 font-bold">Absences</span>
                           <span className="text-sm font-bold text-gray-800">
                               {selectedReview.attendanceDetails.totalAbsences || 0} Unexplained
                           </span>
                       </div>
                       <div className="flex flex-col">
-                          <span className="text-[10px] text-gray-400 font-bold uppercase">Rate</span>
+                          <span className="text-[10px] text-gray-400 font-bold">Rate</span>
                           <span className="text-sm font-bold text-gray-800">
                               {selectedReview.attendanceDetails.ratingDescription || 'N/A'}
                           </span>
                       </div>
                       <div className="flex flex-col border-l border-gray-200 pl-3">
-                          <span className="text-[10px] text-red-400 font-bold uppercase">Violations</span>
+                          <span className="text-[10px] text-red-400 font-bold">Violations</span>
                           <span className={`text-sm font-bold ${selectedReview.violationCount ? 'text-red-600' : 'text-green-600'}`}>
                               {selectedReview.violationCount || 0} Active
                           </span>
@@ -125,7 +125,7 @@ const ReviewDetailsModal: React.FC<ReviewDetailsModalProps> = ({
 
             {/* Criteria Ratings */}
             <div>
-              <h3 className="font-bold text-gray-900 mb-4 flex items-center gap-2 text-sm uppercase tracking-wide">
+              <h3 className="font-bold text-gray-900 mb-4 flex items-center gap-2 text-sm tracking-wide">
                 Criteria Ratings
               </h3>
               <div className="space-y-3">
@@ -160,7 +160,7 @@ const ReviewDetailsModal: React.FC<ReviewDetailsModalProps> = ({
 
             {/* Qualitative Feedback */}
             <div className="space-y-4 pt-2">
-              <h3 className="font-bold text-gray-900 mb-4 border-b border-gray-100 pb-2 text-sm uppercase tracking-wide">
+              <h3 className="font-bold text-gray-900 mb-4 border-b border-gray-100 pb-2 text-sm tracking-wide">
                 Reviewer Feedback
               </h3>
               

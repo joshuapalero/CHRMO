@@ -43,7 +43,7 @@ const JobTable: React.FC<JobTableProps> = ({
     <div className="bg-gray-50 rounded-lg shadow-sm border border-gray-100 overflow-hidden">
         <div className="overflow-x-auto">
         <table className="w-full">
-            <thead className="bg-gray-200 shadow-md text-gray-700">
+            <thead className="bg-zinc-50 border-b border-zinc-200 text-gray-700">
             <tr>
                 <th className="px-6 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap">Status</th>
                 <th className="px-6 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap">Job Title</th>
@@ -59,7 +59,7 @@ const JobTable: React.FC<JobTableProps> = ({
             {filteredJobs.length > 0 ? filteredJobs.map(job => (
                 <tr 
                     key={job.id} 
-                    className="hover:bg-[#F8F9FA] hover:shadow-xl transition-colors cursor-pointer"
+                    className="hover:bg-[#F8F9FA] hover:bg-zinc-50 transition-colors cursor-pointer"
                     onClick={() => onView(job)}
                 >
                 <td className="px-6 py-4 whitespace-nowrap">

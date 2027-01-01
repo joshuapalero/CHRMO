@@ -51,7 +51,7 @@ const ReviewCard: React.FC<ReviewCardProps> = ({review, onViewDetails, onStartSe
         {/* Right Section - Status, Ratings, Actions */}
         <div className="flex flex-col items-end gap-3">
           {/* Status Badge */}
-          <span className={`px-3 py-1 rounded-sm text-xs font-bold uppercase tracking-wide border ${getStatusColor(review.status)}`}>
+          <span className={`px-3 py-1 rounded-sm text-xs font-bold tracking-wide border ${getStatusColor(review.status)}`}>
             {review.status}
           </span>
           
@@ -60,13 +60,13 @@ const ReviewCard: React.FC<ReviewCardProps> = ({review, onViewDetails, onStartSe
             <div className="flex gap-4 text-center">
               {review.selfRatingScore && (
                 <div>
-                  <span className="text-xs text-gray-500 uppercase font-bold">Self</span>
+                  <span className="text-xs text-gray-500 font-bold">Self</span>
                   <p className="text-lg font-bold text-gray-700">{review.selfRatingScore}</p>
                 </div>
               )}
               {review.totalScore && (
                 <div>
-                  <span className="text-xs text-gray-800 uppercase font-bold">Reviewer</span>
+                  <span className="text-xs text-gray-800 font-bold">Reviewer</span>
                   <p className="text-lg font-bold text-gray-800">{review.totalScore ? `${((parseFloat(String(review.totalScore)) / 5) * 100).toFixed(0)}%` : '-'}</p>
                 </div>
               )}

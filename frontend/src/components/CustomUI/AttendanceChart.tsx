@@ -92,7 +92,7 @@ export default function AttendanceChart({ data = [] }: AttendanceChartProps) {
             <text x="150" y="145" textAnchor="middle" className="text-3xl font-bold fill-gray-800" dy=".3em">
               {hoveredIndex !== null ? `${segments[hoveredIndex].value}%` : total}
             </text>
-            <text x="150" y="170" textAnchor="middle" className="text-xs font-medium fill-gray-500 uppercase tracking-wider">
+            <text x="150" y="170" textAnchor="middle" className="text-xs font-medium fill-gray-500 tracking-wider">
               {hoveredIndex !== null ? segments[hoveredIndex].label : 'Total'}
             </text>
           </g>

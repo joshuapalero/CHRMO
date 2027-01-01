@@ -79,7 +79,7 @@ const SelfRatingModal: React.FC<SelfRatingModalProps> = ({
                       <p className="text-sm text-gray-500 leading-relaxed">{item.criteriaDescription}</p>
                     </div>
                     <div className="min-w-[200px]">
-                      <label className="block text-xs font-bold text-gray-500 uppercase mb-1.5 ml-1">
+                      <label className="block text-xs font-bold text-gray-500 mb-1.5 ml-1">
                         Your Rating
                       </label>
                       <Combobox
@@ -92,7 +92,7 @@ const SelfRatingModal: React.FC<SelfRatingModalProps> = ({
                     </div>
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-gray-500 uppercase mb-1.5 ml-1">
+                    <label className="block text-xs font-bold text-gray-500 mb-1.5 ml-1">
                       Actual Accomplishments
                     </label>
                     <textarea

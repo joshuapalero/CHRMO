@@ -52,7 +52,7 @@ const steps = [
 
 const HiringProcessTree: React.FC = () => {
   return (
-    <section className="py-24 bg-white overflow-hidden border-y border-[var(--zed-border-light)]" style={{ fontFamily: 'IBM Plex Sans, sans-serif' }}>
+    <section className="py-24 bg-white overflow-hidden border-y border-[var(--zed-border-light)]">
       <div className="max-w-6xl mx-auto px-6">
         <div className="text-center mb-20">
           <motion.h2 
@@ -168,7 +168,7 @@ const HiringProcessTree: React.FC = () => {
                 </div>
               ))}
             </div>
-            <p className="text-xs font-bold text-[var(--zed-text-muted)] uppercase tracking-[0.2em]">Verified Process</p>
+            <p className="text-xs font-bold text-[var(--zed-text-muted)] tracking-[0.2em]">Verified Process</p>
           </div>
         </motion.div>
       </div>

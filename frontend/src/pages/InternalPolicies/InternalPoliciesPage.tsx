@@ -529,7 +529,7 @@ const InternalPoliciesPage: React.FC<InternalPoliciesPageProps> = ({ hideHeader 
                                         ))}
                                     </div>
                                     <div className="mt-8 p-4 bg-white border border-[var(--zed-primary)] rounded-xl text-[var(--zed-text-dark)] shadow-sm">
-                                        <p className="text-[10px] font-bold text-[var(--zed-primary)] mb-2 uppercase tracking-widest">Audit Compliance</p>
+                                        <p className="text-[10px] font-bold text-[var(--zed-primary)] mb-2 tracking-widest">Audit Compliance</p>
                                         <p className="text-[11px] leading-relaxed italic font-medium">
                                             "Positions must match the DBM PSIPOP report exactly. Any deviation triggers audit findings from COA."
                                         </p>
@@ -547,7 +547,7 @@ const InternalPoliciesPage: React.FC<InternalPoliciesPageProps> = ({ hideHeader 
                             <div className="p-8 border border-[var(--zed-border-light)] rounded-2xl bg-white shadow-sm space-y-6 hover:border-[var(--zed-primary)] transition-all">
                                 <div className="space-y-1">
                                     <span className="text-[10px] font-bold text-[var(--zed-text-muted)] tracking-widest">Mc No. 1, s. 2017</span>
-                                    <h4 className="text-base font-bold text-gray-800 tracking-tight uppercase">2017-Raccs: Habitual Offenses</h4>
+                                    <h4 className="text-base font-bold text-gray-800 tracking-tight">2017-Raccs: Habitual Offenses</h4>
                                 </div>
                                 <div className="space-y-4">
                                     <div className="p-4 bg-white border border-[var(--zed-border-light)] rounded-xl shadow-sm">

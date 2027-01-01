@@ -43,28 +43,29 @@ const ExpiringContractsWidget: React.FC = () => {
     fetchExpiring();
   }, []);
 
-  if (loading) return <div className="p-4 bg-white rounded-xl shadow-sm h-40 animate-pulse bg-gray-100" />;
+  if (loading) return <div className="p-4 bg-white border border-zinc-200 rounded-sm h-40 animate-pulse" />;
 
   if (employees.length === 0) return null;
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-orange-100 overflow-hidden">
-      <div className="bg-orange-50 px-4 py-3 border-b border-orange-100 flex items-center gap-2">
-        <AlertTriangle className="text-orange-500" size={18} />
-        <h3 className="font-semibold text-orange-900">Expiring Contracts ({employees.length})</h3>
+    <div className="bg-white rounded-sm border border-zinc-200 overflow-hidden">
+      <div className="px-4 py-3 border-b border-zinc-200 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <AlertTriangle className="text-amber-700 w-4 h-4 shrink-0" strokeWidth={1.75} />
+          <h3 className="text-sm font-semibold text-zinc-950">Expiring contracts</h3>
+        </div>
+        <span className="text-xs font-medium text-zinc-600 tabular-nums">{employees.length}</span>
       </div>
-      <div className="p-2 max-h-60 overflow-y-auto">
+      <div className="divide-y divide-zinc-100 max-h-60 overflow-y-auto scrollbar-premium">
         {employees.map(emp => (
-          <div key={emp.id} className="p-3 hover:bg-orange-50/50 rounded-lg transition-colors flex justify-between items-center group">
-             <div>
-                <p className="font-medium text-gray-900">{emp.firstName} {emp.lastName}</p>
-                <p className="text-xs text-gray-500">{emp.department}</p>
-             </div>
-             <div className="text-right">
-                <span className="text-xs font-bold text-orange-600 bg-orange-100 px-2 py-1 rounded-full">
-                    {differenceInDays(parseISO(emp.contractEndDate), new Date())} days left
-                </span>
-             </div>
+          <div key={emp.id} className="px-4 py-3 hover:bg-zinc-50 transition-colors flex justify-between items-center gap-3">
+            <div className="min-w-0">
+              <p className="text-sm font-medium text-zinc-950 truncate">{emp.firstName} {emp.lastName}</p>
+              <p className="text-xs text-zinc-600 truncate">{emp.department}</p>
+            </div>
+            <span className="saas-badge bg-amber-50 border-amber-200 text-amber-800 shrink-0 tabular-nums">
+              {differenceInDays(parseISO(emp.contractEndDate), new Date())} days left
+            </span>
           </div>
         ))}
       </div>

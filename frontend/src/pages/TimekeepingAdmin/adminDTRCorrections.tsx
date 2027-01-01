@@ -65,7 +65,7 @@ const AdminDTRCorrections = () => {
 
             <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
-                    <thead className="bg-gray-200 shadow-md text-gray-700">
+                    <thead className="bg-zinc-50 border-b border-zinc-200 text-gray-700">
                         <tr>
                             <th className="px-6 py-4 text-left text-sm font-semibold tracking-wide whitespace-nowrap">Employee</th>
                             <th className="px-6 py-4 text-left text-sm font-semibold tracking-wide whitespace-nowrap">Date Logged</th>
@@ -83,7 +83,7 @@ const AdminDTRCorrections = () => {
                             <tr><td colSpan={7} className="p-4 text-center text-gray-500">No requests found.</td></tr>
                         ) : (
                             requests.map((req) => (
-                                <tr key={req.id} className="border-b hover:bg-[#F8F9FA] hover:shadow-xl transition-colors">
+                                <tr key={req.id} className="border-b hover:bg-[#F8F9FA] hover:bg-zinc-50 transition-colors">
                                     <td className="px-6 py-4">
                                         <div className="font-medium text-gray-900">{formatFullName(req.lastName, req.firstName)}</div>
                                         <div className="text-xs text-gray-500 font-mono">{req.employeeId}</div>

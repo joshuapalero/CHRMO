@@ -91,7 +91,7 @@ const ProfileSkills: React.FC<ProfileSkillsProps> = ({ profile, onUpdate }) => {
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center pb-4 border-b border-gray-100">
-        <h2 className="text-sm font-black text-gray-700 uppercase tracking-wider">Skills & Competencies</h2>
+        <h2 className="text-sm font-black text-gray-700 tracking-wider">Skills & Competencies</h2>
         <button
           onClick={() => setIsAdding(true)}
           className="bg-white hover:bg-gray-50 text-gray-900 border border-gray-300 px-5 py-2.5 rounded-lg flex items-center gap-2 shadow-sm transition-all active:scale-95 text-sm font-bold"
@@ -109,7 +109,7 @@ const ProfileSkills: React.FC<ProfileSkillsProps> = ({ profile, onUpdate }) => {
         >
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div className="md:col-span-2">
-              <label className="block text-[10px] font-black text-gray-400 uppercase mb-1">Skill Name</label>
+              <label className="block text-[10px] font-black text-gray-400 mb-1">Skill Name</label>
               <input
                 type="text"
                 required
@@ -120,7 +120,7 @@ const ProfileSkills: React.FC<ProfileSkillsProps> = ({ profile, onUpdate }) => {
               />
             </div>
             <div className="relative z-[50]">
-              <label className="block text-[10px] font-black text-gray-400 uppercase mb-1">Category</label>
+              <label className="block text-[10px] font-black text-gray-400 mb-1">Category</label>
               <Combobox
                 options={[
                   { value: 'Technical', label: 'Technical' },
@@ -135,7 +135,7 @@ const ProfileSkills: React.FC<ProfileSkillsProps> = ({ profile, onUpdate }) => {
               />
             </div>
             <div className="relative z-[50]">
-              <label className="block text-[10px] font-black text-gray-400 uppercase mb-1">Proficiency</label>
+              <label className="block text-[10px] font-black text-gray-400 mb-1">Proficiency</label>
               <Combobox
                 options={[
                   { value: 'Beginner', label: 'Beginner' },
@@ -154,13 +154,13 @@ const ProfileSkills: React.FC<ProfileSkillsProps> = ({ profile, onUpdate }) => {
             <button
               type="button"
               onClick={() => setIsAdding(false)}
-              className="px-3 py-1.5 text-[10px] font-black uppercase text-gray-500 hover:text-gray-800"
+              className="px-3 py-1.5 text-[10px] font-black text-gray-500 hover:text-gray-800"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-4 py-1.5 bg-gray-900 text-white rounded text-[10px] font-black uppercase shadow-sm hover:bg-gray-800"
+              className="px-4 py-1.5 bg-gray-900 text-white rounded text-[10px] font-black shadow-sm hover:bg-gray-800"
             >
               Save Skill
             </button>
@@ -176,7 +176,7 @@ const ProfileSkills: React.FC<ProfileSkillsProps> = ({ profile, onUpdate }) => {
             className="bg-white p-4 rounded-xl border border-gray-200 hover:bg-[#F8F9FA] transition-all relative group"
           >
             <div className="flex justify-between items-start mb-2">
-              <span className="text-[10px] font-black text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded uppercase">
+              <span className="text-[10px] font-black text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">
                 {skill.category}
               </span>
               <button
@@ -187,10 +187,10 @@ const ProfileSkills: React.FC<ProfileSkillsProps> = ({ profile, onUpdate }) => {
               </button>
             </div>
             
-            <h3 className="text-sm font-bold text-gray-800 uppercase mb-3">{skill.skillName}</h3>
+            <h3 className="text-sm font-bold text-gray-800 mb-3">{skill.skillName}</h3>
             
             <div className="space-y-2">
-              <div className="flex justify-between text-[10px] font-black uppercase tracking-wider">
+              <div className="flex justify-between text-[10px] font-black tracking-wider">
                 <span className={getProficiencyColor(skill.proficiencyLevel).replace('rounded-full', 'rounded')}>
                   {skill.proficiencyLevel}
                 </span>

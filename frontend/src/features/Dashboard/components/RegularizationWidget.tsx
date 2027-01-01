@@ -40,29 +40,30 @@ const RegularizationWidget: React.FC = () => {
     fetchRegularization();
   }, []);
 
-  if (loading) return <div className="p-4 bg-white rounded-xl shadow-sm h-40 animate-pulse bg-gray-100" />;
+  if (loading) return <div className="p-4 bg-white border border-zinc-200 rounded-sm h-40 animate-pulse" />;
 
   if (employees.length === 0) return null;
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-blue-100 overflow-hidden">
-      <div className="bg-blue-50 px-4 py-3 border-b border-blue-100 flex items-center gap-2">
-        <UserCheck className="text-blue-500" size={18} />
-        <h3 className="font-semibold text-blue-900">Due for Regularization ({employees.length})</h3>
+    <div className="bg-white rounded-sm border border-zinc-200 overflow-hidden">
+      <div className="px-4 py-3 border-b border-zinc-200 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <UserCheck className="text-emerald-700 w-4 h-4 shrink-0" strokeWidth={1.75} />
+          <h3 className="text-sm font-semibold text-zinc-950">Due for regularization</h3>
+        </div>
+        <span className="text-xs font-medium text-zinc-600 tabular-nums">{employees.length}</span>
       </div>
-      <div className="p-2 max-h-60 overflow-y-auto">
+      <div className="divide-y divide-zinc-100 max-h-60 overflow-y-auto scrollbar-premium">
         {employees.map(emp => (
-          <div key={emp.id} className="p-3 hover:bg-blue-50/50 rounded-lg transition-colors flex justify-between items-center group">
-             <div>
-                <p className="font-medium text-gray-900">{emp.firstName} {emp.lastName}</p>
-                <p className="text-xs text-gray-500">{emp.department}</p>
-             </div>
-             <div className="text-right">
-                <p className="text-xs text-gray-500 flex items-center gap-1 justify-end">
-                    <Calendar size={12} />
-                    {format(parseISO(emp.regularizationDate), 'MMM d, yyyy')}
-                </p>
-             </div>
+          <div key={emp.id} className="px-4 py-3 hover:bg-zinc-50 transition-colors flex justify-between items-center gap-3">
+            <div className="min-w-0">
+              <p className="text-sm font-medium text-zinc-950 truncate">{emp.firstName} {emp.lastName}</p>
+              <p className="text-xs text-zinc-600 truncate">{emp.department}</p>
+            </div>
+            <p className="text-xs text-zinc-600 flex items-center gap-1.5 shrink-0 tabular-nums">
+              <Calendar className="w-3.5 h-3.5 text-zinc-500" />
+              {format(parseISO(emp.regularizationDate), 'MMM d, yyyy')}
+            </p>
           </div>
         ))}
       </div>

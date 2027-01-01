@@ -131,11 +131,11 @@ const PerformanceCriteria = () => {
                 >
                   <div className="flex justify-between items-start mb-4">
                     <div className="flex flex-col gap-1.5">
-                        <span className="px-3 py-1 w-fit bg-gray-50 text-gray-500 rounded-lg text-[9px] font-black uppercase tracking-widest border border-gray-100">
+                        <span className="px-3 py-1 w-fit bg-gray-50 text-gray-500 rounded-lg text-[9px] font-black tracking-widest border border-gray-100">
                         {item.category}
                         </span>
                         {item.section && (
-                            <span className="text-[9px] items-start text-gray-400 font-bold uppercase tracking-widest ml-1">
+                            <span className="text-[9px] items-start text-gray-400 font-bold tracking-widest ml-1">
                                 {item.section}
                             </span>
                         )}
@@ -159,7 +159,7 @@ const PerformanceCriteria = () => {
                         <Sliders size={14} className="text-gray-400 group-hover:text-blue-600 transition-colors" />
                       </div>
                       <div className="flex flex-col">
-                        <span className="text-[10px] font-bold text-gray-400 uppercase tracking-tighter">Weight</span>
+                        <span className="text-[10px] font-bold text-gray-400 tracking-tighter">Weight</span>
                         <span className="font-black text-gray-900 text-sm">{item.weight}%</span>
                       </div>
                     </div>
@@ -168,7 +168,7 @@ const PerformanceCriteria = () => {
                         <CheckCircle size={14} className="text-gray-400 group-hover:text-purple-600 transition-colors" />
                       </div>
                       <div className="flex flex-col items-end text-right">
-                        <span className="text-[10px] font-bold text-gray-400 uppercase tracking-tighter">Max Score</span>
+                        <span className="text-[10px] font-bold text-gray-400 tracking-tighter">Max Score</span>
                         <span className="font-black text-gray-900 text-sm">{item.maxScore}</span>
                       </div>
                     </div>

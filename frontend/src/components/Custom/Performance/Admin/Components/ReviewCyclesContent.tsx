@@ -164,7 +164,7 @@ const ReviewCyclesContent: React.FC = () => {
                 key={cycle.id}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="group relative bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden"
+                className="group relative bg-white rounded-2xl border border-gray-200 shadow-sm hover:bg-zinc-50 hover:-translate-y-1 transition-all duration-300 overflow-hidden"
               >
                 <div className="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-gray-200 via-gray-300 to-gray-100 group-hover:from-gray-800 group-hover:to-gray-600 transition-colors duration-500"></div>
                 
@@ -296,7 +296,7 @@ const ReviewCyclesContent: React.FC = () => {
                   </button>
                   <button
                     type="submit"
-                    className="px-6 py-2.5 bg-gray-900 text-white font-semibold rounded-xl hover:bg-black shadow-lg hover:shadow-xl transform active:scale-95 text-sm transition-all duration-200"
+                    className="px-6 py-2.5 bg-gray-900 text-white font-semibold rounded-xl hover:bg-black shadow-lg hover:bg-zinc-50 transform active:scale-95 text-sm transition-all duration-200"
                   >
                     {editingCycle ? 'Save Changes' : 'Create Cycle'}
                   </button>

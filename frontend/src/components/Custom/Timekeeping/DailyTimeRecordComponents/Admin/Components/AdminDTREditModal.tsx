@@ -132,7 +132,7 @@ export const AdminDTREditModal: React.FC<AdminDTREditModalProps> = ({
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">Time In</label>
+                <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">Time In</label>
                 <div className="relative">
                   <input
                     type="time"
@@ -144,7 +144,7 @@ export const AdminDTREditModal: React.FC<AdminDTREditModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">Time Out</label>
+                <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">Time Out</label>
                 <div className="relative">
                   <input
                     type="time"
@@ -157,7 +157,7 @@ export const AdminDTREditModal: React.FC<AdminDTREditModalProps> = ({
             </div>
 
             <div className="relative z-[60]">
-              <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">Status</label>
+              <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">Status</label>
               <Controller
                 name="status"
                 control={control}

@@ -22,8 +22,8 @@ const FormPreview: React.FC<FormPreviewProps> = memo(({ isOpen, onClose, data, t
                 <FileTextIcon />
             </div>
             <div>
-                <h3 className="text-sm font-black uppercase tracking-tight">Official Document Preview</h3>
-                <p className="text-[10px] text-white/60 font-bold tracking-widest uppercase">
+                <h3 className="text-sm font-black tracking-tight">Official Document Preview</h3>
+                <p className="text-[10px] text-white/60 font-bold tracking-widest">
                     {type === 'form33' ? 'CS FORM NO. 33-A (REVISED 2018)' : 'Compliance Report'}
                 </p>
             </div>
@@ -72,7 +72,7 @@ const CSForm33 = ({ data }: { data: Form33Data }) => (
             </div>
             <div className="text-center">
                 <div className="text-[14px] font-bold">Republic of the Philippines</div>
-                <div className="text-[16px] font-black uppercase tracking-tighter mt-1">{data.department}</div>
+                <div className="text-[16px] font-black tracking-tighter mt-1">{data.department}</div>
                 <div className="text-[12px] font-medium text-gray-500 mt-1">LGU NEBR, Plantilla Management System</div>
             </div>
             <div className="w-24 text-right">
@@ -80,7 +80,7 @@ const CSForm33 = ({ data }: { data: Form33Data }) => (
             </div>
         </div>
 
-        <h1 className="text-center text-[18px] font-black uppercase mb-12 tracking-[0.2em] border-y-2 border-black py-2">
+        <h1 className="text-center text-[18px] font-black mb-12 tracking-[0.2em] border-y-2 border-black py-2">
             APPOINTMENT FORM
         </h1>
 
@@ -95,26 +95,26 @@ const CSForm33 = ({ data }: { data: Form33Data }) => (
 
         <div className="grid grid-cols-2 gap-12 mt-16 mb-20">
             <div>
-                <div className="text-[10px] uppercase font-bold text-gray-400 mb-8 border-b border-gray-100 pb-1">Position Details</div>
+                <div className="text-[10px] font-bold text-gray-400 mb-8 border-b border-gray-100 pb-1">Position Details</div>
                 <div className="space-y-4">
                     <div>
-                        <div className="text-[10px] uppercase font-black text-gray-500">Item Number</div>
+                        <div className="text-[10px] font-black text-gray-500">Item Number</div>
                         <div className="text-[13px] font-bold">{data.itemNumber}</div>
                     </div>
                     <div>
-                        <div className="text-[10px] uppercase font-black text-gray-500">Nature of Appointment</div>
+                        <div className="text-[10px] font-black text-gray-500">Nature of Appointment</div>
                         <div className="text-[13px] font-bold">{data.natureOfAppointment}</div>
                     </div>
                     <div>
-                        <div className="text-[10px] uppercase font-black text-gray-500">Page of Plantilla</div>
+                        <div className="text-[10px] font-black text-gray-500">Page of Plantilla</div>
                         <div className="text-[13px] font-bold">2026-B-14</div>
                     </div>
                 </div>
             </div>
             <div className="flex flex-col justify-end">
                 <div className="border-t-2 border-black pt-2 text-center">
-                    <div className="font-black uppercase text-[14px]">MAYOR JUAN DELA CRUZ</div>
-                    <div className="text-[10px] uppercase font-medium">Appointing Officer / Head of Agency</div>
+                    <div className="font-black text-[14px]">MAYOR JUAN DELA CRUZ</div>
+                    <div className="text-[10px] font-medium">Appointing Officer / Head of Agency</div>
                     <div className="text-[10px] font-bold mt-4 italic">Date of Signing: {new Date(data.dateOfSigning).toLocaleDateString()}</div>
                 </div>
             </div>

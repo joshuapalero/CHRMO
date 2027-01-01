@@ -163,18 +163,18 @@ const BudgetDashboard: React.FC<BudgetDashboardProps> = memo(({ departments }) =
         
         <div className="overflow-x-auto bg-gray-50 rounded-lg">
           <table className="w-full min-w-[800px]">
-            <thead className="bg-gray-200 shadow-md text-gray-700">
+            <thead className="bg-zinc-50 border-b border-zinc-200 text-gray-700">
               <tr>
-                <th className="px-6 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap uppercase">Department</th>
-                <th className="px-6 py-4 text-right text-sm font-bold tracking-wide whitespace-nowrap uppercase">Allocation</th>
-                <th className="px-6 py-4 text-right text-sm font-bold tracking-wide whitespace-nowrap uppercase">Utilized (Annual)</th>
-                <th className="px-6 py-4 text-center text-sm font-bold tracking-wide whitespace-nowrap uppercase">Utilization %</th>
-                <th className="px-6 py-4 text-center text-sm font-bold tracking-wide whitespace-nowrap uppercase">Actions</th>
+                <th className="px-6 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap">Department</th>
+                <th className="px-6 py-4 text-right text-sm font-bold tracking-wide whitespace-nowrap">Allocation</th>
+                <th className="px-6 py-4 text-right text-sm font-bold tracking-wide whitespace-nowrap">Utilized (Annual)</th>
+                <th className="px-6 py-4 text-center text-sm font-bold tracking-wide whitespace-nowrap">Utilization %</th>
+                <th className="px-6 py-4 text-center text-sm font-bold tracking-wide whitespace-nowrap">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {filteredDepartments.map((dept) => (
-                <tr key={dept.department} className="hover:bg-[#F8F9FA] hover:shadow-xl transition-colors group bg-white">
+                <tr key={dept.department} className="hover:bg-[#F8F9FA] hover:bg-zinc-50 transition-colors group bg-white">
                   <td className="px-6 py-4">
                     <div className="font-bold text-gray-700 text-sm">{dept.department}</div>
                   </td>
@@ -231,7 +231,7 @@ const BudgetDashboard: React.FC<BudgetDashboardProps> = memo(({ departments }) =
               {filteredDepartments.length === 0 && (
                   <tr>
                       <td colSpan={5} className="px-6 py-16 text-center">
-                          <div className="text-gray-400 font-bold uppercase tracking-widest text-xs">No department allocations found for FY {year}</div>
+                          <div className="text-gray-400 font-bold tracking-widest text-xs">No department allocations found for FY {year}</div>
                       </td>
                   </tr>
               )}
@@ -266,7 +266,7 @@ const SummaryCard = ({ label, value, icon, bg, border }: {
             FY2026
         </div>
     </div>
-    <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">{label}</div>
+    <div className="text-[10px] font-black text-slate-400 tracking-widest mb-1">{label}</div>
     <div className="text-xl font-black text-slate-900 tracking-tight">{value}</div>
   </div>
 );

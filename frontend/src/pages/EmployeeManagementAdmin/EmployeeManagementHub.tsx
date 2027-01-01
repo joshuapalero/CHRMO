@@ -81,38 +81,36 @@ const EmployeeManagementHub: React.FC = () => {
     };
 
     return (
-        <div className={`flex flex-col bg-white rounded-2xl shadow-sm border border-gray-200 p-6 w-full overflow-hidden transition-all duration-300 ${!sidebarOpen ? 'max-w-[1600px] xl:max-w-[88vw]' : 'max-w-[1400px] xl:max-w-[77vw]'}`}>
+        <div className={`flex flex-col saas-card p-6 w-full overflow-hidden transition-[max-width] duration-200 ${!sidebarOpen ? 'max-w-[1600px] xl:max-w-[88vw]' : 'max-w-[1400px] xl:max-w-[77vw]'}`}>
             {/* Header Section */}
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-5 gap-4">
                 <div>
-                    <h1 className="text-xl font-bold text-gray-800">Employee Management</h1>
-                    <p className="text-sm text-gray-500">Manage your organization's workforce, departments, and plantilla</p>
+                    <h1 className="text-xl font-semibold text-zinc-950 tracking-tight">Employee management</h1>
+                    <p className="text-sm text-zinc-600 mt-0.5">Manage your organization's workforce, departments, and plantilla</p>
                 </div>
 
                 {activeTab !== 'policies' && activeTab !== 'shifts' && (
-                <button 
+                <button
+                    type="button"
                     onClick={handleAddClick}
-                    className="bg-white hover:bg-gray-50 text-gray-900 border border-gray-300 px-5 py-2.5 rounded-lg flex items-center gap-2 shadow-sm transition-all active:scale-95 text-sm font-bold"
+                    className="saas-btn saas-btn-primary text-sm"
                 >
-                    <Plus size={18} />
+                    <Plus className="w-4 h-4" />
                     {getAddButtonLabel()}
                 </button>
                 )}
             </div>
 
             {/* Segmented Tab Navigation */}
-            <div className="bg-gray-100 p-1 rounded-xl mb-6 flex gap-1 w-full">
+            <div className="saas-tabs mb-6 w-full overflow-x-auto">
                 {tabs.map((tab) => {
                     const isActive = activeTab === tab.id;
                     return (
                         <button
+                            type="button"
                             key={tab.id}
                             onClick={() => handleTabChange(tab.id)}
-                            className={`flex-1 px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-200 ${
-                                isActive 
-                                    ? 'text-gray-900 bg-white shadow-sm' 
-                                    : 'text-gray-500 hover:text-gray-700 hover:bg-gray-50'
-                            }`}
+                            className={`saas-tab flex-1 whitespace-nowrap ${isActive ? 'saas-tab-active' : ''}`}
                         >
                             {tab.label}
                         </button>

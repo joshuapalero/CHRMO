@@ -52,7 +52,7 @@ const RatingLegend: React.FC<RatingLegendProps> = ({ compact = false, showHeader
     <div className="bg-white rounded-sm border border-gray-200 overflow-hidden">
       {showHeader && (
         <div className="flex items-center gap-2 px-4 py-3 bg-[#F8F9FA] border-b border-gray-200">
-          <h4 className="font-bold text-gray-800 text-[10px] uppercase tracking-widest">CSC PERFORMANCE RATING SCALE</h4>
+          <h4 className="font-bold text-gray-800 text-[10px] tracking-widest">CSC PERFORMANCE RATING SCALE</h4>
         </div>
       )}
       <div className="divide-y divide-gray-100">

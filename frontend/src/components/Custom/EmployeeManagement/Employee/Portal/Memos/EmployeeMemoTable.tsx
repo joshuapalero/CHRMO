@@ -31,7 +31,7 @@ const MemoRow: React.FC<MemoRowProps> = memo(({ memo, onView }) => {
   const handleView = useCallback(() => onView(memo), [memo, onView]);
 
   return (
-    <tr className="hover:bg-[#F8F9FA] hover:shadow-xl transition-colors">
+    <tr className="hover:bg-[#F8F9FA] hover:bg-zinc-50 transition-colors">
       <td className="px-6 py-4 whitespace-nowrap">
         <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-bold ${getEmployeeStatusBadge(memo)}`}>
           {getEmployeeStatusText(memo)}
@@ -41,7 +41,7 @@ const MemoRow: React.FC<MemoRowProps> = memo(({ memo, onView }) => {
       <td className="px-6 py-4 text-sm text-gray-800 whitespace-nowrap">{memo.memoType}</td>
       <td className="px-6 py-4 text-sm text-gray-800 max-w-xs truncate">{memo.subject}</td>
       <td className="px-6 py-4 whitespace-nowrap">
-        <span className={`inline-flex items-center px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${getPriorityBadge(memo.priority)}`}>
+        <span className={`inline-flex items-center px-3 py-1 rounded-full text-[10px] font-bold tracking-wider ${getPriorityBadge(memo.priority)}`}>
           {memo.priority}
         </span>
       </td>
@@ -102,7 +102,7 @@ const EmployeeMemoTable: React.FC<EmployeeMemoTableProps> = memo(({ memos, loadi
     <div className="flex-1 overflow-hidden rounded-xl bg-[#F8F9FA] p-1">
       <div className="overflow-x-auto bg-gray-50 rounded-lg">
         <table className="w-full min-w-[1000px]">
-          <thead className="bg-gray-200 shadow-md text-gray-700">
+          <thead className="bg-zinc-50 border-b border-zinc-200 text-gray-700">
             <tr>
               <th className="px-6 py-4 text-left text-sm font-bold tracking-wide transition-all whitespace-nowrap">Status</th>
               <th className="px-6 py-4 text-left text-sm font-bold tracking-wide transition-all whitespace-nowrap">Memo Number</th>

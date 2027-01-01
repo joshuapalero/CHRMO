@@ -49,7 +49,7 @@ export default function AnnouncementSection({ searchQuery = "" }: { searchQuery?
               <div className="flex justify-between items-start mb-1">
                 <h4 className="text-sm font-bold text-gray-800">{announcement.title}</h4>
                 {announcement.priority && announcement.priority !== 'normal' && (
-                  <span className={`text-[10px] px-2 py-0.5 rounded-full uppercase font-bold ${
+                  <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
                     announcement.priority === 'urgent' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-700'
                   }`}>
                     {announcement.priority}

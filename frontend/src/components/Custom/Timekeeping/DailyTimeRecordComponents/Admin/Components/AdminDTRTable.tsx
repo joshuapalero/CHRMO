@@ -24,7 +24,7 @@ export const AdminDTRTable: React.FC<AdminDTRTableProps> = ({
     <div className="flex-1 overflow-hidden rounded-xl bg-[#F8F9FA] p-1">
       <div className="overflow-x-auto bg-gray-50 rounded-lg">
         <table className="w-full min-w-[1200px]">
-          <thead className="bg-gray-200 shadow-md text-gray-700">
+          <thead className="bg-zinc-50 border-b border-zinc-200 text-gray-700">
             <tr>
               {TABLE_HEADERS.map((header) => (
                 <th key={header} className="px-6 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap">
@@ -39,7 +39,7 @@ export const AdminDTRTable: React.FC<AdminDTRTableProps> = ({
           <tbody className="divide-y divide-slate-100">
             {currentItems.length ? (
               currentItems.map((item) => (
-                <tr key={item.id} className="hover:bg-[#F8F9FA] hover:shadow-xl transition-colors">
+                <tr key={item.id} className="hover:bg-[#F8F9FA] hover:bg-zinc-50 transition-colors">
                   <td className="px-6 py-4">
                     <span 
                       className={`${getStatusBadge(item.status)} px-3 py-1 text-sm font-medium inline-block`} 

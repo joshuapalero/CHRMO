@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect, useLayoutEffect, useMemo } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
+import { Check, ChevronDown } from "lucide-react";
 
 interface Option<T extends string> {
   value: T;
@@ -127,23 +128,18 @@ export default function Combobox<T extends string>({
         type="button"
         disabled={disabled}
         onClick={() => !disabled && setIsOpen(!isOpen)}
-        className={`w-full flex items-center justify-between border-2 rounded-lg transition-all active:scale-[0.99]
-          ${error ? "border-red-400 ring-4 ring-red-50" : "border-gray-300 focus:ring-4 focus:ring-gray-100"}
-          ${isOpen ? "ring-4 ring-green-100 border-green-500 shadow-lg" : "hover:border-gray-400"}
-          ${disabled ? "bg-gray-100 cursor-not-allowed opacity-60" : "bg-white hover:shadow-md"}
-          ${buttonClassName} px-4 py-3 md:py-2.5 focus:outline-none text-left min-h-[48px] md:min-h-[44px] text-[15px] md:text-sm font-medium`}
+        className={`w-full flex items-center justify-between border rounded-sm transition-colors
+          ${error ? "border-red-600" : isOpen ? "border-emerald-700 ring-2 ring-emerald-700/15" : "border-zinc-300"}
+          ${disabled ? "bg-zinc-100 text-zinc-500 cursor-not-allowed" : "bg-white text-zinc-950"}
+          ${buttonClassName} px-3.5 py-2 focus:outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15 text-left min-h-[42px] text-[15px] leading-snug`}
       >
-        <span className={`block truncate ${!selectedOption ? "text-gray-400" : "text-gray-900 font-semibold"}`}>
+        <span className={`block truncate ${!selectedOption ? "text-zinc-500 font-normal" : "text-zinc-950 font-normal"}`}>
           {selectedOption ? selectedOption.label : placeholder}
         </span>
-        <svg
-          className={`w-5 h-5 text-gray-400 transition-transform duration-200 flex-shrink-0 ml-2 ${isOpen ? 'rotate-180' : ''}`}
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-        </svg>
+        <ChevronDown
+          className={`w-4 h-4 text-zinc-500 transition-transform duration-150 flex-shrink-0 ml-2 ${isOpen ? 'rotate-180' : ''}`}
+          aria-hidden="true"
+        />
       </button>
 
       {createPortal(
@@ -151,10 +147,10 @@ export default function Combobox<T extends string>({
           {isOpen && (
             <motion.div
               ref={dropdownRef}
-              initial={{ opacity: 0, y: -10, scale: 0.95 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -10, scale: 0.95 }}
-              transition={{ duration: 0.1, ease: "easeOut" }}
+              initial={{ opacity: 0, y: -4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.12, ease: "easeOut" }}
               style={{
                 position: "fixed",
                 top: position.top,
@@ -163,29 +159,28 @@ export default function Combobox<T extends string>({
                 zIndex: 9999,
                 maxWidth: "100vw"
               }}
-              className="bg-white border-2 border-gray-300 rounded-xl shadow-2xl overflow-hidden"
+              className="bg-white border border-zinc-300 rounded-sm shadow-md overflow-hidden"
             >
-              <div className="p-3 border-b-2 border-gray-100 sticky top-0 bg-white z-10">
-                 <div className="relative">
-                    <input
-                    type="text"
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    placeholder="Search options..."
-                    className="w-full px-4 py-3 text-sm font-semibold bg-gray-50 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-green-500 focus:ring-4 focus:ring-green-100 transition-all"
-                    ref={searchInputRef}
-                  />
-                </div>
+              <div className="p-2.5 border-b border-zinc-200 sticky top-0 bg-white z-10">
+                <input
+                  type="text"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Search options..."
+                  className="saas-input min-h-[38px] py-1.5 text-sm"
+                  ref={searchInputRef}
+                />
               </div>
 
-              <ul className="max-h-[300px] md:max-h-[280px] overflow-y-auto py-2 scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100"
-                  style={{
-                    scrollBehavior: 'smooth',
-                    WebkitOverflowScrolling: 'touch'
-                  }}
+              <ul
+                className="max-h-[280px] overflow-y-auto py-1 scrollbar-premium"
+                style={{
+                  scrollBehavior: 'smooth',
+                  WebkitOverflowScrolling: 'touch'
+                }}
               >
                 {filteredOptions.length === 0 ? (
-                  <li className="px-4 py-6 text-base text-gray-500 text-center font-medium">No results found.</li>
+                  <li className="px-3.5 py-5 text-sm text-zinc-500 text-center">No results found.</li>
                 ) : (
                   filteredOptions.map((option, idx) => {
                     const isSelected = String(option.value) === String(value);
@@ -197,17 +192,15 @@ export default function Combobox<T extends string>({
                           setIsOpen(false);
                           setSearch("");
                         }}
-                        className={`px-4 py-3.5 text-[15px] md:text-sm cursor-pointer flex items-center justify-between transition-all active:scale-[0.98]
-                          ${isSelected
-                            ? "bg-green-50 text-green-700 font-bold border-l-4 border-green-500"
-                            : "text-gray-700 hover:bg-gray-100 font-medium border-l-4 border-transparent"}
-                        `}
+                        className={`px-3.5 py-2.5 text-sm cursor-pointer flex items-center justify-between transition-colors ${
+                          isSelected
+                            ? "bg-emerald-50 text-emerald-900 font-medium"
+                            : "text-zinc-800 hover:bg-zinc-50 font-normal"
+                        }`}
                       >
-                        <span className="flex-1 pr-2">{option.label}</span>
+                        <span className="flex-1 pr-2 truncate">{option.label}</span>
                         {isSelected && (
-                          <span className="text-[10px] font-black text-green-600 tracking-wider uppercase bg-green-100 px-2 py-1 rounded">
-                            ✓
-                          </span>
+                          <Check className="w-4 h-4 text-emerald-700 shrink-0" aria-hidden="true" />
                         )}
                       </li>
                     );

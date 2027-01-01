@@ -216,7 +216,7 @@ const EvaluationHistory = () => {
           </div>
 
           <div className="flex items-center gap-2 px-4 py-2 bg-blue-50 border border-blue-100 rounded-lg text-blue-800">
-            <p className="text-xs font-bold uppercase tracking-wide opacity-70">Filtered Total</p>
+            <p className="text-xs font-bold tracking-wide opacity-70">Filtered Total</p>
             <p className="text-lg font-bold">{filteredReviews.length}</p>
           </div>
         </div>
@@ -257,7 +257,7 @@ const EvaluationHistory = () => {
         <div className="bg-[#F8F9FA] rounded-xl shadow-sm border border-gray-100 overflow-hidden p-1">
           <div className="overflow-x-auto bg-gray-50 rounded-lg">
             <table className="w-full text-left min-w-[1200px]">
-              <thead className="bg-gray-200 shadow-md text-gray-700">
+              <thead className="bg-zinc-50 border-b border-zinc-200 text-gray-700">
                 <tr>
                   <th className="px-6 py-4 font-bold text-sm tracking-wide whitespace-nowrap">Employee</th>
                   <th className="px-6 py-4 font-bold text-sm tracking-wide whitespace-nowrap">Department</th>
@@ -274,7 +274,7 @@ const EvaluationHistory = () => {
                     initial={{ opacity: 0, y: 5 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.03 }}
-                    className="hover:bg-[#F8F9FA] hover:shadow-xl transition-colors group"
+                    className="hover:bg-[#F8F9FA] hover:bg-zinc-50 transition-colors group"
                   >
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
@@ -309,7 +309,7 @@ const EvaluationHistory = () => {
                       </div>
                     </td>
                     <td className="px-6 py-4">
-                      <span className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border ${getStatusStyle(review.status)}`}>
+                      <span className={`px-3 py-1 rounded-full text-[10px] font-bold tracking-wider border ${getStatusStyle(review.status)}`}>
                         {review.status}
                       </span>
                     </td>

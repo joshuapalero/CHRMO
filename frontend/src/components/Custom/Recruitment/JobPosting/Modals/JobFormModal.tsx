@@ -44,7 +44,7 @@ const JobFormModal: React.FC<JobFormModalProps> = ({
         <form onSubmit={handleSubmit} className="p-6 space-y-5 overflow-y-auto">
           {/* Job Title */}
           <div>
-            <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">Job Title <span className="text-red-500"></span></label>
+            <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">Job Title <span className="text-red-500"></span></label>
             <input 
               type="text" 
               required
@@ -58,7 +58,7 @@ const JobFormModal: React.FC<JobFormModalProps> = ({
           {/* Department & Location */}
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">Department <span className="text-red-500"></span></label>
+              <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">Department <span className="text-red-500"></span></label>
               <input 
                 type="text" 
                 required
@@ -69,7 +69,7 @@ const JobFormModal: React.FC<JobFormModalProps> = ({
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">Location <span className="text-red-500"></span></label>
+              <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">Location <span className="text-red-500"></span></label>
               <input 
                 type="text" 
                 required
@@ -84,7 +84,7 @@ const JobFormModal: React.FC<JobFormModalProps> = ({
           {/* Employment Type & Status */}
           <div className="grid grid-cols-2 gap-4">
             <div className="relative z-[60]">
-              <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">Employment Type</label>
+              <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">Employment Type</label>
               <Combobox
                 options={EMPLOYMENT_TYPES.map(type => ({ value: type, label: type }))}
                 value={formData.employmentType || 'Full-time'}
@@ -94,7 +94,7 @@ const JobFormModal: React.FC<JobFormModalProps> = ({
               />
             </div>
             <div className="relative z-[60]">
-              <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">Status</label>
+              <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">Status</label>
               <Combobox
                 options={JOB_STATUSES.map(status => ({ value: status, label: status }))}
                 value={formData.status || 'Open'}
@@ -108,7 +108,7 @@ const JobFormModal: React.FC<JobFormModalProps> = ({
           {/* Salary & Application Email */}
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">Salary Range</label>
+              <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">Salary Range</label>
               <input 
                 type="text" 
                 placeholder=""
@@ -118,7 +118,7 @@ const JobFormModal: React.FC<JobFormModalProps> = ({
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">Application Email <span className="text-red-500">*</span></label>
+              <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">Application Email <span className="text-red-500">*</span></label>
               <input 
                 type="email" 
                 required
@@ -132,7 +132,7 @@ const JobFormModal: React.FC<JobFormModalProps> = ({
 
           {/* Job Description */}
           <div>
-            <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">Job Description <span className="text-red-500">*</span></label>
+            <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">Job Description <span className="text-red-500">*</span></label>
             <textarea 
               required
               rows={4}
@@ -146,11 +146,11 @@ const JobFormModal: React.FC<JobFormModalProps> = ({
 
           {/* Qualification Requirements */}
           <div>
-            <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3 ml-1 border-b border-gray-100 pb-1">Qualification Requirements</h3>
+            <h3 className="text-xs font-bold text-gray-500 tracking-wider mb-3 ml-1 border-b border-gray-100 pb-1">Qualification Requirements</h3>
             <div className="space-y-4">
                <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">Office Name</label>
+                    <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">Office Name</label>
                     <input 
                       type="text" 
                       placeholder="e.g. CITY HUMAN RESOURCE..."
@@ -160,7 +160,7 @@ const JobFormModal: React.FC<JobFormModalProps> = ({
                     />
                   </div>
                    <div>
-                    <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">Submission Address</label>
+                    <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">Submission Address</label>
                     <input 
                       type="text" 
                       placeholder="e.g. ATTY. HENRY R. VILLARICA..."
@@ -173,7 +173,7 @@ const JobFormModal: React.FC<JobFormModalProps> = ({
 
                <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">Education</label>
+                  <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">Education</label>
                   <input 
                     type="text" 
                     placeholder="e.g. Bachelor's Degree..."
@@ -183,7 +183,7 @@ const JobFormModal: React.FC<JobFormModalProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">Experience</label>
+                  <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">Experience</label>
                   <input 
                     type="text" 
                     placeholder="e.g. 1 year of relevant experience..."
@@ -196,7 +196,7 @@ const JobFormModal: React.FC<JobFormModalProps> = ({
 
                <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">Training</label>
+                  <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">Training</label>
                   <input 
                     type="text" 
                     placeholder="e.g. 4 hours of relevant training..."
@@ -206,7 +206,7 @@ const JobFormModal: React.FC<JobFormModalProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">Eligibility</label>
+                  <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">Eligibility</label>
                   <input 
                     type="text" 
                     placeholder="e.g. CS Professional..."
@@ -218,7 +218,7 @@ const JobFormModal: React.FC<JobFormModalProps> = ({
               </div>
                
                <div>
-                  <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">Other Qualifications</label>
+                  <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">Other Qualifications</label>
                   <input 
                     type="text" 
                     placeholder=""
@@ -231,7 +231,7 @@ const JobFormModal: React.FC<JobFormModalProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">Requirements</label>
+            <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">Requirements</label>
             <textarea 
               rows={3}
               placeholder=""

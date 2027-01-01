@@ -215,7 +215,7 @@ const ApproveModal: React.FC<ApproveModalProps> = ({
 
           <div className="p-6 space-y-4">
             <div className="bg-white border border-gray-200 rounded-xl p-4 space-y-3 shadow-sm">
-              <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">Request Information</h3>
+              <h3 className="text-xs font-bold text-gray-500 tracking-wider mb-3">Request Information</h3>
               <div className="space-y-3">
                 <div className="flex justify-between items-center pb-2 border-b border-gray-50 last:border-0 last:pb-0">
                   <span className="text-sm text-gray-500">Employee Name</span>

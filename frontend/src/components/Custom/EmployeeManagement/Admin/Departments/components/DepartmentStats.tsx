@@ -35,7 +35,7 @@ const DepartmentStats: React.FC<DepartmentStatsProps> = ({ stats }) => {
             : 'p-5 rounded-xl shadow-md'
         }`}>
           <div>
-            <p className={`text-gray-500 font-semibold uppercase tracking-wider ${
+            <p className={`text-gray-500 font-semibold tracking-wider ${
               isCompact ? 'text-[10px]' : 'text-xs'
             }`}>Total Departments</p>
             <h3 className={`font-bold text-gray-800 ${
@@ -53,7 +53,7 @@ const DepartmentStats: React.FC<DepartmentStatsProps> = ({ stats }) => {
             : 'p-5 rounded-xl shadow-md'
         }`}>
           <div>
-            <p className={`text-gray-500 font-semibold uppercase tracking-wider ${
+            <p className={`text-gray-500 font-semibold tracking-wider ${
               isCompact ? 'text-[10px]' : 'text-xs'
             }`}>Total Employees</p>
             <h3 className={`font-bold text-gray-800 ${

@@ -90,7 +90,7 @@ const ProfileHeader: React.FC<ProfileHeaderProps> = ({
 
         <div className="hidden lg:flex flex-col items-end gap-2 bg-white/50 backdrop-blur-md p-4 rounded-[var(--radius-lg)] border border-gray-200 min-w-[240px]">
           <div className="text-right w-full">
-            <p className="text-[10px] text-gray-400 font-bold tracking-[0.2em] mb-1 uppercase">Primary Department</p>
+            <p className="text-[10px] text-gray-400 font-bold tracking-[0.2em] mb-1">Primary Department</p>
             <p className="text-base font-black text-black leading-tight">{profile.department}</p>
           </div>
           

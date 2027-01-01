@@ -79,7 +79,7 @@ const BudgetAllocationModal: React.FC<BudgetAllocationModalProps> = memo(({
         <form onSubmit={handleSubmit(onSubmit)} className="p-6 space-y-4">
           {/* Year Display (Read-only if editing) */}
           <div>
-            <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">
+            <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1">
               Fiscal Year
             </label>
             <input
@@ -97,7 +97,7 @@ const BudgetAllocationModal: React.FC<BudgetAllocationModalProps> = memo(({
 
           {/* Department Selection */}
           <div className="relative z-[60]">
-            <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">
+            <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1">
               Department
             </label>
             <Controller
@@ -123,7 +123,7 @@ const BudgetAllocationModal: React.FC<BudgetAllocationModalProps> = memo(({
 
           {/* Total Budget */}
           <div>
-            <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">
+            <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1">
               Allocated Budget (₱)
             </label>
             <input
@@ -142,7 +142,7 @@ const BudgetAllocationModal: React.FC<BudgetAllocationModalProps> = memo(({
 
           {/* Notes */}
           <div>
-            <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">
+            <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1">
               Remarks / Notes
             </label>
             <textarea

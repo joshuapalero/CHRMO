@@ -102,7 +102,7 @@ const ProfilePerformance: React.FC<ProfilePerformanceProps> = ({ profile }) => {
       {/* Goals Section */}
       <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
         <div className="bg-gray-100 px-6 py-3 border-b border-gray-200">
-          <h2 className="text-sm font-black text-gray-700 uppercase tracking-wider">
+          <h2 className="text-sm font-black text-gray-700 tracking-wider">
             Active Performance Goals
           </h2>
         </div>
@@ -112,8 +112,8 @@ const ProfilePerformance: React.FC<ProfilePerformanceProps> = ({ profile }) => {
             goals.map((goal) => (
               <div key={goal.id} className="p-4 hover:bg-[#F8F9FA] transition-colors">
                 <div className="flex justify-between items-start mb-2">
-                  <h3 className="text-sm font-bold text-gray-800 uppercase">{goal.title}</h3>
-                  <span className={`px-2 py-0.5 rounded text-[10px] font-black uppercase ${getStatusColor(goal.status)}`}>
+                  <h3 className="text-sm font-bold text-gray-800">{goal.title}</h3>
+                  <span className={`px-2 py-0.5 rounded text-[10px] font-black ${getStatusColor(goal.status)}`}>
                     {goal.status}
                   </span>
                 </div>
@@ -129,14 +129,14 @@ const ProfilePerformance: React.FC<ProfilePerformanceProps> = ({ profile }) => {
                   <span className="text-[10px] font-black text-gray-400 min-w-[30px]">{goal.progress}%</span>
                 </div>
                 
-                <div className="flex justify-between items-center mt-3 pt-2 border-t border-gray-50 text-[10px] font-black text-gray-400 uppercase">
+                <div className="flex justify-between items-center mt-3 pt-2 border-t border-gray-50 text-[10px] font-black text-gray-400">
                   <span>Due: {new Date(goal.dueDate).toLocaleDateString()}</span>
                   <span>Weight: {goal.weight}%</span>
                 </div>
               </div>
             ))
           ) : (
-            <div className="p-8 text-center text-gray-400 text-xs font-bold uppercase tracking-widest">
+            <div className="p-8 text-center text-gray-400 text-xs font-bold tracking-widest">
               No active goals assigned
             </div>
           )}
@@ -146,7 +146,7 @@ const ProfilePerformance: React.FC<ProfilePerformanceProps> = ({ profile }) => {
       {/* Reviews Section */}
       <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
         <div className="bg-gray-100 px-6 py-3 border-b border-gray-200">
-          <h2 className="text-sm font-black text-gray-700 uppercase tracking-wider">
+          <h2 className="text-sm font-black text-gray-700 tracking-wider">
             Performance Reviews
           </h2>
         </div>
@@ -156,8 +156,8 @@ const ProfilePerformance: React.FC<ProfilePerformanceProps> = ({ profile }) => {
             reviews.map((review) => (
               <div key={review.id} className="flex items-center justify-between p-4 hover:bg-[#F8F9FA] transition-colors">
                 <div className="flex flex-col">
-                  <h3 className="text-sm font-bold text-gray-800 uppercase">{review.cycleTitle || 'Annual Performance Review'}</h3>
-                  <p className="text-[10px] font-black text-gray-400 uppercase tracking-tight">
+                  <h3 className="text-sm font-bold text-gray-800">{review.cycleTitle || 'Annual Performance Review'}</h3>
+                  <p className="text-[10px] font-black text-gray-400 tracking-tight">
                     Period: {new Date(review.reviewPeriodStart).toLocaleDateString()} - {new Date(review.reviewPeriodEnd).toLocaleDateString()}
                   </p>
                 </div>
@@ -165,7 +165,7 @@ const ProfilePerformance: React.FC<ProfilePerformanceProps> = ({ profile }) => {
                 <div className="flex items-center gap-6">
                   <div className="text-right">
                     <p className="text-lg font-black text-emerald-800">{review.totalScore ? `${((parseFloat(String(review.totalScore)) / 5) * 100).toFixed(0)}%` : '-'}</p>
-                    <p className={`text-[9px] font-black uppercase tracking-widest ${
+                    <p className={`text-[9px] font-black tracking-widest ${
                       review.status === 'Completed' ? 'text-emerald-600' : 'text-amber-600'
                     }`}>
                       {review.status}
@@ -175,7 +175,7 @@ const ProfilePerformance: React.FC<ProfilePerformanceProps> = ({ profile }) => {
               </div>
             ))
           ) : (
-            <div className="p-8 text-center text-gray-400 text-xs font-bold uppercase tracking-widest">
+            <div className="p-8 text-center text-gray-400 text-xs font-bold tracking-widest">
               No review records found
             </div>
           )}

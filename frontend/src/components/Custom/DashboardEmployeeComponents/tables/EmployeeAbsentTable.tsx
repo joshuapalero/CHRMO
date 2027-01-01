@@ -72,16 +72,16 @@ const EmployeeAbsentTable: React.FC<EmployeeAbsentTableProps> = ({ onClose }) =>
           <table className="min-w-full bg-white border border-gray-100 rounded-xl overflow-hidden">
             <thead className="bg-gray-50 text-gray-600 sticky top-0">
               <tr>
-                <th className="py-3 px-4 text-left text-xs font-bold uppercase tracking-wider">Date</th>
-                <th className="py-3 px-4 text-left text-xs font-bold uppercase tracking-wider">Status</th>
-                <th className="py-3 px-4 text-left text-xs font-bold uppercase tracking-wider">Remarks</th>
+                <th className="py-3 px-4 text-left text-xs font-bold tracking-wider">Date</th>
+                <th className="py-3 px-4 text-left text-xs font-bold tracking-wider">Status</th>
+                <th className="py-3 px-4 text-left text-xs font-bold tracking-wider">Remarks</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">
               {records.map((record) => (
                 <tr key={record.id} className="hover:bg-gray-50 transition-colors">
                   <td className="py-3 px-4 text-sm text-gray-700 font-medium">{record.date}</td>
-                  <td className="py-3 px-4 text-sm text-red-600 font-bold uppercase tracking-tight">Absent</td>
+                  <td className="py-3 px-4 text-sm text-red-600 font-bold tracking-tight">Absent</td>
                   <td className="py-3 px-4 text-sm text-gray-500">{record.remarks || '-'}</td>
                 </tr>
               ))}

@@ -57,14 +57,14 @@ const SecurityAuditLogs = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
         <div>
-          <h2 className="text-2xl font-black text-[var(--zed-text-dark)] tracking-tight uppercase">
+          <h2 className="text-2xl font-black text-[var(--zed-text-dark)] tracking-tight">
             Security Intelligence
           </h2>
           <p className="text-sm font-medium text-[var(--zed-text-muted)] mt-2">
             Automated threat detection and blocked applicant protocols · Real-time monitoring active
           </p>
         </div>
-        <div className="flex items-center gap-4 text-[10px] font-black uppercase tracking-widest text-[var(--zed-text-muted)]">
+        <div className="flex items-center gap-4 text-[10px] font-black tracking-widest text-[var(--zed-text-muted)]">
           <span className="bg-[var(--zed-bg-surface)] px-3 py-1 rounded border border-[var(--zed-border-light)]">{statCounts.total} archived</span>
           <span className="bg-[var(--zed-success)]/10 text-[var(--zed-success)] px-3 py-1 rounded border border-[var(--zed-success)]/20">{statCounts.today} today</span>
         </div>
@@ -87,7 +87,7 @@ const SecurityAuditLogs = () => {
             <button
               key={type}
               onClick={() => setFilterType(type)}
-              className={`px-4 py-2 rounded-[var(--radius-sm)] text-[10px] font-black tracking-widest uppercase transition-all whitespace-nowrap ${
+              className={`px-4 py-2 rounded-[var(--radius-sm)] text-[10px] font-black tracking-widest transition-all whitespace-nowrap ${
                 filterType === type
                   ? 'bg-[var(--zed-primary)] text-white shadow-md'
                   : 'text-[var(--zed-text-muted)] hover:text-[var(--zed-primary)] hover:bg-[var(--zed-bg-surface)]'
@@ -105,17 +105,17 @@ const SecurityAuditLogs = () => {
           {isLoading ? (
             <div className="p-24 flex flex-col items-center gap-4">
               <Loader2 className="animate-spin text-[var(--zed-primary)]" size={32} />
-              <p className="text-[10px] font-black text-[var(--zed-text-muted)] uppercase tracking-[0.2em]">Executing deep scan...</p>
+              <p className="text-[10px] font-black text-[var(--zed-text-muted)] tracking-[0.2em]">Executing deep scan...</p>
             </div>
           ) : filteredLogs.length === 0 ? (
             <div className="p-24 flex flex-col items-center text-center gap-4">
-              <p className="text-xs font-black text-[var(--zed-text-muted)] uppercase tracking-[0.2em]">
+              <p className="text-xs font-black text-[var(--zed-text-muted)] tracking-[0.2em]">
                 {logs.length === 0 ? 'Firewall status: Clean. No violations recorded.' : 'Zero matches found in database.'}
               </p>
               {logs.length > 0 && (
                 <button 
                   onClick={() => { setSearchTerm(''); setFilterType('All'); }}
-                  className="text-[10px] font-black text-[var(--zed-primary)] uppercase tracking-widest underline underline-offset-8 hover:brightness-110 transition-all"
+                  className="text-[10px] font-black text-[var(--zed-primary)] tracking-widest underline underline-offset-8 hover:brightness-110 transition-all"
                 >
                   Reset Protocol
                 </button>
@@ -125,12 +125,12 @@ const SecurityAuditLogs = () => {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-[var(--zed-border-light)] bg-[var(--zed-bg-surface)]">
-                  <th className="px-8 py-5 text-[10px] font-black text-[var(--zed-text-dark)] tracking-[0.2em] uppercase">Log Timestamp</th>
-                  <th className="px-8 py-5 text-[10px] font-black text-[var(--zed-text-dark)] tracking-[0.2em] uppercase">Target Entity</th>
-                  <th className="px-8 py-5 text-[10px] font-black text-[var(--zed-text-dark)] tracking-[0.2em] uppercase whitespace-nowrap">Classification</th>
-                  <th className="px-8 py-5 text-[10px] font-black text-[var(--zed-text-dark)] tracking-[0.2em] uppercase">Detection Data</th>
-                  <th className="px-8 py-5 text-[10px] font-black text-[var(--zed-text-dark)] tracking-[0.2em] uppercase">Reference Job</th>
-                  <th className="px-8 py-5 text-[10px] font-black text-[var(--zed-text-dark)] tracking-[0.2em] uppercase text-center">Origin Address</th>
+                  <th className="px-8 py-5 text-[10px] font-black text-[var(--zed-text-dark)] tracking-[0.2em]">Log Timestamp</th>
+                  <th className="px-8 py-5 text-[10px] font-black text-[var(--zed-text-dark)] tracking-[0.2em]">Target Entity</th>
+                  <th className="px-8 py-5 text-[10px] font-black text-[var(--zed-text-dark)] tracking-[0.2em] whitespace-nowrap">Classification</th>
+                  <th className="px-8 py-5 text-[10px] font-black text-[var(--zed-text-dark)] tracking-[0.2em]">Detection Data</th>
+                  <th className="px-8 py-5 text-[10px] font-black text-[var(--zed-text-dark)] tracking-[0.2em]">Reference Job</th>
+                  <th className="px-8 py-5 text-[10px] font-black text-[var(--zed-text-dark)] tracking-[0.2em] text-center">Origin Address</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--zed-border-light)]/30">
@@ -141,10 +141,10 @@ const SecurityAuditLogs = () => {
                         <div className="flex items-center gap-3 text-[var(--zed-text-dark)]">
                           <Clock size={14} className="opacity-40" />
                           <div>
-                            <p className="text-xs font-black uppercase tracking-tight">
+                            <p className="text-xs font-black tracking-tight">
                               {log.createdAt ? new Date(log.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : '—'}
                             </p>
-                            <p className="text-[10px] font-bold text-[var(--zed-text-muted)] tracking-widest uppercase mt-1">
+                            <p className="text-[10px] font-bold text-[var(--zed-text-muted)] tracking-widest mt-1">
                               {log.createdAt ? new Date(log.createdAt).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' }) : ''}
                             </p>
                           </div>
@@ -156,29 +156,29 @@ const SecurityAuditLogs = () => {
                             <User size={18} className="text-[var(--zed-primary)]" />
                           </div>
                           <div className="min-w-0">
-                            <p className="text-sm font-black text-[var(--zed-text-dark)] uppercase tracking-tight truncate">{log.firstName} {log.lastName}</p>
+                            <p className="text-sm font-black text-[var(--zed-text-dark)] tracking-tight truncate">{log.firstName} {log.lastName}</p>
                             <p className="text-[10px] font-bold text-[var(--zed-text-muted)] tracking-wide truncate mt-1 lowercase">{log.email}</p>
                           </div>
                         </div>
                       </td>
                       <td className="px-8 py-6">
-                        <span className="inline-flex items-center px-3 py-1 rounded-[var(--radius-sm)] text-[9px] font-black bg-[var(--zed-error)]/10 text-[var(--zed-error)] border border-[var(--zed-error)]/20 tracking-widest uppercase">
+                        <span className="inline-flex items-center px-3 py-1 rounded-[var(--radius-sm)] text-[9px] font-black bg-[var(--zed-error)]/10 text-[var(--zed-error)] border border-[var(--zed-error)]/20 tracking-widest">
                           {getViolationLabel(log.violationType)}
                         </span>
                       </td>
                       <td className="px-8 py-6">
-                        <p className="text-xs font-medium text-[var(--zed-text-dark)] max-w-[200px] truncate uppercase tracking-tight" title={log.details || ''}>
+                        <p className="text-xs font-medium text-[var(--zed-text-dark)] max-w-[200px] truncate tracking-tight" title={log.details || ''}>
                           {log.details || '—'}
                         </p>
                       </td>
                       <td className="px-8 py-6">
-                        <p className="text-xs font-black text-[var(--zed-text-dark)] max-w-[150px] truncate uppercase tracking-widest">
+                        <p className="text-xs font-black text-[var(--zed-text-dark)] max-w-[150px] truncate tracking-widest">
                           {log.jobTitle || 'N/A'}
                         </p>
                       </td>
                       <td className="px-8 py-6">
                         <div className="flex justify-center">
-                          <span className="text-[10px] font-black text-[var(--zed-text-muted)] bg-[var(--zed-bg-surface)] px-3 py-1 rounded border border-[var(--zed-border-light)] uppercase tracking-tighter">{log.ipAddress || '0.0.0.0'}</span>
+                          <span className="text-[10px] font-black text-[var(--zed-text-muted)] bg-[var(--zed-bg-surface)] px-3 py-1 rounded border border-[var(--zed-border-light)] tracking-tighter">{log.ipAddress || '0.0.0.0'}</span>
                         </div>
                       </td>
                     </tr>
@@ -192,10 +192,10 @@ const SecurityAuditLogs = () => {
         {/* Footer */}
         {filteredLogs.length > 0 && (
           <div className="px-8 py-4 bg-[var(--zed-bg-surface)] border-t border-[var(--zed-border-light)] flex justify-between items-center relative">
-            <p className="text-[9px] font-black text-[var(--zed-text-muted)] uppercase tracking-widest">
+            <p className="text-[9px] font-black text-[var(--zed-text-muted)] tracking-widest">
               Report Analysis: {filteredLogs.length} of {logs.length} detected threats
             </p>
-            <p className="text-[9px] font-black text-[var(--zed-text-muted)] uppercase tracking-widest opacity-40">
+            <p className="text-[9px] font-black text-[var(--zed-text-muted)] tracking-widest opacity-40">
               System Audit Protocol · Last 100 entries
             </p>
           </div>

@@ -10,7 +10,7 @@ interface FormInputProps {
 export const FormInput: React.FC<FormInputProps> = ({ label, error, required, children }) => {
   return (
     <div>
-      <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">
+      <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">
         {label} {required && <span className="text-red-500">*</span>}
       </label>
       {children}

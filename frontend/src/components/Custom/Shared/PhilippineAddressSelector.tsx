@@ -148,59 +148,59 @@ export const PhilippineAddressSelector = <T extends FieldValues>({
     }
   }, [watch(`${prefix}CityCode` as Path<T>), prefix, setValue, zipField]);
 
-  // Helper to format names to Normal/Title Case
-  const formatName = (name: string) => {
-    if (!name) return '';
-    const upper = name.toUpperCase();
-    
-    // Special handling for common abbreviations that should stay uppercase
-    const specifics = ['NCR', 'CAR', 'BARMM', 'IV-A', 'IV-B', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII'];
-    
-    return upper.split(' ').map(word => {
-      if (!word) return '';
-      
-      // Clean word for comparison (removing surrounding parentheses)
-      const cleanWord = word.replace(/^\(|\)$/g, '');
-      
-      if (specifics.includes(cleanWord)) return word; // Keep the whole word (including parens) as is
-      
-      const lowerWord = word.toLowerCase();
-      if (lowerWord === 'of' || lowerWord === 'de' || lowerWord === 'del') return lowerWord;
-      
-      // Handle Title Case for normal words, potentially with leading paren
-      if (word.startsWith('(')) {
-        return '(' + word.charAt(1).toUpperCase() + word.slice(2).toLowerCase();
-      }
-      return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
-    }).join(' ');
-  };
+ // Helper to format names to Normal/Title Case
+ const formatName = (name: string) => {
+ if (!name) return '';
+ const upper = name.toUpperCase();
+ 
+ // Special handling for common abbreviations that should stay 
+ const specifics = ['NCR', 'CAR', 'BARMM', 'IV-A', 'IV-B', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII'];
+ 
+ return upper.split(' ').map(word => {
+ if (!word) return '';
+ 
+ // Clean word for comparison (removing surrounding parentheses)
+ const cleanWord = word.replace(/^\(|\)$/g, '');
+ 
+ if (specifics.includes(cleanWord)) return word; // Keep the whole word (including parens) as is
+ 
+ const lowerWord = word.toLowerCase();
+ if (lowerWord === 'of' || lowerWord === 'de' || lowerWord === 'del') return lowerWord;
+ 
+ // Handle Title Case for normal words, potentially with leading paren
+ if (word.startsWith('(')) {
+ return '(' + word.charAt(1).toUpperCase() + word.slice(2).toLowerCase();
+ }
+ return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+ }).join(' ');
+ };
 
-  const FieldError = ({ name }: { name: string }) => {
-      const error = errors[name];
-      if (!error) return null;
-      return <p className="text-red-500 text-[10px] font-bold mt-1 ml-1 animate-in fade-in slide-in-from-top-1">{error.message as string}</p>;
-  };
+ const FieldError = ({ name }: { name: string }) => {
+ const error = errors[name];
+ if (!error) return null;
+ return <p className="text-red-500 text-[10px] font-bold mt-1 ml-1 animate-in fade-in slide-in-from-top-1">{error.message as string}</p>;
+ };
 
-  const getErrorClass = (name: string) => {
-      return errors[name] ? "!border-red-500 ring-2 ring-red-100 bg-red-50/10" : "";
-  };
+ const getErrorClass = (name: string) => {
+ return errors[name] ? "!border-red-500 ring-2 ring-red-100 bg-red-50/10" : "";
+ };
 
-  return (
-    <div className="space-y-3">
-      {!isDataLoaded && (
-        <div className="bg-yellow-50 border-2 border-yellow-200 rounded-lg p-3 mb-3">
-          <p className="text-xs font-semibold text-yellow-800">
-            ⚠️ Loading address data... If this persists, please refresh the page.
-          </p>
-        </div>
-      )}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-3">
-        {/* Region */}
-        <div className="space-y-2 md:space-y-1">
-          <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">Region</label>
-          <Combobox 
-             options={regions.map((r: Region) => ({ value: r.reg_code, label: formatName(r.name) }))}
-             value={watch(`${prefix}RegionCode` as Path<T>) || ''}
+ return (
+ <div className="space-y-3">
+ {!isDataLoaded && (
+ <div className="bg-yellow-50 border-2 border-yellow-200 rounded-lg p-3 mb-3">
+ <p className="text-xs font-semibold text-yellow-800">
+ ⚠️ Loading address data... If this persists, please refresh the page.
+ </p>
+ </div>
+ )}
+ <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-3">
+ {/* Region */}
+ <div className="space-y-2 md:space-y-1">
+ <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">Region</label>
+ <Combobox 
+ options={regions.map((r: Region) => ({ value: r.reg_code, label: formatName(r.name) }))}
+ value={watch(`${prefix}RegionCode` as Path<T>) || ''}
              onChange={(val: string) => {
                  const region = regions.find(r => r.reg_code === val);
                  setValue(`${prefix}RegionCode` as Path<T>, val as PathValue<T, Path<T>>, { shouldValidate: true });
@@ -222,7 +222,7 @@ export const PhilippineAddressSelector = <T extends FieldValues>({
 
         {/* Province */}
         <div className="space-y-2 md:space-y-1">
-          <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">Province</label>
+          <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">Province</label>
           <Combobox
              options={provinces.map((p: Province) => ({ value: p.prov_code, label: formatName(p.name) }))}
              value={watch(`${prefix}ProvinceCode` as Path<T>) || ''}
@@ -248,7 +248,7 @@ export const PhilippineAddressSelector = <T extends FieldValues>({
 
         {/* City/Municipality */}
         <div className="space-y-2 md:space-y-1">
-          <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">City/Municipality <span className="text-red-500">*</span></label>
+          <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">City/Municipality <span className="text-red-500">*</span></label>
           <Combobox
              options={cities.map((c: CityMunicipality) => ({ value: c.mun_code, label: formatName(c.name) }))}
              value={watch(`${prefix}CityCode` as Path<T>) || ''}
@@ -272,7 +272,7 @@ export const PhilippineAddressSelector = <T extends FieldValues>({
 
         {/* Barangay */}
         <div className="space-y-2 md:space-y-1">
-          <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">Barangay <span className="text-red-500">*</span></label>
+          <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">Barangay <span className="text-red-500">*</span></label>
           <Combobox
              options={barangays.map((b: Barangay) => ({ value: b.name, label: formatName(b.name) }))}
              value={watch(`${prefix}Barangay` as Path<T>) || ''}
@@ -292,7 +292,7 @@ export const PhilippineAddressSelector = <T extends FieldValues>({
       {/* Atomic Address Details: House/Block/Lot and Subdivision */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-3">
         <div className="space-y-2 md:space-y-1">
-          <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">House/Block/Lot No.</label>
+          <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">House/Block/Lot No.</label>
           <input 
              {...register(`${prefix}HouseBlockLot` as Path<T>)} 
              className={`${inputClass} !pl-3 ${getErrorClass(`${prefix}HouseBlockLot`)} !pl-3`} 
@@ -301,7 +301,7 @@ export const PhilippineAddressSelector = <T extends FieldValues>({
           <FieldError name={`${prefix}HouseBlockLot`} />
         </div>
         <div className="space-y-2 md:space-y-1">
-          <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">Subdivision/Village</label>
+          <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">Subdivision/Village</label>
           <input 
              {...register(`${prefix}Subdivision` as Path<T>)} 
              className={`${inputClass} !pl-3 ${getErrorClass(`${prefix}Subdivision`)} !pl-3`} 
@@ -314,7 +314,7 @@ export const PhilippineAddressSelector = <T extends FieldValues>({
       {/* Street / Exact Address Box & Zip */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-3">
         <div className="space-y-2 md:space-y-1">
-          <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">Street</label>
+          <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">Street</label>
           <input 
              {...register(`${prefix}Street` as Path<T>)} 
              className={`${inputClass} !pl-3 ${getErrorClass(`${prefix}Street`)} !pl-3`} 
@@ -323,7 +323,7 @@ export const PhilippineAddressSelector = <T extends FieldValues>({
           <FieldError name={`${prefix}Street`} />
         </div>
         <div className="space-y-2 md:space-y-1">
-          <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">Zip Code</label>
+          <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">Zip Code</label>
           <input 
             {...register(zipField)} 
             className={`${inputClass} !pl-3 bg-gray-100/50 cursor-not-allowed`} 

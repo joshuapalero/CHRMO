@@ -64,7 +64,7 @@ const ProfileOverview: React.FC<ProfileOverviewProps> = ({ profile }) => {
       <div className="lg:col-span-2 space-y-6">
         <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
           <div className="bg-gray-100 px-6 py-3 border-b border-gray-200">
-            <h2 className="text-sm font-black text-gray-700 uppercase tracking-wider">
+            <h2 className="text-sm font-black text-gray-700 tracking-wider">
               Personal Information
             </h2>
           </div>
@@ -72,7 +72,7 @@ const ProfileOverview: React.FC<ProfileOverviewProps> = ({ profile }) => {
           <div className="p-0">
             <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-gray-100">
               <div className="p-4 flex items-center justify-between group hover:bg-[#F8F9FA]">
-                <span className="text-[10px] font-black text-gray-400 uppercase">Full Name</span>
+                <span className="text-[10px] font-black text-gray-400">Full Name</span>
                 <span className="text-sm font-bold text-gray-800 whitespace-nowrap">
                   {profile.lastName ? profile.lastName + ', ' : ''}
                   {profile.firstName} 
@@ -81,19 +81,19 @@ const ProfileOverview: React.FC<ProfileOverviewProps> = ({ profile }) => {
                 </span>
               </div>
               <div className="p-4 flex items-center justify-between group hover:bg-[#F8F9FA]">
-                <span className="text-[10px] font-black text-gray-400 uppercase">Email Address</span>
+                <span className="text-[10px] font-black text-gray-400">Email Address</span>
                 <span className="text-sm font-bold text-gray-800">{profile.email}</span>
               </div>
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-gray-100 border-t border-gray-100">
               <div className="p-4 flex items-center justify-between group hover:bg-[#F8F9FA]">
-                <span className="text-[10px] font-black text-gray-400 uppercase">Position Title</span>
+                <span className="text-[10px] font-black text-gray-400">Position Title</span>
                 <span className="text-sm font-bold text-gray-800">{profile.jobTitle || 'N/A'}</span>
               </div>
               <div className="p-4 flex items-center justify-between group hover:bg-[#F8F9FA]">
-                <span className="text-[10px] font-black text-gray-400 uppercase">Status</span>
-                <span className={`px-2 py-0.5 rounded text-[10px] font-black uppercase ${getStatusBadgeClass(profile.employmentStatus)}`}>
+                <span className="text-[10px] font-black text-gray-400">Status</span>
+                <span className={`px-2 py-0.5 rounded text-[10px] font-black ${getStatusBadgeClass(profile.employmentStatus)}`}>
                   {profile.employmentStatus}
                 </span>
               </div>
@@ -101,23 +101,23 @@ const ProfileOverview: React.FC<ProfileOverviewProps> = ({ profile }) => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-gray-100 border-t border-gray-100">
               <div className="p-4 flex items-center justify-between group hover:bg-[#F8F9FA]">
-                <span className="text-[10px] font-black text-gray-400 uppercase">Date Hired</span>
+                <span className="text-[10px] font-black text-gray-400">Date Hired</span>
                 <span className="text-sm font-bold text-gray-800">{profile.dateHired ? new Date(profile.dateHired).toLocaleDateString() : 'N/A'}</span>
               </div>
               <div className="p-4 flex items-center justify-between group hover:bg-[#F8F9FA]">
-                <span className="text-[10px] font-black text-gray-400 uppercase">Department</span>
+                <span className="text-[10px] font-black text-gray-400">Department</span>
                 <span className="text-sm font-bold text-gray-800">{profile.department || 'N/A'}</span>
               </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-gray-100 border-t border-gray-100">
               <div className="p-4 flex items-center justify-between group hover:bg-[#F8F9FA]">
-                <span className="text-[10px] font-black text-gray-400 uppercase">Current Duties</span>
-                <span className="text-sm font-bold text-blue-600 uppercase">{profile.duties || 'No Assigned Schedule'}</span>
+                <span className="text-[10px] font-black text-gray-400">Current Duties</span>
+                <span className="text-sm font-bold text-blue-600">{profile.duties || 'No Assigned Schedule'}</span>
               </div>
               <div className="p-4 flex items-center justify-between group hover:bg-[#F8F9FA]">
                 {/* Placeholder for future field */}
-                <span className="text-[10px] font-black text-gray-400 uppercase">Shift Type</span>
+                <span className="text-[10px] font-black text-gray-400">Shift Type</span>
                 <span className="text-sm font-bold text-gray-800">Standard</span>
               </div>
             </div>
@@ -127,31 +127,31 @@ const ProfileOverview: React.FC<ProfileOverviewProps> = ({ profile }) => {
         {/* Contact & Educational Details  */}
         <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
           <div className="bg-gray-100 px-6 py-3 border-b border-gray-200">
-            <h2 className="text-sm font-black text-gray-700 uppercase tracking-wider">
+            <h2 className="text-sm font-black text-gray-700 tracking-wider">
               Contact & Background Information
             </h2>
           </div>
           <div className="p-0">
             <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-gray-100">
               <div className="p-4 flex flex-col group hover:bg-[#F8F9FA]">
-                <span className="text-[10px] font-black text-gray-400 uppercase mb-1">Residential Address</span>
+                <span className="text-[10px] font-black text-gray-400 mb-1">Residential Address</span>
                 <span className="text-sm font-bold text-gray-800">{profile.residentialAddress || 'Not Set'}</span>
               </div>
               <div className="p-4 flex flex-col group hover:bg-[#F8F9FA]">
-                <span className="text-[10px] font-black text-gray-400 uppercase mb-1">Permanent Address</span>
+                <span className="text-[10px] font-black text-gray-400 mb-1">Permanent Address</span>
                 <span className="text-sm font-bold text-gray-800">{profile.permanentAddress || 'Not Set'}</span>
               </div>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-gray-100 border-t border-gray-100">
               <div className="p-4 flex items-center justify-between group hover:bg-[#F8F9FA]">
-                <span className="text-[10px] font-black text-gray-400 uppercase">Emergency Contact</span>
+                <span className="text-[10px] font-black text-gray-400">Emergency Contact</span>
                 <div className="text-right">
                     <span className="block text-sm font-bold text-gray-800">{profile.emergencyContact || 'N/A'}</span>
                     <span className="block text-xs font-semibold text-gray-500">{profile.emergencyContactNumber || ''}</span>
                 </div>
               </div>
               <div className="p-4 flex flex-col group hover:bg-[#F8F9FA]">
-                <span className="text-[10px] font-black text-gray-400 uppercase mb-1">Educational Background</span>
+                <span className="text-[10px] font-black text-gray-400 mb-1">Educational Background</span>
                 <span className="text-sm font-bold text-gray-800 line-clamp-2">{profile.educationalBackground || 'Not Set'}</span>
               </div>
             </div>
@@ -162,19 +162,19 @@ const ProfileOverview: React.FC<ProfileOverviewProps> = ({ profile }) => {
         <div className="grid grid-cols-1 gap-6">
             <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
                 <div className="bg-gray-100 px-6 py-3 border-b border-gray-200">
-                    <h2 className="text-sm font-black text-gray-700 uppercase tracking-wider">Gov't Identifiers</h2>
+                    <h2 className="text-sm font-black text-gray-700 tracking-wider">Gov't Identifiers</h2>
                 </div>
                 <div className="p-4 space-y-3">
                     <div className="flex justify-between items-center text-[10px]">
-                        <span className="font-black text-gray-400 uppercase">UMID</span>
+                        <span className="font-black text-gray-400">UMID</span>
                         <span className="font-bold text-gray-700">{profile.umidNumber || '---'}</span>
                     </div>
                     <div className="flex justify-between items-center text-[10px]">
-                        <span className="font-black text-gray-400 uppercase">TIN</span>
+                        <span className="font-black text-gray-400">TIN</span>
                         <span className="font-bold text-gray-700">{profile.tinNumber || '---'}</span>
                     </div>
                     <div className="flex justify-between items-center text-[10px]">
-                        <span className="font-black text-gray-400 uppercase">PhilSys</span>
+                        <span className="font-black text-gray-400">PhilSys</span>
                         <span className="font-bold text-gray-700">{profile.philsysId || '---'}</span>
                     </div>
                 </div>
@@ -184,7 +184,7 @@ const ProfileOverview: React.FC<ProfileOverviewProps> = ({ profile }) => {
         {/* Employment History */}
         <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
           <div className="bg-gray-100 px-6 py-3 border-b border-gray-200">
-            <h2 className="text-sm font-black text-gray-700 uppercase tracking-wider">
+            <h2 className="text-sm font-black text-gray-700 tracking-wider">
               Employment History
             </h2>
           </div>
@@ -194,7 +194,7 @@ const ProfileOverview: React.FC<ProfileOverviewProps> = ({ profile }) => {
               profile.history.map((job, index) => (
                 <div key={index} className="p-4 hover:bg-[#F8F9FA] transition-colors">
                   <div className="flex justify-between items-start mb-1">
-                    <h3 className="text-sm font-bold text-gray-800 uppercase">{job.jobTitle}</h3>
+                    <h3 className="text-sm font-bold text-gray-800">{job.jobTitle}</h3>
                     <span className="text-[10px] font-black text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">
                       {job.companyName}
                     </span>
@@ -206,7 +206,7 @@ const ProfileOverview: React.FC<ProfileOverviewProps> = ({ profile }) => {
                 </div>
               ))
             ) : (
-              <div className="p-6 text-center text-gray-400 text-xs font-bold uppercase tracking-widest">
+              <div className="p-6 text-center text-gray-400 text-xs font-bold tracking-widest">
                 No history records found
               </div>
             )}
@@ -218,7 +218,7 @@ const ProfileOverview: React.FC<ProfileOverviewProps> = ({ profile }) => {
       <div className="space-y-6">
         <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
           <div className="bg-gray-100 px-6 py-3 border-b border-gray-200">
-            <h2 className="text-sm font-black text-gray-700 uppercase tracking-wider">
+            <h2 className="text-sm font-black text-gray-700 tracking-wider">
               Emergency Contacts
             </h2>
           </div>
@@ -229,21 +229,21 @@ const ProfileOverview: React.FC<ProfileOverviewProps> = ({ profile }) => {
                 <div key={index} className="p-4 hover:bg-[#F8F9FA] transition-colors">
                   <div className="flex justify-between items-start mb-3">
                     <div>
-                      <h3 className="text-sm font-bold text-gray-800 uppercase">{contact.name}</h3>
-                      <p className="text-[10px] font-black text-emerald-700 uppercase">{contact.relationship}</p>
+                      <h3 className="text-sm font-bold text-gray-800">{contact.name}</h3>
+                      <p className="text-[10px] font-black text-emerald-700">{contact.relationship}</p>
                     </div>
                     {contact.isPrimary && (
-                      <span className="px-2 py-0.5 bg-gray-200 text-gray-700 text-[10px] rounded font-black uppercase shadow-sm">Primary</span>
+                      <span className="px-2 py-0.5 bg-gray-200 text-gray-700 text-[10px] rounded font-black shadow-sm">Primary</span>
                     )}
                   </div>
                   <div className="space-y-2">
                     <div className="flex justify-between items-center text-xs">
-                      <span className="font-black text-gray-400 uppercase text-[9px]">Contact</span>
+                      <span className="font-black text-gray-400 text-[9px]">Contact</span>
                       <span className="font-bold text-gray-700">{contact.phoneNumber}</span>
                     </div>
                     {contact.email && (
                       <div className="flex justify-between items-center text-xs">
-                        <span className="font-black text-gray-400 uppercase text-[9px]">Email</span>
+                        <span className="font-black text-gray-400 text-[9px]">Email</span>
                         <span className="font-bold text-gray-700">{contact.email}</span>
                       </div>
                     )}
@@ -251,7 +251,7 @@ const ProfileOverview: React.FC<ProfileOverviewProps> = ({ profile }) => {
                 </div>
               ))
             ) : (
-              <div className="p-6 text-center text-gray-400 text-xs font-bold uppercase tracking-widest">
+              <div className="p-6 text-center text-gray-400 text-xs font-bold tracking-widest">
                 No contacts listed
               </div>
             )}

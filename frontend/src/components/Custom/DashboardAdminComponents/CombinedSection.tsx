@@ -32,19 +32,15 @@ const TabButton = memo(({ tab, isActive, isLoading, onClick }: TabButtonProps) =
   const Icon = tab.icon;
   return (
     <button
+      type="button"
       onClick={onClick}
       disabled={isLoading}
-      className={`relative flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 outline-none focus:ring-2 focus:ring-blue-100 ${
-        isActive
-          ? 'bg-white text-gray-800 shadow-sm ring-1 ring-gray-100'
-          : 'text-gray-500 hover:text-gray-700 hover:bg-gray-50'
-      } ${isLoading ? 'cursor-not-allowed opacity-70' : 'cursor-pointer'}`}
+      className={`saas-tab ${isActive ? 'saas-tab-active' : ''} ${
+        isLoading ? 'cursor-not-allowed opacity-60' : 'cursor-pointer'
+      }`}
     >
-      <Icon className={`w-4 h-4 transition-colors ${isActive ? 'text-gray-800' : 'text-gray-400'}`} />
-      {tab.label}
-      {isActive && (
-        <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1/2 h-0.5 bg-gray-800 rounded-full mb-1.5 opacity-0" />
-      )}
+      <Icon className={`w-4 h-4 ${isActive ? 'text-emerald-700' : 'text-zinc-500'}`} />
+      <span>{tab.label}</span>
     </button>
   );
 });
@@ -53,10 +49,10 @@ TabButton.displayName = 'TabButton';
 
 // Memoized Loading Overlay
 const LoadingOverlay = memo(() => (
-  <div className="absolute inset-0 flex items-center justify-center bg-white/60 rounded-2xl z-20 transition-all duration-300">
-    <div className="flex flex-col items-center gap-3 bg-white p-6 rounded-2xl shadow-xl border border-gray-100">
-      <div className="animate-spin rounded-full h-8 w-8 border-3 border-gray-100 border-t-blue-600"></div>
-      <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Loading Data...</p>
+  <div className="absolute inset-0 flex items-center justify-center bg-white/75 rounded-sm z-20">
+    <div className="flex items-center gap-3 bg-white px-5 py-3.5 rounded-sm border border-zinc-200">
+      <div className="animate-spin rounded-full h-5 w-5 border-2 border-zinc-200 border-t-emerald-700" />
+      <p className="text-sm font-medium text-zinc-700">Loading data...</p>
     </div>
   </div>
 ));
@@ -162,19 +158,19 @@ export default function CombinedSection({ searchQuery = "" }: { searchQuery?: st
   ), [filteredAnnouncements, filteredEvents]);
 
   return (
-    <div className="bg-gray-50/50 rounded-3xl p-8 relative transition-all duration-500">
+    <div className="saas-card p-6 relative">
       {/* Header Section */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 mb-6 border-b border-zinc-200">
         <div>
-          <div className="flex items-center gap-2 text-xl text-gray-900 mb-2">
-            <LayoutDashboard className="w-5 h-5 text-gray-700 text-3xl font-bold" />
-            <span className="text-xl font-bold tracking-wider">Dashboard Overview</span>
+          <div className="flex items-center gap-2 text-zinc-950">
+            <LayoutDashboard className="w-5 h-5 text-emerald-700" strokeWidth={1.75} />
+            <h2 className="text-lg font-semibold tracking-tight">Dashboard overview</h2>
           </div>
-          <p className="text-gray-800 mt-2 font-medium">Real-time metrics and updates</p>
+          <p className="text-sm text-zinc-600 mt-0.5">Real-time metrics and updates</p>
         </div>
 
-        {/* Enhanced Tabs */}
-        <div className="bg-gray-200/50 p-1.5 rounded-2xl flex gap-2">
+        {/* Segmented SaaS Tabs */}
+        <div className="saas-tabs self-start md:self-auto">
           {tabs.map((tab) => (
             <TabButton
               key={tab.id}
@@ -188,11 +184,11 @@ export default function CombinedSection({ searchQuery = "" }: { searchQuery?: st
       </div>
 
       {/* Content Section */}
-      <div className="relative min-h-[400px]">
+      <div className="relative min-h-[360px]">
         {isLoading && <LoadingOverlay />}
         <div
-          className={`grid grid-cols-1 lg:grid-cols-2 gap-6 transition-all duration-500 ease-out ${
-            isLoading ? 'opacity-0 scale-[0.98] translate-y-4' : 'opacity-100 scale-100 translate-y-0'
+          className={`grid grid-cols-1 lg:grid-cols-2 gap-6 transition-opacity duration-200 ${
+            isLoading ? 'opacity-40' : 'opacity-100'
           }`}
         >
           {activeTab === 'charts' ? chartContent : announcementContent}

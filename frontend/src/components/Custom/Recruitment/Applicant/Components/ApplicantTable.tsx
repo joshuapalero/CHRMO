@@ -54,7 +54,7 @@ const ApplicantTable: React.FC<ApplicantTableProps> = ({
       <LoadingOverlay isVisible={isRefetching} message="Refreshing data..." />
       <div className="overflow-x-auto bg-gray-50 rounded-lg h-full">
         <table className="w-full min-w-[1000px]">
-          <thead className="bg-gray-200 shadow-md text-gray-700">
+          <thead className="bg-zinc-50 border-b border-zinc-200 text-gray-700">
             <tr>
               <th className="px-6 py-4 text-left text-sm font-bold tracking-wide">Applicant</th>
               <th className="px-6 py-4 text-left text-sm font-bold tracking-wide">Applied For</th>
@@ -66,7 +66,7 @@ const ApplicantTable: React.FC<ApplicantTableProps> = ({
           </thead>
           <tbody className="divide-y divide-slate-100">
             {filteredApplicants.map((app) => (
-              <tr key={app.id} className="hover:bg-[#F8F9FA] hover:shadow-xl transition-colors">
+              <tr key={app.id} className="hover:bg-[#F8F9FA] hover:bg-zinc-50 transition-colors">
                 <td className="px-6 py-4">
                   <div className="flex items-center gap-3">
                     <div className="bg-gray-100 p-2 rounded-full text-gray-500"><User size={18} /></div>

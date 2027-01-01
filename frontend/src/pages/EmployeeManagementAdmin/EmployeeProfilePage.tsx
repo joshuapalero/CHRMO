@@ -92,7 +92,7 @@ const EmployeeProfile: React.FC = () => {
           <div className="p-2 rounded-full group-hover:bg-white transition-all shadow-none group-hover:shadow-sm border border-transparent group-hover:border-[var(--zed-border-light)]">
             <ArrowLeft size={18} className="group-hover:-translate-x-0.5 transition-transform" />
           </div>
-          <span className="font-black text-xs tracking-widest uppercase">Return to directory</span>
+          <span className="font-black text-xs tracking-widest">Return to directory</span>
         </button>
       </div>
 

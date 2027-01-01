@@ -149,7 +149,7 @@ const CalendarGrid: React.FC<CalendarGridProps> = ({ currentDate, today, onDateC
         {DAYS_SHORT.map((d, i) => (
           <div 
             key={i} 
-            className="text-center py-2 text-sm font-bold text-gray-700 bg-gray-100 rounded-lg tracking-wide uppercase"
+            className="text-center py-2 text-sm font-bold text-gray-700 bg-gray-100 rounded-lg tracking-wide"
           >
             {d}
           </div>

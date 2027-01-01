@@ -163,7 +163,7 @@ const LiveSupportChat: React.FC = () => {
             {/* Conversations List */}
             <div className={`w-full md:w-80 lg:w-96 flex-shrink-0 border-r border-[var(--zed-border-light)] flex flex-col transition-all duration-300 ${selectedId ? 'hidden md:flex' : 'flex'}`}>
                 <div className="p-6 border-b border-[var(--zed-border-light)] bg-[var(--zed-bg-surface)]">
-                    <h3 className="font-black text-[var(--zed-text-dark)] mb-4 text-[10px] tracking-[0.2em] uppercase">
+                    <h3 className="font-black text-[var(--zed-text-dark)] mb-4 text-[10px] tracking-[0.2em]">
                         Communications List
                     </h3>
                     <div className="relative">
@@ -173,7 +173,7 @@ const LiveSupportChat: React.FC = () => {
                             placeholder="Search protocol or entity..."
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
-                            className="w-full pl-11 pr-4 py-3 bg-white border border-[var(--zed-border-light)] rounded-[var(--radius-md)] text-xs font-bold uppercase tracking-tight focus:outline-none focus:ring-4 focus:ring-[var(--zed-primary)]/10 focus:border-[var(--zed-primary)] transition-all placeholder:text-[var(--zed-text-muted)]/40"
+                            className="w-full pl-11 pr-4 py-3 bg-white border border-[var(--zed-border-light)] rounded-[var(--radius-md)] text-xs font-bold tracking-tight focus:outline-none focus:ring-4 focus:ring-[var(--zed-primary)]/10 focus:border-[var(--zed-primary)] transition-all placeholder:text-[var(--zed-text-muted)]/40"
                         />
                     </div>
                 </div>
@@ -182,11 +182,11 @@ const LiveSupportChat: React.FC = () => {
                     {loadingConv ? (
                         <div className="flex flex-col items-center justify-center p-12 space-y-4">
                             <Loader2 className="animate-spin text-[var(--zed-primary)]" size={24} />
-                            <p className="text-[10px] font-black text-[var(--zed-text-muted)] uppercase tracking-widest">Fetching data nodes...</p>
+                            <p className="text-[10px] font-black text-[var(--zed-text-muted)] tracking-widest">Fetching data nodes...</p>
                         </div>
                     ) : filteredConversations.length === 0 ? (
                         <div className="p-12 text-center">
-                            <p className="text-[10px] font-black text-[var(--zed-text-muted)] uppercase tracking-widest opacity-40">No active data streams</p>
+                            <p className="text-[10px] font-black text-[var(--zed-text-muted)] tracking-widest opacity-40">No active data streams</p>
                         </div>
                     ) : (
                         <div className="divide-y divide-[var(--zed-border-light)]/30">
@@ -198,8 +198,8 @@ const LiveSupportChat: React.FC = () => {
                                 >
                                     <div className="flex-1 min-w-0">
                                         <div className="flex justify-between items-center mb-1">
-                                            <h4 className="text-sm font-black text-[var(--zed-text-dark)] truncate uppercase tracking-tight">{conv.applicantName || 'Anonymous Node'}</h4>
-                                            <span className="text-[9px] font-black text-[var(--zed-text-muted)] shrink-0 opacity-40 uppercase">{new Date(conv.updatedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+                                            <h4 className="text-sm font-black text-[var(--zed-text-dark)] truncate tracking-tight">{conv.applicantName || 'Anonymous Node'}</h4>
+                                            <span className="text-[9px] font-black text-[var(--zed-text-muted)] shrink-0 opacity-40">{new Date(conv.updatedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                                         </div>
                                         <div className="flex items-center justify-between gap-3">
                                             <p className={`text-[11px] truncate flex-1 ${conv.unreadCount && conv.unreadCount > 0 ? 'text-[var(--zed-text-dark)] font-bold' : 'text-[var(--zed-text-muted)]'}`}>
@@ -230,8 +230,8 @@ const LiveSupportChat: React.FC = () => {
                                     <ChevronLeft size={20} />
                                 </button>
                                 <div className="min-w-0">
-                                    <h4 className="text-sm font-black text-[var(--zed-text-dark)] leading-tight truncate uppercase tracking-tight">{selectedConv.applicantName || 'Anonymous Entity'}</h4>
-                                    <p className="text-[10px] font-bold text-[var(--zed-text-muted)] truncate flex items-center gap-2 mt-1 uppercase tracking-widest">
+                                    <h4 className="text-sm font-black text-[var(--zed-text-dark)] leading-tight truncate tracking-tight">{selectedConv.applicantName || 'Anonymous Entity'}</h4>
+                                    <p className="text-[10px] font-bold text-[var(--zed-text-muted)] truncate flex items-center gap-2 mt-1 tracking-widest">
                                         <span className="w-1.5 h-1.5 bg-[var(--zed-success)] rounded-full animate-pulse"></span>
                                         {selectedConv.applicantEmail}
                                     </p>
@@ -240,7 +240,7 @@ const LiveSupportChat: React.FC = () => {
                             <div className="flex items-center gap-3">
                                 <button
                                     onClick={() => closeMutation.mutate(selectedId)}
-                                    className="px-4 py-2 text-[10px] font-black text-[var(--zed-text-dark)] bg-white border border-[var(--zed-border-light)] rounded-[var(--radius-sm)] hover:bg-[var(--zed-bg-surface)] transition-all flex items-center gap-2 uppercase tracking-widest shadow-sm active:scale-95"
+                                    className="px-4 py-2 text-[10px] font-black text-[var(--zed-text-dark)] bg-white border border-[var(--zed-border-light)] rounded-[var(--radius-sm)] hover:bg-[var(--zed-bg-surface)] transition-all flex items-center gap-2 tracking-widest shadow-sm active:scale-95"
                                 >
                                     <CheckCircle2 size={14} className="text-[var(--zed-success)]" />
                                     <span className="hidden sm:inline">Resolve</span>
@@ -316,11 +316,11 @@ const LiveSupportChat: React.FC = () => {
                                                                 autoFocus
                                                             />
                                                             <div className="flex justify-end gap-3">
-                                                                <button onClick={() => setEditingId(null)} className="text-[10px] font-black uppercase text-white/60 hover:text-white transition-colors">Cancel</button>
+                                                                <button onClick={() => setEditingId(null)} className="text-[10px] font-black text-white/60 hover:text-white transition-colors">Cancel</button>
                                                                 <button 
                                                                     onClick={() => handleSaveEdit(msg.id)} 
                                                                     disabled={editMutation.isPending}
-                                                                    className="px-4 py-1.5 bg-white text-[var(--zed-primary)] text-[10px] font-black uppercase tracking-widest rounded-[var(--radius-sm)] hover:bg-white/90 disabled:opacity-50 transition-all shadow-md"
+                                                                    className="px-4 py-1.5 bg-white text-[var(--zed-primary)] text-[10px] font-black tracking-widest rounded-[var(--radius-sm)] hover:bg-white/90 disabled:opacity-50 transition-all shadow-md"
                                                                 >
                                                                     {editMutation.isPending ? 'Syncing...' : 'Update'}
                                                                 </button>
@@ -328,22 +328,22 @@ const LiveSupportChat: React.FC = () => {
                                                         </div>
                                                     ) : deletingId === msg.id ? (
                                                         <div className="flex flex-col gap-3 min-w-[220px] text-center p-1">
-                                                            <p className="text-[10px] font-black text-[var(--zed-text-muted)] uppercase tracking-widest mb-2">Security Override</p>
+                                                            <p className="text-[10px] font-black text-[var(--zed-text-muted)] tracking-widest mb-2">Security Override</p>
                                                             <button 
                                                                 onClick={() => deleteMutation.mutate({ msgId: msg.id, type: 'everyone' })}
-                                                                className="w-full py-2.5 bg-[var(--zed-error)] text-white text-[10px] font-black uppercase tracking-widest rounded-[var(--radius-sm)] hover:brightness-110 transition-all shadow-md"
+                                                                className="w-full py-2.5 bg-[var(--zed-error)] text-white text-[10px] font-black tracking-widest rounded-[var(--radius-sm)] hover:brightness-110 transition-all shadow-md"
                                                             >
                                                                 Purge Globally
                                                             </button>
                                                             <button 
                                                                 onClick={() => deleteMutation.mutate({ msgId: msg.id, type: 'me' })}
-                                                                className="w-full py-2.5 bg-[var(--zed-bg-surface)] text-[var(--zed-text-dark)] text-[10px] font-black uppercase tracking-widest rounded-[var(--radius-sm)] border border-[var(--zed-border-light)] hover:bg-white transition-all"
+                                                                className="w-full py-2.5 bg-[var(--zed-bg-surface)] text-[var(--zed-text-dark)] text-[10px] font-black tracking-widest rounded-[var(--radius-sm)] border border-[var(--zed-border-light)] hover:bg-white transition-all"
                                                             >
                                                                 Remove Locally
                                                             </button>
                                                             <button 
                                                                 onClick={() => setDeletingId(null)} 
-                                                                className="w-full py-2 text-[10px] font-black text-[var(--zed-text-muted)] uppercase tracking-widest hover:text-[var(--zed-text-dark)] transition-colors"
+                                                                className="w-full py-2 text-[10px] font-black text-[var(--zed-text-muted)] tracking-widest hover:text-[var(--zed-text-dark)] transition-colors"
                                                             >
                                                                 Abort
                                                             </button>
@@ -356,9 +356,9 @@ const LiveSupportChat: React.FC = () => {
 
                                             <div className={`flex items-center gap-3 mt-2 ${isMe ? 'flex-row-reverse' : 'flex-row'}`}>
                                                 {msg.isEdited && !msg.isDeletedForEveryone && (
-                                                    <span className="text-[9px] font-black text-[var(--zed-text-muted)] uppercase opacity-40">Modified</span>
+                                                    <span className="text-[9px] font-black text-[var(--zed-text-muted)] opacity-40">Modified</span>
                                                 )}
-                                                <span className="text-[9px] font-black text-[var(--zed-text-muted)] uppercase opacity-40 tracking-tighter">
+                                                <span className="text-[9px] font-black text-[var(--zed-text-muted)] opacity-40 tracking-tighter">
                                                     {new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                                                 </span>
                                             </div>
@@ -377,7 +377,7 @@ const LiveSupportChat: React.FC = () => {
                                     onChange={(e) => setInput(e.target.value)}
                                     disabled={sendMutation.isPending}
                                     placeholder="Enter communication protocol..."
-                                    className="w-full pl-6 pr-16 py-4 bg-[var(--zed-bg-surface)] border border-[var(--zed-border-light)] rounded-[var(--radius-lg)] outline-none focus:bg-white focus:ring-4 focus:ring-[var(--zed-primary)]/10 focus:border-[var(--zed-primary)] transition-all text-sm font-bold uppercase tracking-tight placeholder:text-[var(--zed-text-muted)]/40 shadow-inner"
+                                    className="w-full pl-6 pr-16 py-4 bg-[var(--zed-bg-surface)] border border-[var(--zed-border-light)] rounded-[var(--radius-lg)] outline-none focus:bg-white focus:ring-4 focus:ring-[var(--zed-primary)]/10 focus:border-[var(--zed-primary)] transition-all text-sm font-bold tracking-tight placeholder:text-[var(--zed-text-muted)]/40 shadow-inner"
                                 />
                                 <button
                                     type="submit"
@@ -392,7 +392,7 @@ const LiveSupportChat: React.FC = () => {
                                 </button>
                             </form>
                             <div className="flex justify-center gap-4 mt-3">
-                                <p className="text-[9px] font-black text-[var(--zed-text-muted)] uppercase tracking-[0.2em] opacity-30">
+                                <p className="text-[9px] font-black text-[var(--zed-text-muted)] tracking-[0.2em] opacity-30">
                                     AES-256 Encrypted Stream
                                 </p>
                             </div>
@@ -407,8 +407,8 @@ const LiveSupportChat: React.FC = () => {
                             <div className="w-24 h-24 bg-[var(--zed-bg-surface)] rounded-[var(--radius-lg)] border border-[var(--zed-border-light)] flex items-center justify-center mx-auto mb-8 shadow-sm">
                                 <MoreVertical size={40} className="text-[var(--zed-primary)] opacity-20" />
                             </div>
-                            <h4 className="text-2xl font-black text-[var(--zed-text-dark)] uppercase tracking-tight mb-4">Communication Hub</h4>
-                            <p className="text-sm font-medium text-[var(--zed-text-muted)] leading-relaxed uppercase tracking-wider">
+                            <h4 className="text-2xl font-black text-[var(--zed-text-dark)] tracking-tight mb-4">Communication Hub</h4>
+                            <p className="text-sm font-medium text-[var(--zed-text-muted)] leading-relaxed tracking-wider">
                                 Initialize a candidate data stream to provide tactical support and manage the synchronization of their recruitment lifecycle in real-time.
                             </p>
                         </div>

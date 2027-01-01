@@ -75,7 +75,7 @@ const EditCreditModal = ({ isOpen, onClose, onSubmit, credit, isSubmitting }: Ed
         {/* Body */}
         <form onSubmit={handleSubmit(handleFormSubmit)} className="p-6 space-y-4">
           <div className="bg-teal-50/50 p-3 rounded-xl border border-teal-100 mb-2">
-            <p className="text-xs text-teal-700 font-medium uppercase tracking-wider mb-1">Employee</p>
+            <p className="text-xs text-teal-700 font-medium tracking-wider mb-1">Employee</p>
             <p className="text-sm text-gray-800 font-semibold">
               {credit?.firstName} {credit?.lastName} ({credit?.employeeId})
             </p>

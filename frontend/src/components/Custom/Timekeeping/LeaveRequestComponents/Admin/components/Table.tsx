@@ -33,7 +33,7 @@ const Table: React.FC<TableProps> = ({ data, onOpenApprove, onOpenReject }) => {
     <div className="flex-1 overflow-hidden rounded-xl bg-[#F8F9FA] p-1">
       <div className="overflow-x-auto bg-[#F8F9FA] rounded-lg">
         <table className="w-full min-w-[1400px]">
-          <thead className="bg-gray-200 shadow-md text-gray-700">
+          <thead className="bg-zinc-50 border-b border-zinc-200 text-gray-700">
             <tr>
               {['Status', 'Department', 'Employee ID', 'Employee Name', 'Leave Type', 'From Date', 'To Date', 'Credits', 'Actions'].map((header) => (
                 <th key={header} className="px-6 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap">
@@ -45,7 +45,7 @@ const Table: React.FC<TableProps> = ({ data, onOpenApprove, onOpenReject }) => {
           <tbody className="divide-y divide-slate-100">
             {data.length ? (
               data.map((item) => (
-                <tr key={item.id} className="hover:bg-[#F8F9FA] hover:shadow-xl transition-colors">
+                <tr key={item.id} className="hover:bg-[#F8F9FA] hover:bg-zinc-50 transition-colors">
                   <td className="px-6 py-4">
                     <span
                       className={`${getStatusBadge(item.status)} px-3 py-1 text-sm font-medium inline-block`}

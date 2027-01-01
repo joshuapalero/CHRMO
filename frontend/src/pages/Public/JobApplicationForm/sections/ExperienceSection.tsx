@@ -220,13 +220,13 @@ const ExperienceSection: React.FC<ExperienceSectionProps> = ({
               </svg>
             </div>
             <div>
-              <h4 className="text-sm font-black text-slate-800 uppercase tracking-wider">Total Relevant Experience</h4>
+              <h4 className="text-sm font-black text-slate-800 tracking-wider">Total Relevant Experience</h4>
               <p className="text-[10px] text-slate-500 font-bold">SUMMARY OF YOUR PROFESSIONAL HISTORY</p>
             </div>
           </div>
 
           <div className="max-w-xs">
-            <label className="block text-[11px] font-black text-slate-600 uppercase tracking-widest mb-2 ml-1">
+            <label className="block text-[11px] font-black text-slate-600 tracking-widest mb-2 ml-1">
               Total Years of Experience <span className="text-red-500">*</span>
             </label>
             <div className="relative">
@@ -238,7 +238,7 @@ const ExperienceSection: React.FC<ExperienceSectionProps> = ({
                 className={`w-full border-2 ${errors.totalExperienceYears ? "border-red-400 ring-4 ring-red-50 bg-red-50/10" : "border-slate-300 focus:ring-4 focus:ring-slate-100 focus:border-slate-500"} rounded-xl px-4 py-3 text-sm font-bold transition-all outline-none bg-white text-slate-900 placeholder:text-gray-400 shadow-sm`}
                 placeholder="e.g. 4.5"
               />
-              <div className="absolute right-4 top-1/2 -translate-y-1/2 text-[10px] font-black text-slate-400 uppercase tracking-widest pointer-events-none">
+              <div className="absolute right-4 top-1/2 -translate-y-1/2 text-[10px] font-black text-slate-400 tracking-widest pointer-events-none">
                 YEARS
               </div>
             </div>

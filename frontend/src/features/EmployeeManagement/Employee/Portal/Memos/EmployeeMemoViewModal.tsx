@@ -45,10 +45,10 @@ const EmployeeMemoViewModal: React.FC<EmployeeMemoViewModalProps> = memo(({ isOp
         
         <div className="p-6 space-y-4 max-h-[70vh] overflow-y-auto">
           <div className="flex items-center justify-between">
-            <span className={`px-3 py-1 rounded-full text-xs font-bold uppercase ${getEmployeeStatusBadge(memo)}`}>
+            <span className={`px-3 py-1 rounded-full text-xs font-bold ${getEmployeeStatusBadge(memo)}`}>
               {getEmployeeStatusText(memo)}
             </span>
-            <span className={`px-3 py-1 rounded text-xs font-bold uppercase ${getPriorityBadge(memo.priority)}`}>
+            <span className={`px-3 py-1 rounded text-xs font-bold ${getPriorityBadge(memo.priority)}`}>
               {memo.priority}
             </span>
           </div>
@@ -57,31 +57,31 @@ const EmployeeMemoViewModal: React.FC<EmployeeMemoViewModalProps> = memo(({ isOp
           <div className="bg-gray-50 rounded-xl p-4 space-y-3 border border-gray-100">
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block mb-0.5">Memo #</label>
+                <label className="text-[10px] font-bold text-gray-500 tracking-wider block mb-0.5">Memo #</label>
                 <p className="text-sm font-bold text-gray-900">{memo.memoNumber}</p>
               </div>
               <div>
-                <label className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block mb-0.5">Type</label>
+                <label className="text-[10px] font-bold text-gray-500 tracking-wider block mb-0.5">Type</label>
                 <p className="text-sm font-bold text-gray-900">{memo.memoType}</p>
               </div>
               <div>
-                <label className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block mb-0.5">From</label>
+                <label className="text-[10px] font-bold text-gray-500 tracking-wider block mb-0.5">From</label>
                 <p className="text-sm font-medium text-gray-900">{memo.authorName || 'HR Admin'}</p>
               </div>
               <div>
-                <label className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block mb-0.5">Date</label>
+                <label className="text-[10px] font-bold text-gray-500 tracking-wider block mb-0.5">Date</label>
                 <p className="text-sm font-medium text-gray-900">{formatDate(memo.createdAt)}</p>
               </div>
             </div>
             <div className="pt-2 border-t border-gray-200">
-              <label className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block mb-0.5">Subject</label>
+              <label className="text-[10px] font-bold text-gray-500 tracking-wider block mb-0.5">Subject</label>
               <p className="text-sm font-bold text-gray-900">{memo.subject}</p>
             </div>
           </div>
 
           {/* Content Section - Outside Card */}
           <div>
-            <label className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block mb-1">Content</label>
+            <label className="text-[10px] font-bold text-gray-500 tracking-wider block mb-1">Content</label>
             <div className="text-sm text-gray-700 bg-white p-4 rounded-xl border border-gray-200 whitespace-pre-wrap break-all shadow-sm max-h-[200px] overflow-y-auto">
               {memo.content}
             </div>

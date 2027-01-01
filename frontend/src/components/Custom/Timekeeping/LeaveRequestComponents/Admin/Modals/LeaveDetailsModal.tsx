@@ -40,7 +40,7 @@ const LeaveDetailsModal: React.FC<LeaveDetailsModalProps> = ({ isOpen, onClose, 
             </div>
             <div>
               <h2 className="text-xl font-black text-slate-900 leading-tight">Leave Application Details</h2>
-              <p className="text-sm text-indigo-600 font-bold tracking-tight uppercase">Request ID: #{leave.id.toString().padStart(5, '0')}</p>
+              <p className="text-sm text-indigo-600 font-bold tracking-tight">Request ID: #{leave.id.toString().padStart(5, '0')}</p>
             </div>
           </div>
           <button 
@@ -56,24 +56,24 @@ const LeaveDetailsModal: React.FC<LeaveDetailsModalProps> = ({ isOpen, onClose, 
           {/* Status & Type */}
           <div className="grid grid-cols-2 gap-4">
             <div className="p-6 bg-slate-50 rounded-3xl border border-slate-100">
-              <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Leave Type</p>
+              <p className="text-[10px] font-black text-slate-400 tracking-widest mb-2">Leave Type</p>
               <div className="flex items-center gap-2">
                 <FileText size={18} className="text-indigo-600" />
                 <span className="font-black text-slate-900">{leave.leaveType}</span>
               </div>
             </div>
             <div className={`p-6 rounded-3xl border ${getStatusColor(leave.status)}`}>
-              <p className="text-[10px] font-black opacity-60 uppercase tracking-widest mb-2">Current Status</p>
+              <p className="text-[10px] font-black opacity-60 tracking-widest mb-2">Current Status</p>
               <div className="flex items-center gap-2">
                 {getStatusIcon(leave.status)}
-                <span className="font-black uppercase text-xs tracking-wider">{leave.status}</span>
+                <span className="font-black text-xs tracking-wider">{leave.status}</span>
               </div>
             </div>
           </div>
 
           {/* Employee Info */}
           <div className="space-y-4">
-            <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-2">
+            <h3 className="text-xs font-black text-slate-400 tracking-widest flex items-center gap-2">
               <User size={14} /> Applicant Information
             </h3>
             <div className="bg-white border border-slate-100 rounded-3xl p-6 shadow-sm">
@@ -92,7 +92,7 @@ const LeaveDetailsModal: React.FC<LeaveDetailsModalProps> = ({ isOpen, onClose, 
 
           {/* Date Info */}
           <div className="space-y-4">
-            <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-2">
+            <h3 className="text-xs font-black text-slate-400 tracking-widest flex items-center gap-2">
               <Calendar size={14} /> Schedule Details
             </h3>
             <div className="bg-white border border-slate-100 rounded-3xl p-6 shadow-sm">
@@ -115,7 +115,7 @@ const LeaveDetailsModal: React.FC<LeaveDetailsModalProps> = ({ isOpen, onClose, 
 
           {/* Reason */}
           <div className="space-y-4">
-            <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-2">
+            <h3 className="text-xs font-black text-slate-400 tracking-widest flex items-center gap-2">
               <FileText size={14} /> Reason for Leave
             </h3>
             <div className="bg-slate-50 border border-slate-100 rounded-3xl p-6 italic text-slate-600 text-sm leading-relaxed">

@@ -181,13 +181,13 @@ const InterviewPanel: React.FC<InterviewPanelProps> = ({
                 <Video size={24} className="text-white" />
               </div>
               <div>
-                <h2 className="font-black text-lg text-[var(--zed-text-dark)] tracking-tight uppercase leading-none">Interview</h2>
+                <h2 className="font-black text-lg text-[var(--zed-text-dark)] tracking-tight leading-none">Interview</h2>
                 <div className="flex items-center gap-2 mt-1">
                   <span className="relative flex h-2.5 w-2.5">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--zed-success)] opacity-75"></span>
                     <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[var(--zed-success)]"></span>
                   </span>
-                  <p className="text-[10px] font-black text-[var(--zed-text-muted)] tracking-[0.2em] uppercase">Workspace</p>
+                  <p className="text-[10px] font-black text-[var(--zed-text-muted)] tracking-[0.2em]">Workspace</p>
                 </div>
               </div>
             </div>
@@ -208,15 +208,15 @@ const InterviewPanel: React.FC<InterviewPanelProps> = ({
                    <User size={32} className="text-[var(--zed-primary)]" />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="text-xl font-black text-[var(--zed-text-dark)] tracking-tight truncate uppercase leading-none">{applicantName}</h3>
-                  <p className="text-xs font-bold text-[var(--zed-text-muted)] truncate mt-2 tracking-wide uppercase">{applicantEmail}</p>
+                  <h3 className="text-xl font-black text-[var(--zed-text-dark)] tracking-tight truncate leading-none">{applicantName}</h3>
+                  <p className="text-xs font-bold text-[var(--zed-text-muted)] truncate mt-2 tracking-wide">{applicantEmail}</p>
                 </div>
               </div>
               <div className="flex flex-wrap gap-2">
-                <span className="px-3 py-1 rounded-[var(--radius-sm)] bg-[var(--zed-bg-surface)] text-[10px] font-black text-[var(--zed-text-dark)] border border-[var(--zed-border-light)] tracking-widest uppercase">
+                <span className="px-3 py-1 rounded-[var(--radius-sm)] bg-[var(--zed-bg-surface)] text-[10px] font-black text-[var(--zed-text-dark)] border border-[var(--zed-border-light)] tracking-widest">
                   {jobTitle || 'Role'}
                 </span>
-                <span className="px-3 py-1 rounded-[var(--radius-sm)] bg-[var(--zed-primary)]/10 text-[10px] font-black text-[var(--zed-primary)] border border-[var(--zed-primary)]/20 tracking-widest uppercase">
+                <span className="px-3 py-1 rounded-[var(--radius-sm)] bg-[var(--zed-primary)]/10 text-[10px] font-black text-[var(--zed-primary)] border border-[var(--zed-primary)]/20 tracking-widest">
                   {interviewPlatform}
                 </span>
               </div>
@@ -224,14 +224,14 @@ const InterviewPanel: React.FC<InterviewPanelProps> = ({
 
             {/* ACTION CENTER */}
             <div className="space-y-5">
-              <h4 className="text-[10px] font-black text-[var(--zed-text-muted)] tracking-[0.2em] flex items-center gap-2 uppercase">
+              <h4 className="text-[10px] font-black text-[var(--zed-text-muted)] tracking-[0.2em] flex items-center gap-2">
                 <Monitor size={12} /> System Controls
               </h4>
               
               {!isCallActive ? (
                 <button
                   onClick={startVideoCall}
-                  className="w-full h-16 bg-[var(--zed-primary)] hover:bg-[var(--zed-primary-hover)] text-white rounded-[var(--radius-lg)] font-black text-sm uppercase tracking-widest flex items-center justify-center gap-4 transition-all zed-shadow-lg active:scale-95"
+                  className="w-full h-16 bg-[var(--zed-primary)] hover:bg-[var(--zed-primary-hover)] text-white rounded-[var(--radius-lg)] font-black text-sm tracking-widest flex items-center justify-center gap-4 transition-all zed-shadow-lg active:scale-95"
                 >
                   <Video size={24} />
                   <span>Join Session</span>
@@ -243,12 +243,12 @@ const InterviewPanel: React.FC<InterviewPanelProps> = ({
                       <Wifi size={20} />
                     </div>
                     <div>
-                      <h3 className="font-black text-xs uppercase tracking-[0.1em]">Stream Active</h3>
+                      <h3 className="font-black text-xs tracking-[0.1em]">Stream Active</h3>
                     </div>
                   </div>
                   <button
                     onClick={openInNewWindow}
-                    className="w-full py-4 bg-[var(--zed-bg-light)] hover:bg-[var(--zed-bg-surface)] text-[var(--zed-text-dark)] rounded-[var(--radius-lg)] font-black text-[10px] tracking-widest uppercase flex items-center justify-center gap-3 border border-white/10 transition-all active:scale-95"
+                    className="w-full py-4 bg-[var(--zed-bg-light)] hover:bg-[var(--zed-bg-surface)] text-[var(--zed-text-dark)] rounded-[var(--radius-lg)] font-black text-[10px] tracking-widest flex items-center justify-center gap-3 border border-white/10 transition-all active:scale-95"
                   >
                     <ExternalLink size={16} />
                     External Fallback
@@ -259,22 +259,22 @@ const InterviewPanel: React.FC<InterviewPanelProps> = ({
 
             {/* DOCUMENT VIEWER TOGGLE */}
             <div className="space-y-4">
-               <h4 className="text-[10px] font-black text-[var(--zed-text-muted)] tracking-[0.2em] uppercase">Intelligence</h4>
+               <h4 className="text-[10px] font-black text-[var(--zed-text-muted)] tracking-[0.2em]">Intelligence</h4>
                <button
                  onClick={() => setShowResume(!showResume)}
                  className={`w-full flex items-center gap-4 p-4 rounded-[var(--radius-lg)] border transition-all active:scale-95 ${showResume ? 'bg-[var(--zed-primary)]/10 border-[var(--zed-primary)]/50 text-[var(--zed-primary)] shadow-md shadow-[var(--zed-primary)]/5' : 'bg-white border-[var(--zed-border-light)] hover:bg-[var(--zed-bg-surface)] text-[var(--zed-text-muted)]'}`}
                >
                  <FileText size={24} />
                  <div className="flex-1 text-left">
-                   <div className="font-black text-xs uppercase tracking-widest">Resume Viewer</div>
-                   <div className="text-[10px] font-bold opacity-60 uppercase mt-0.5">Toggle Preview</div>
+                   <div className="font-black text-xs tracking-widest">Resume Viewer</div>
+                   <div className="text-[10px] font-bold opacity-60 mt-0.5">Toggle Preview</div>
                  </div>
                </button>
             </div>
 
             {/* MEETING DETAILS */}
             <div className="space-y-4">
-               <h4 className="text-[10px] font-black text-[var(--zed-text-muted)] tracking-[0.2em] uppercase">Credentials</h4>
+               <h4 className="text-[10px] font-black text-[var(--zed-text-muted)] tracking-[0.2em]">Credentials</h4>
                <div className="relative group">
                  <input 
                     type="text" 
@@ -284,7 +284,7 @@ const InterviewPanel: React.FC<InterviewPanelProps> = ({
                  />
                  <button 
                     onClick={copyLink}
-                    className="absolute inset-y-2 right-2 px-3 bg-white hover:bg-[var(--zed-bg-surface)] rounded-[var(--radius-sm)] border border-[var(--zed-border-light)] text-[9px] font-black text-[var(--zed-text-dark)] tracking-widest uppercase transition-all shadow-sm"
+                    className="absolute inset-y-2 right-2 px-3 bg-white hover:bg-[var(--zed-bg-surface)] rounded-[var(--radius-sm)] border border-[var(--zed-border-light)] text-[9px] font-black text-[var(--zed-text-dark)] tracking-widest transition-all shadow-sm"
                  >
                     {copied ? 'Copied' : 'Copy'}
                  </button>
@@ -296,7 +296,7 @@ const InterviewPanel: React.FC<InterviewPanelProps> = ({
           <div className="p-6 bg-[var(--zed-bg-light)] border-t border-[var(--zed-border-light)]">
             <button
               onClick={endInterview}
-              className="w-full py-5 bg-[var(--zed-error)]/10 hover:bg-[var(--zed-error)]/20 text-[var(--zed-error)] border border-[var(--zed-error)]/20 rounded-[var(--radius-lg)] font-black text-xs tracking-widest uppercase flex items-center justify-center gap-3 transition-all zed-shadow-lg active:scale-95"
+              className="w-full py-5 bg-[var(--zed-error)]/10 hover:bg-[var(--zed-error)]/20 text-[var(--zed-error)] border border-[var(--zed-error)]/20 rounded-[var(--radius-lg)] font-black text-xs tracking-widest flex items-center justify-center gap-3 transition-all zed-shadow-lg active:scale-95"
             >
               <PhoneOff size={18} />
               Terminate Session
@@ -337,12 +337,12 @@ const InterviewPanel: React.FC<InterviewPanelProps> = ({
                     ) : resumePath ? (
                       <div className="w-full h-full flex items-center justify-center text-[var(--zed-text-muted)] flex-col gap-4">
                         <Loader2 size={32} className="animate-spin text-[var(--zed-primary)]" />
-                        <p className="font-black uppercase tracking-widest text-[10px]">Authenticating Document...</p>
+                        <p className="font-black tracking-widest text-[10px]">Authenticating Document...</p>
                       </div>
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-[var(--zed-text-muted)] flex-col gap-4">
                         <FileText size={64} className="opacity-20" />
-                        <p className="font-black uppercase tracking-widest text-xs">Resume not found</p>
+                        <p className="font-black tracking-widest text-xs">Resume not found</p>
                       </div>
                     )}
 
@@ -374,7 +374,7 @@ const InterviewPanel: React.FC<InterviewPanelProps> = ({
                             <Video size={40} className="text-[var(--zed-primary)]" />
                           </div>
                           <div>
-                            <h2 className="text-2xl font-black text-[var(--zed-text-dark)] mb-2 uppercase tracking-tight">Assistant Mode</h2>
+                            <h2 className="text-2xl font-black text-[var(--zed-text-dark)] mb-2 tracking-tight">Assistant Mode</h2>
                             <p className="text-[var(--zed-text-muted)] text-sm leading-relaxed font-medium">
                               Google Meet security prohibits direct embedding. Use the dedicated 
                               <strong> External Meeting Launcher</strong> below while keeping your notes active.
@@ -382,7 +382,7 @@ const InterviewPanel: React.FC<InterviewPanelProps> = ({
                           </div>
                           <button 
                             onClick={openInNewWindow}
-                            className="px-8 py-4 bg-[var(--zed-primary)] hover:bg-[var(--zed-primary-hover)] text-white rounded-[var(--radius-lg)] font-black transition-all zed-shadow-lg flex items-center gap-3 mx-auto uppercase tracking-widest text-xs active:scale-95"
+                            className="px-8 py-4 bg-[var(--zed-primary)] hover:bg-[var(--zed-primary-hover)] text-white rounded-[var(--radius-lg)] font-black transition-all zed-shadow-lg flex items-center gap-3 mx-auto tracking-widest text-xs active:scale-95"
                           >
                             <ExternalLink size={20} />
                             Launch Meeting
@@ -425,7 +425,7 @@ const InterviewPanel: React.FC<InterviewPanelProps> = ({
                       <Sparkles size={40} className="text-[var(--zed-primary)]" />
                     </div>
                     <div>
-                      <h3 className="text-xl font-black text-[var(--zed-text-dark)] uppercase tracking-tight">Ready to begin?</h3>
+                      <h3 className="text-xl font-black text-[var(--zed-text-dark)] tracking-tight">Ready to begin?</h3>
                       <p className="text-[var(--zed-text-muted)] text-sm font-medium">Click "Join Session" to activate workspace</p>
                     </div>
                   </div>
@@ -440,9 +440,9 @@ const InterviewPanel: React.FC<InterviewPanelProps> = ({
             <div className="h-14 px-8 border-b border-[var(--zed-border-light)] flex items-center justify-between bg-white/80 backdrop-blur-md sticky top-0">
               <div className="flex items-center gap-3">
                 <FileText size={16} className="text-[var(--zed-text-muted)]" />
-                <h3 className="font-black text-[10px] text-[var(--zed-text-dark)] uppercase tracking-[0.2em]">Live Assessment Notes</h3>
+                <h3 className="font-black text-[10px] text-[var(--zed-text-dark)] tracking-[0.2em]">Live Assessment Notes</h3>
                 {isDirty && (
-                  <span className="text-[9px] font-black bg-[var(--zed-warning)] text-white px-2 py-0.5 rounded-full uppercase shadow-sm">
+                  <span className="text-[9px] font-black bg-[var(--zed-warning)] text-white px-2 py-0.5 rounded-full shadow-sm">
                     Unsaved
                   </span>
                 )}
@@ -451,13 +451,13 @@ const InterviewPanel: React.FC<InterviewPanelProps> = ({
                  <button
                    onClick={handleSubmit(onSaveNotes)}
                    disabled={isSubmitting || !isDirty}
-                   className="flex items-center gap-2 px-5 py-2 bg-[var(--zed-primary)] hover:bg-[var(--zed-primary-hover)] disabled:opacity-30 text-white rounded-[var(--radius-sm)] text-[10px] font-black uppercase tracking-widest transition-all shadow-md active:scale-95"
+                   className="flex items-center gap-2 px-5 py-2 bg-[var(--zed-primary)] hover:bg-[var(--zed-primary-hover)] disabled:opacity-30 text-white rounded-[var(--radius-sm)] text-[10px] font-black tracking-widest transition-all shadow-md active:scale-95"
                  >
                    {isSubmitting ? <Loader2 size={12} className="animate-spin" /> : <Save size={12} />}
                    COMMIT NOTES
                  </button>
                  <div className="h-4 w-px bg-[var(--zed-border-light)]" />
-                 <div className="flex items-center gap-4 text-[10px] font-bold text-[var(--zed-text-muted)] uppercase tracking-widest">
+                 <div className="flex items-center gap-4 text-[10px] font-bold text-[var(--zed-text-muted)] tracking-widest">
                     <div className="flex items-center gap-1.5">
                       <Calendar size={12} />
                       <span>{new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</span>
@@ -484,7 +484,7 @@ const InterviewPanel: React.FC<InterviewPanelProps> = ({
                       <span key={tag} className="px-2 py-0.5 bg-white border border-[var(--zed-border-light)] rounded-[var(--radius-sm)] text-[8px] font-black text-[var(--zed-text-muted)] shadow-sm tracking-widest">#{tag}</span>
                     ))}
                   </div>
-                  <span className="text-[9px] font-black text-[var(--zed-text-muted)] tracking-[0.2em] uppercase opacity-40">
+                  <span className="text-[9px] font-black text-[var(--zed-text-muted)] tracking-[0.2em] opacity-40">
                     Auto-save active
                   </span>
                 </div>

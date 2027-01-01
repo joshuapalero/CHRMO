@@ -9,7 +9,7 @@ interface DateInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
 export const DateInput = forwardRef<HTMLInputElement, DateInputProps>(({ error, label, className, ...props }, ref) => {
   return (
     <div>
-      <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">
+      <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">
         {label} {props.required && <span className="text-red-500">*</span>}
       </label>
       <div className="relative">

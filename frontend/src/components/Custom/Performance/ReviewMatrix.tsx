@@ -26,7 +26,7 @@ const ratingOptions = [
 
 const CustomSelect: React.FC<CustomSelectProps> = ({ value, onChange, label, disabled }) => (
   <div className="flex flex-col gap-1 flex-1 p-1 rounded border border-transparent hover:border-gray-200 transition-colors">
-    <label className="text-[8px] font-bold text-gray-400 text-center uppercase tracking-tighter">{label}</label>
+    <label className="text-[8px] font-bold text-gray-400 text-center tracking-tighter">{label}</label>
     <Combobox 
        options={ratingOptions}
        value={String(value || 0)}
@@ -80,13 +80,13 @@ const ReviewItem: React.FC<ReviewItemProps> = ({ item, onScoreChange, onCommentC
             </div>
              <h4 className="text-sm font-bold text-gray-900 leading-tight">{item.criteriaTitle || item.title}</h4>
             <div className="bg-blue-50/50 p-2 rounded-md border border-blue-100 mt-2">
-                <span className="text-[10px] font-bold text-blue-600 uppercase tracking-wider block mb-1">Success Indicators (Targets)</span>
+                <span className="text-[10px] font-bold text-blue-600 tracking-wider block mb-1">Success Indicators (Targets)</span>
                 <p className="text-xs text-gray-700 leading-relaxed">{item.criteriaDescription || item.description}</p>
             </div>
             
             {item.evidenceRequirements && (
                 <div className="bg-amber-50/50 p-2 rounded-md border border-amber-100 mt-2">
-                    <span className="text-[10px] font-bold text-amber-600 uppercase tracking-wider block mb-1">Evidence Required (MOV)</span>
+                    <span className="text-[10px] font-bold text-amber-600 tracking-wider block mb-1">Evidence Required (MOV)</span>
                     <p className="text-xs text-gray-700 leading-relaxed whitespace-pre-line">{item.evidenceRequirements}</p>
                 </div>
             )}

@@ -161,7 +161,7 @@ export const QualificationStandardsPage: React.FC<QualificationStandardsPageProp
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full">
-              <thead className="bg-gray-200 shadow-md text-gray-700">
+              <thead className="bg-zinc-50 border-b border-zinc-200 text-gray-700">
                 <tr>
                   <th className="px-6 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap">Position Title</th>
                   <th className="px-6 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap">Sg</th>
@@ -175,7 +175,7 @@ export const QualificationStandardsPage: React.FC<QualificationStandardsPageProp
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {filteredStandards.map((qs) => (
-                  <tr key={qs.id} className="hover:bg-[#F8F9FA] hover:shadow-xl transition-colors group bg-white">
+                  <tr key={qs.id} className="hover:bg-[#F8F9FA] hover:bg-zinc-50 transition-colors group bg-white">
                     <td className="px-6 py-4">
                       <div className="text-sm font-semibold text-gray-900">{qs.positionTitle}</div>
                     </td>

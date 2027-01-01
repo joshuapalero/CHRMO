@@ -48,10 +48,10 @@ const MemoViewModal: React.FC<MemoViewModalProps> = memo(({ isOpen, onClose, mem
         {/* Content */}
         <div className="p-6 space-y-4 max-h-[70vh] overflow-y-auto">
           <div className="flex items-center justify-between">
-            <span className={`px-3 py-1 rounded-full text-xs font-bold uppercase ${getStatusBadge(memo.status)}`}>
+            <span className={`px-3 py-1 rounded-full text-xs font-bold ${getStatusBadge(memo.status)}`}>
               {memo.status}
             </span>
-            <span className={`px-3 py-1 rounded text-xs font-bold uppercase ${getPriorityBadge(memo.priority)}`}>
+            <span className={`px-3 py-1 rounded text-xs font-bold ${getPriorityBadge(memo.priority)}`}>
               {memo.priority}
             </span>
           </div>
@@ -59,30 +59,30 @@ const MemoViewModal: React.FC<MemoViewModalProps> = memo(({ isOpen, onClose, mem
           <div className="bg-gray-50 rounded-lg p-4 border border-gray-100 space-y-3">
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block mb-0.5">Memo Number</label>
+                <label className="text-[10px] font-bold text-gray-500 tracking-wider block mb-0.5">Memo Number</label>
                 <p className="text-sm font-bold text-gray-900">{memo.memoNumber}</p>
               </div>
               <div>
-                <label className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block mb-0.5">Type</label>
+                <label className="text-[10px] font-bold text-gray-500 tracking-wider block mb-0.5">Type</label>
                 <p className="text-sm font-bold text-gray-900">{memo.memoType}</p>
               </div>
               <div>
-                <label className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block mb-0.5">Employee</label>
+                <label className="text-[10px] font-bold text-gray-500 tracking-wider block mb-0.5">Employee</label>
                 <p className="text-sm font-medium text-gray-900">{memo.employeeName}</p>
               </div>
               <div>
-                <label className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block mb-0.5">Author</label>
+                <label className="text-[10px] font-bold text-gray-500 tracking-wider block mb-0.5">Author</label>
                 <p className="text-sm font-medium text-gray-900">{memo.authorName}</p>
               </div>
               <div>
-                <label className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block mb-0.5">Subject</label>
+                <label className="text-[10px] font-bold text-gray-500 tracking-wider block mb-0.5">Subject</label>
                 <p className="text-sm font-medium text-gray-900">{memo.subject}</p>
               </div>
             </div>
           </div>
 
           <div>
-            <label className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block mb-1">Content</label>
+            <label className="text-[10px] font-bold text-gray-500 tracking-wider block mb-1">Content</label>
             <div className="text-sm text-gray-700 bg-gray-50 p-4 rounded-xl border border-gray-100 whitespace-pre-wrap max-h-[200px] overflow-y-auto">
               {memo.content}
             </div>
@@ -90,12 +90,12 @@ const MemoViewModal: React.FC<MemoViewModalProps> = memo(({ isOpen, onClose, mem
 
           <div className="grid grid-cols-2 gap-4 pt-2 border-t border-gray-100">
             <div>
-              <label className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block">Created</label>
+              <label className="text-[10px] font-bold text-gray-500 tracking-wider block">Created</label>
               <p className="text-xs text-gray-700 font-medium">{formatDate(memo.createdAt)}</p>
             </div>
             {memo.acknowledgedAt && (
               <div className="text-right">
-                <label className="text-[10px] font-bold text-green-600 uppercase tracking-wider block">Acknowledged</label>
+                <label className="text-[10px] font-bold text-green-600 tracking-wider block">Acknowledged</label>
                 <p className="text-xs text-green-700 font-bold">{formatDate(memo.acknowledgedAt)}</p>
               </div>
             )}

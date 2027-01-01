@@ -298,7 +298,7 @@ const LiveChatWidget = () => {
                                         <span className="flex h-2 w-2 rounded-full bg-[var(--zed-error)]"></span>
                                     )}
                                 </h3>
-                                <p className="text-xs text-slate-400 font-medium uppercase tracking-wider">
+                                <p className="text-xs text-slate-400 font-medium tracking-wider">
                                     {isConnected ? 'Online' : 'Reconnecting...'}
                                 </p>
                             </div>
@@ -327,7 +327,7 @@ const LiveChatWidget = () => {
 
                                 <form onSubmit={handleStartChat} className="space-y-5">
                                     <div>
-                                        <label className="block text-xs font-bold text-[var(--zed-text-dark)] uppercase tracking-wider mb-2">
+                                        <label className="block text-xs font-bold text-[var(--zed-text-dark)] tracking-wider mb-2">
                                             Your Full Name
                                         </label>
                                         <input
@@ -342,7 +342,7 @@ const LiveChatWidget = () => {
                                             placeholder="John Doe"
                                         />
                                         {formErrors.name && (
-                                            <p className="text-[10px] text-[var(--zed-error)] font-bold mt-1.5 uppercase tracking-wide flex items-center gap-1">
+                                            <p className="text-[10px] text-[var(--zed-error)] font-bold mt-1.5 tracking-wide flex items-center gap-1">
                                                 <AlertCircle size={10} />
                                                 {formErrors.name}
                                             </p>
@@ -350,7 +350,7 @@ const LiveChatWidget = () => {
                                     </div>
 
                                     <div>
-                                        <label className="block text-xs font-bold text-[var(--zed-text-dark)] uppercase tracking-wider mb-2">
+                                        <label className="block text-xs font-bold text-[var(--zed-text-dark)] tracking-wider mb-2">
                                             Work Email
                                         </label>
                                         <input
@@ -365,7 +365,7 @@ const LiveChatWidget = () => {
                                             placeholder="john@example.com"
                                         />
                                         {formErrors.email && (
-                                            <p className="text-[10px] text-[var(--zed-error)] font-bold mt-1.5 uppercase tracking-wide flex items-center gap-1">
+                                            <p className="text-[10px] text-[var(--zed-error)] font-bold mt-1.5 tracking-wide flex items-center gap-1">
                                                 <AlertCircle size={10} />
                                                 {formErrors.email}
                                             </p>
@@ -426,7 +426,7 @@ const LiveChatWidget = () => {
                                                         {msg.message}
                                                     </p>
                                                     <p
-                                                        className={`text-[10px] mt-2 font-bold uppercase tracking-wide ${
+                                                        className={`text-[10px] mt-2 font-bold tracking-wide ${
                                                             msg.senderType === 'Applicant'
                                                                 ? 'text-slate-400'
                                                                 : 'text-[var(--zed-text-muted)]'
@@ -446,7 +446,7 @@ const LiveChatWidget = () => {
                                 {/* Connection Status Banner */}
                                 {!isConnected && (
                                     <div className="px-4 py-2 bg-[var(--zed-error)] text-white">
-                                        <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider">
+                                        <div className="flex items-center gap-2 text-[10px] font-bold tracking-wider">
                                             <AlertCircle size={14} />
                                             Reconnecting to live support...
                                         </div>
@@ -476,12 +476,12 @@ const LiveChatWidget = () => {
                                     <div className="mt-3 flex items-center justify-between">
                                         <button
                                             onClick={() => setDeletingId(-1)}
-                                            className="text-[10px] text-[var(--zed-error)] hover:underline font-bold uppercase tracking-wider flex items-center gap-1 transition-all"
+                                            className="text-[10px] text-[var(--zed-error)] hover:underline font-bold tracking-wider flex items-center gap-1 transition-all"
                                         >
                                             <Trash2 size={12} />
                                             Reset Conversation
                                         </button>
-                                        <span className="text-[10px] text-[var(--zed-text-muted)] font-bold uppercase tracking-wider">
+                                        <span className="text-[10px] text-[var(--zed-text-muted)] font-bold tracking-wider">
                                             Press Enter to send
                                         </span>
                                     </div>

@@ -29,7 +29,7 @@ const ContactSection: React.FC<ContactSectionProps> = ({
   return (
     <div className="space-y-6">
       <div>
-        <h3 className="text-lg font-black text-slate-900 mb-1 uppercase tracking-widest flex items-center gap-3">
+        <h3 className="text-lg font-black text-slate-900 mb-1 tracking-widest flex items-center gap-3">
           <span className="w-1.5 h-1.5 bg-slate-500 rounded-full"></span>
           Contact Information
         </h3>
@@ -41,7 +41,7 @@ const ContactSection: React.FC<ContactSectionProps> = ({
       {/* Primary Contact */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
         <div>
-          <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">
+          <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">
             Email Address <span className="text-red-500">*</span>
           </label>
           <input
@@ -58,7 +58,7 @@ const ContactSection: React.FC<ContactSectionProps> = ({
         </div>
 
         <div>
-          <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">
+          <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">
             Mobile Number <span className="text-red-500">*</span>
           </label>
           <input
@@ -85,7 +85,7 @@ const ContactSection: React.FC<ContactSectionProps> = ({
       </div>
 
       <div>
-        <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">
+        <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">
           Telephone Number (Optional)
         </label>
         <input
@@ -98,12 +98,12 @@ const ContactSection: React.FC<ContactSectionProps> = ({
 
       {/* Emergency Contact */}
       <div className="pt-4 border-t border-gray-200">
-        <h4 className="text-sm font-bold text-slate-800 mb-4 uppercase tracking-wider">
+        <h4 className="text-sm font-bold text-slate-800 mb-4 tracking-wider">
           Emergency Contact
         </h4>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
           <div>
-            <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">
+            <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">
               Contact Person <span className="text-red-500">*</span>
             </label>
             <input
@@ -119,7 +119,7 @@ const ContactSection: React.FC<ContactSectionProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">
+            <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">
               Contact Number <span className="text-red-500">*</span>
             </label>
             <input
@@ -148,12 +148,12 @@ const ContactSection: React.FC<ContactSectionProps> = ({
 
       {/* Social Media Links (Optional) */}
       <div className="pt-4 border-t border-gray-200">
-        <h4 className="text-sm font-bold text-slate-800 mb-4 uppercase tracking-wider">
+        <h4 className="text-sm font-bold text-slate-800 mb-4 tracking-wider">
           Social Media (Optional)
         </h4>
         <div className="space-y-4">
           <div>
-            <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">
+            <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">
               Facebook Profile URL
             </label>
             <input
@@ -171,7 +171,7 @@ const ContactSection: React.FC<ContactSectionProps> = ({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
             <div>
-              <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">
+              <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">
                 LinkedIn Profile URL
               </label>
               <input
@@ -188,7 +188,7 @@ const ContactSection: React.FC<ContactSectionProps> = ({
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">
+              <label className="block text-xs font-bold text-gray-500 tracking-wider mb-1.5 ml-1">
                 Twitter Handle
               </label>
               <input

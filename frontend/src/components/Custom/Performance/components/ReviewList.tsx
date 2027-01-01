@@ -83,11 +83,11 @@ const ReviewList: React.FC<ReviewListProps> = ({
         <table className="w-full">
           <thead>
             <tr className="border-b border-gray-100 bg-gray-50/50">
-              <th className="px-6 py-4 text-left text-[10px] font-black uppercase tracking-widest text-gray-400">Status</th>
-              <th className="px-6 py-4 text-left text-[10px] font-black uppercase tracking-widest text-gray-400">Period</th>
-              <th className="px-6 py-4 text-left text-[10px] font-black uppercase tracking-widest text-gray-400">Reviewer</th>
-              <th className="px-6 py-4 text-left text-[10px] font-black uppercase tracking-widest text-gray-400">Score</th>
-              <th className="px-6 py-4 text-right text-[10px] font-black uppercase tracking-widest text-gray-400">Action</th>
+              <th className="px-6 py-4 text-left text-[10px] font-black tracking-widest text-gray-400">Status</th>
+              <th className="px-6 py-4 text-left text-[10px] font-black tracking-widest text-gray-400">Period</th>
+              <th className="px-6 py-4 text-left text-[10px] font-black tracking-widest text-gray-400">Reviewer</th>
+              <th className="px-6 py-4 text-left text-[10px] font-black tracking-widest text-gray-400">Score</th>
+              <th className="px-6 py-4 text-right text-[10px] font-black tracking-widest text-gray-400">Action</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-100">
@@ -98,7 +98,7 @@ const ReviewList: React.FC<ReviewListProps> = ({
                 onClick={() => onViewDetails(review)}
               >
                 <td className="px-6 py-4">
-                  <span className={`inline-flex items-center px-2.5 py-1 rounded text-[10px] uppercase font-bold tracking-wider ${getStatusBadge(review.status)}`}>
+                  <span className={`inline-flex items-center px-2.5 py-1 rounded text-[10px] font-bold tracking-wider ${getStatusBadge(review.status)}`}>
                     {formatStatus(review.status)}
                   </span>
                 </td>
@@ -128,7 +128,7 @@ const ReviewList: React.FC<ReviewListProps> = ({
                     {review.status === 'Draft' ? (
                       <button
                         onClick={(e) => { e.stopPropagation(); onStartSelfRating(review); }}
-                        className="inline-flex items-center gap-2 px-4 py-2 bg-black text-white text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-gray-800 transition-all shadow-lg shadow-gray-200"
+                        className="inline-flex items-center gap-2 px-4 py-2 bg-black text-white text-xs font-bold tracking-wider rounded-lg hover:bg-gray-800 transition-all shadow-lg shadow-gray-200"
                       >
                         <Edit3 size={14} /> Start Rating
                       </button>

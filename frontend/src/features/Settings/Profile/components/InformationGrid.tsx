@@ -50,7 +50,7 @@ const ToggleSection: React.FC<{ title: string; defaultOpen?: boolean; children: 
         onClick={() => setIsOpen(!isOpen)}
         className="w-full flex items-center justify-between py-4 text-left group"
       >
-        <h3 className="text-xs font-black text-gray-800 uppercase tracking-widest">{title}</h3>
+        <h3 className="text-xs font-black text-gray-800 tracking-widest">{title}</h3>
         <ChevronDown 
           size={16} 
           className={`text-gray-400 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} 
@@ -165,7 +165,7 @@ const InformationGrid: React.FC<InformationGridProps> = ({
 
             {/* Residential Address Details */}
             <div className="md:col-span-2 mt-4">
-              <h4 className="text-xs font-bold text-gray-700 mb-3 uppercase tracking-wider">Residential Address Details</h4>
+              <h4 className="text-xs font-bold text-gray-700 mb-3 tracking-wider">Residential Address Details</h4>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 pl-4 border-l-2 border-gray-100">
                 <InfoItem label="House/Block/Lot" value={profile?.resHouseBlockLot} />
                 <InfoItem label="Street" value={profile?.resStreet} />
@@ -180,7 +180,7 @@ const InformationGrid: React.FC<InformationGridProps> = ({
 
             {/* Permanent Address Details */}
             <div className="md:col-span-2 mt-4">
-              <h4 className="text-xs font-bold text-gray-700 mb-3 uppercase tracking-wider">Permanent Address Details</h4>
+              <h4 className="text-xs font-bold text-gray-700 mb-3 tracking-wider">Permanent Address Details</h4>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 pl-4 border-l-2 border-gray-100">
                 <InfoItem label="House/Block/Lot" value={profile?.permHouseBlockLot} />
                 <InfoItem label="Street" value={profile?.permStreet} />

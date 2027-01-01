@@ -66,7 +66,7 @@ const EmployeeEvaluationSummary: React.FC<EmployeeEvaluationSummaryProps> = ({ s
             className={`bg-white p-5 rounded-xl shadow-sm border ${card.borderColor} flex items-center gap-4`}
           >
             <div>
-              <p className="text-xs text-gray-500 font-medium uppercase tracking-wide">{card.title}</p>
+              <p className="text-xs text-gray-500 font-medium tracking-wide">{card.title}</p>
               <p className={`text-2xl font-bold ${card.color}`}>
                 {card.value}
                 {card.suffix && <span className="text-sm text-gray-400 font-normal">{card.suffix}</span>}

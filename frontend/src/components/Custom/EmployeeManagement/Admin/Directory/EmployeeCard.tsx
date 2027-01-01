@@ -70,7 +70,7 @@ const EmployeeCard: React.FC<EmployeeCardProps> = ({
             {employee.avatarUrl ? (
                 <img src={employee.avatarUrl} alt={employee.firstName} className="w-full h-full object-cover" />
             ) : (
-                <div className="w-full h-full flex items-center justify-center text-gray-600 text-lg font-black uppercase">
+                <div className="w-full h-full flex items-center justify-center text-gray-600 text-lg font-black">
                 {(employee.firstName?.[0] || '')}{(employee.lastName?.[0] || '')}
                 </div>
             )}

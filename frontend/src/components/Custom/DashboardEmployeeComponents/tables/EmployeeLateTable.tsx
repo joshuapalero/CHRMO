@@ -72,9 +72,9 @@ const EmployeeLateTable: React.FC<EmployeeLateTableProps> = ({ onClose }) => {
           <table className="min-w-full bg-white border border-gray-100 rounded-xl overflow-hidden">
             <thead className="bg-gray-50 text-gray-600 sticky top-0">
               <tr>
-                <th className="py-3 px-4 text-left text-xs font-bold uppercase tracking-wider">Date</th>
-                <th className="py-3 px-4 text-left text-xs font-bold uppercase tracking-wider">Time In</th>
-                <th className="py-3 px-4 text-right text-xs font-bold uppercase tracking-wider">Late (Mins)</th>
+                <th className="py-3 px-4 text-left text-xs font-bold tracking-wider">Date</th>
+                <th className="py-3 px-4 text-left text-xs font-bold tracking-wider">Time In</th>
+                <th className="py-3 px-4 text-right text-xs font-bold tracking-wider">Late (Mins)</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">

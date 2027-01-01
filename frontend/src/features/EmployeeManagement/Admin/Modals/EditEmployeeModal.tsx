@@ -45,17 +45,17 @@ interface CollapsibleSectionProps {
 }
 
 const CollapsibleSection: React.FC<CollapsibleSectionProps> = ({ title, isOpen, onToggle, children }) => (
-  <div className="border border-gray-200 rounded-lg overflow-hidden">
+  <div className="border border-zinc-200 rounded-sm overflow-hidden bg-white">
     <button
       type="button"
       onClick={onToggle}
-      className="w-full px-3 py-2 bg-gray-100 flex items-center justify-between text-left hover:bg-gray-200 transition-colors"
+      className="w-full px-3.5 py-2.5 bg-zinc-50 flex items-center justify-between text-left hover:bg-zinc-100/80 transition-colors"
     >
-      <span className="text-xs font-semibold text-gray-700">{title}</span>
-      {isOpen ? <ChevronUp size={14} className="text-gray-500" /> : <ChevronDown size={14} className="text-gray-500" />}
+      <span className="text-sm font-semibold text-zinc-900">{title}</span>
+      {isOpen ? <ChevronUp className="w-4 h-4 text-zinc-500" /> : <ChevronDown className="w-4 h-4 text-zinc-500" />}
     </button>
-    <div className={`transition-all duration-300 ease-in-out overflow-hidden ${isOpen ? 'max-h-[1000px] opacity-100' : 'max-h-0 opacity-0'}`}>
-      <div className="p-3 space-y-2 bg-white">{children}</div>
+    <div className={`transition-all duration-200 ease-in-out overflow-hidden ${isOpen ? 'max-h-[1000px] opacity-100' : 'max-h-0 opacity-0'}`}>
+      <div className="p-3.5 space-y-3 bg-white border-t border-zinc-200">{children}</div>
     </div>
   </div>
 );
@@ -235,51 +235,56 @@ const EditEmployeeModal: React.FC<EditEmployeeModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 overflow-y-auto">
-      <div className="bg-white rounded-xl w-full max-w-lg shadow-2xl my-8 border border-gray-100 flex flex-col overflow-hidden animate-in fade-in zoom-in duration-200">
-        <div className="flex justify-between items-center px-6 py-4 bg-gray-50 border-b border-gray-100">
+    <div className="saas-modal-backdrop overflow-y-auto">
+      <div className="saas-modal max-w-xl my-8 flex flex-col max-h-[90vh]" role="dialog" aria-modal="true" aria-labelledby="edit-employee-modal-title">
+        <div className="saas-modal-header">
           <div>
-            <h2 className="text-xl font-bold text-gray-900">Update Employee</h2>
-            <p className="text-xs text-gray-500 mt-0.5">ID: {employee.employeeId || 'N/A'}</p>
+            <h2 id="edit-employee-modal-title" className="text-base font-semibold text-zinc-950">Update employee</h2>
+            <p className="text-xs text-zinc-600 mt-0.5 saas-cell-mono">ID: {employee.employeeId || 'N/A'}</p>
           </div>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-600 transition-colors p-1 rounded-full hover:bg-gray-200">
-            <X className="w-5 h-5" />
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close modal"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-sm text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 transition-colors"
+          >
+            <X className="w-4 h-4" />
           </button>
         </div>
-        
-        <form onSubmit={handleSubmit(handleFormSubmit)} className="p-6 space-y-4 max-h-[70vh] overflow-y-auto bg-gray-50/30">
-          
-          {/* CORE IDENTITY (Always Visible) */}
+
+        <form onSubmit={handleSubmit(handleFormSubmit)} className="saas-modal-body space-y-4 max-h-[70vh] bg-zinc-50/40">
+
+          {/* Core Identity */}
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="text-[10px] font-black uppercase text-gray-400 mb-1 block">First Name</label>
-              <input 
+              <label className="saas-label">First name</label>
+              <input
                 {...register('firstName')}
-                className="w-full px-3 py-2 bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-900/10 text-sm font-semibold"
+                className="saas-input"
               />
             </div>
             <div>
-              <label className="text-[10px] font-black uppercase text-gray-400 mb-1 block">Last Name</label>
-              <input 
+              <label className="saas-label">Last name</label>
+              <input
                 {...register('lastName')}
-                className="w-full px-3 py-2 bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-900/10 text-sm font-semibold"
+                className="saas-input"
               />
             </div>
           </div>
 
           <div>
-            <label className="text-[10px] font-black uppercase text-gray-400 mb-1 block">Email Address</label>
-            <input 
+            <label className="saas-label">Email address</label>
+            <input
               type="email"
               {...register('email')}
-              className="w-full px-3 py-2 bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-900/10 text-sm font-semibold"
+              className="saas-input"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="text-[10px] font-black uppercase text-gray-400 mb-1 block">System Role</label>
-              <Combobox 
+              <label className="saas-label">System role</label>
+              <Combobox
                 options={ROLE_OPTIONS}
                 value={watch('role')}
                 onChange={(val) => setValue('role', val as UpdateEmployeeInput['role'])}
@@ -287,8 +292,8 @@ const EditEmployeeModal: React.FC<EditEmployeeModalProps> = ({
               />
             </div>
             <div>
-              <label className="text-[10px] font-black uppercase text-gray-400 mb-1 block">Work Status</label>
-              <Combobox 
+              <label className="saas-label">Work status</label>
+              <Combobox
                 options={EMPLOYMENT_STATUS_OPTIONS}
                 value={watch('employmentStatus')}
                 onChange={(val) => setValue('employmentStatus', val)}
@@ -297,241 +302,237 @@ const EditEmployeeModal: React.FC<EditEmployeeModalProps> = ({
             </div>
           </div>
 
-          {/* COLLAPSIBLE SECTIONS */}
-
           {/* Work Schedule */}
-          <CollapsibleSection title="WORK SCHEDULE & SHIFTS" isOpen={openSections.schedule} onToggle={() => toggleSection('schedule')}>
-             <div className="bg-blue-50 p-3 rounded-lg border border-blue-100 mb-2">
-                <div className="flex items-center gap-2 mb-2">
-                    <Sparkles size={14} className="text-blue-600" />
-                    <p className="text-[10px] text-blue-600 font-bold uppercase">Quick Shift Template</p>
-                </div>
-                <div className="relative">
-                    <Combobox 
-                    options={templates.map(temp => ({
-                        value: String(temp.id),
-                        label: `${temp.name} (${temp.startTime.substring(0,5)} - ${temp.endTime.substring(0,5)})`
-                    }))}
-                    value=""
-                    onChange={handleTemplateChange}
-                    disabled={loadingTemplates}
-                    placeholder={loadingTemplates ? 'Loading templates...' : '(Select a shift template...)'}
-                    buttonClassName="border-blue-200 focus:ring-blue-500/20"
-                    />
-                    {loadingTemplates && (
-                        <div className="absolute right-2 top-1/2 -translate-y-1/2">
-                            <Loader2 size={12} className="animate-spin text-blue-400" />
-                        </div>
-                    )}
-                </div>
-             </div>
-
-             <div className="grid grid-cols-2 gap-3">
-                <div className="space-y-1">
-                  <label className="text-[9px] font-bold text-gray-500 uppercase flex items-center gap-1">
-                      <Clock size={10} /> Shift Start
-                  </label>
-                  <input 
-                    type="time"
-                    step="1"
-                    {...register('startTime')}
-                    className="w-full px-2 py-1.5 border border-gray-200 rounded text-xs focus:outline-none focus:border-gray-900 font-mono" 
-                  />
-                </div>
-                <div className="space-y-1">
-                  <label className="text-[9px] font-bold text-gray-500 uppercase flex items-center gap-1">
-                      <Clock size={10} /> Shift End
-                  </label>
-                  <input 
-                    type="time"
-                    step="1"
-                    {...register('endTime')}
-                    className="w-full px-2 py-1.5 border border-gray-200 rounded text-xs focus:outline-none focus:border-gray-900 font-mono" 
-                  />
-                </div>
-             </div>
-             <p className="text-[9px] text-gray-400 mt-1 italic italic">Setting the shift here defines the employee's default daily work hours for attendance tracking.</p>
-          </CollapsibleSection>
-          
-          {/* Employment Linkage */}
-          <CollapsibleSection title="EMPLOYMENT & PLANTILLA" isOpen={openSections.employment} onToggle={() => toggleSection('employment')}>
-             <div className="bg-amber-50 p-3 rounded-lg border border-amber-100 mb-2">
-                <p className="text-[9px] text-amber-600 font-bold uppercase mb-1">Plantilla Item</p>
-                <Combobox 
-                  options={vacantPositions.map(pos => ({
-                    value: pos.itemNumber,
-                    label: `${pos.itemNumber} - ${pos.positionTitle} (SG ${pos.salaryGrade})`
+          <CollapsibleSection title="Work schedule and shifts" isOpen={openSections.schedule} onToggle={() => toggleSection('schedule')}>
+            <div className="bg-emerald-50/60 p-3 rounded-sm border border-emerald-200">
+              <div className="flex items-center gap-1.5 mb-2">
+                <Sparkles className="w-3.5 h-3.5 text-emerald-700" />
+                <p className="text-xs font-semibold text-emerald-900">Quick shift template</p>
+              </div>
+              <div className="relative">
+                <Combobox
+                  options={templates.map(temp => ({
+                    value: String(temp.id),
+                    label: `${temp.name} (${temp.startTime.substring(0, 5)} - ${temp.endTime.substring(0, 5)})`
                   }))}
-                  value={watch('itemNumber') || ''}
-                  onChange={handlePlantillaChange}
-                  placeholder="(Not Linked to Plantilla)"
-                  buttonClassName="border-amber-200 focus:ring-amber-500/20"
+                  value=""
+                  onChange={handleTemplateChange}
+                  disabled={loadingTemplates}
+                  placeholder={loadingTemplates ? 'Loading templates...' : 'Select a shift template...'}
                 />
-             </div>
+                {loadingTemplates && (
+                  <div className="absolute right-8 top-1/2 -translate-y-1/2">
+                    <Loader2 className="w-3.5 h-3.5 animate-spin text-emerald-700" />
+                  </div>
+                )}
+              </div>
+            </div>
 
-             <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="text-[9px] font-bold text-gray-500 uppercase">Department</label>
-                  <Combobox 
-                    options={departments.map(dept => ({ value: dept.name, label: dept.name }))}
-                    value={watch('department')}
-                    onChange={(val) => {
-                      setValue('department', val);
-                      const d = departments.find(dep => dep.name === val);
-                      if (d) setValue('departmentId', d.id);
-                    }}
-                    placeholder="Select department..."
-                  />
-                </div>
-                <div>
-                  <label className="text-[9px] font-bold text-gray-500 uppercase">Position Title</label>
-                  <input {...register('positionTitle')} className="w-full px-2 py-1.5 border border-gray-200 rounded text-xs focus:outline-none focus:border-gray-900" />
-                </div>
-             </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="saas-label flex items-center gap-1.5">
+                  <Clock className="w-3.5 h-3.5 text-zinc-500" /> Shift start
+                </label>
+                <input
+                  type="time"
+                  step="1"
+                  {...register('startTime')}
+                  className="saas-input saas-cell-mono"
+                />
+              </div>
+              <div>
+                <label className="saas-label flex items-center gap-1.5">
+                  <Clock className="w-3.5 h-3.5 text-zinc-500" /> Shift end
+                </label>
+                <input
+                  type="time"
+                  step="1"
+                  {...register('endTime')}
+                  className="saas-input saas-cell-mono"
+                />
+              </div>
+            </div>
+            <p className="text-xs text-zinc-600">Setting the shift here defines the employee's default daily work hours for attendance tracking.</p>
+          </CollapsibleSection>
 
-             <div className="grid grid-cols-3 gap-3">
-                <div>
-                  <label className="text-[9px] font-bold text-gray-500 uppercase">SG</label>
-                  <input type="number" {...register('salaryGrade', { valueAsNumber: true })} className="w-full px-2 py-1.5 border border-gray-200 rounded text-xs focus:outline-none focus:border-gray-900" />
-                </div>
-                <div>
-                  <label className="text-[9px] font-bold text-gray-500 uppercase">Step</label>
-                  <input type="number" {...register('stepIncrement', { valueAsNumber: true })} className="w-full px-2 py-1.5 border border-gray-200 rounded text-xs focus:outline-none focus:border-gray-900" />
-                </div>
-                <div>
-                  <label className="text-[9px] font-bold text-gray-500 uppercase">Type</label>
-                  <Combobox 
-                    options={APPOINTMENT_TYPE_OPTIONS}
-                    value={watch('appointmentType')}
-                    onChange={(val) => setValue('appointmentType', val)}
-                    placeholder="Select type..."
-                  />
-                </div>
-             </div>
+          {/* Employment Linkage */}
+          <CollapsibleSection title="Employment and plantilla" isOpen={openSections.employment} onToggle={() => toggleSection('employment')}>
+            <div className="bg-amber-50/70 p-3 rounded-sm border border-amber-200">
+              <p className="text-xs font-semibold text-amber-900 mb-1.5">Plantilla item</p>
+              <Combobox
+                options={vacantPositions.map(pos => ({
+                  value: pos.itemNumber,
+                  label: `${pos.itemNumber} - ${pos.positionTitle} (SG ${pos.salaryGrade})`
+                }))}
+                value={watch('itemNumber') || ''}
+                onChange={handlePlantillaChange}
+                placeholder="Not linked to plantilla"
+              />
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="saas-label">Department</label>
+                <Combobox
+                  options={departments.map(dept => ({ value: dept.name, label: dept.name }))}
+                  value={watch('department')}
+                  onChange={(val) => {
+                    setValue('department', val);
+                    const d = departments.find(dep => dep.name === val);
+                    if (d) setValue('departmentId', d.id);
+                  }}
+                  placeholder="Select department..."
+                />
+              </div>
+              <div>
+                <label className="saas-label">Position title</label>
+                <input {...register('positionTitle')} className="saas-input" />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-3 gap-3">
+              <div>
+                <label className="saas-label">Salary grade</label>
+                <input type="number" {...register('salaryGrade', { valueAsNumber: true })} className="saas-input tabular-nums" />
+              </div>
+              <div>
+                <label className="saas-label">Step</label>
+                <input type="number" {...register('stepIncrement', { valueAsNumber: true })} className="saas-input tabular-nums" />
+              </div>
+              <div>
+                <label className="saas-label">Type</label>
+                <Combobox
+                  options={APPOINTMENT_TYPE_OPTIONS}
+                  value={watch('appointmentType')}
+                  onChange={(val) => setValue('appointmentType', val)}
+                  placeholder="Select type..."
+                />
+              </div>
+            </div>
           </CollapsibleSection>
 
           {/* Personal Info */}
-          <CollapsibleSection title="PERSONAL DETAILS" isOpen={openSections.personal} onToggle={() => toggleSection('personal')}>
-             <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="text-[9px] font-bold text-gray-500 uppercase">Birth Date</label>
-                  <input type="date" {...register('birthDate')} className="w-full px-2 py-1.5 border border-gray-200 rounded text-xs focus:outline-none" />
-                </div>
-                <div>
-                  <label className="text-[9px] font-bold text-gray-500 uppercase">Sex</label>
-                  <Combobox 
-                    options={GENDER_OPTIONS}
-                    value={watch('gender')}
-                    onChange={(val) => setValue('gender', val)}
-                    placeholder="Select sex..."
-                  />
-                </div>
-             </div>
-             <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="text-[9px] font-bold text-gray-500 uppercase">Civil Status</label>
-                  <Combobox 
-                    options={CIVIL_STATUS_OPTIONS}
-                    value={watch('civilStatus')}
-                    onChange={(val) => setValue('civilStatus', val)}
-                    placeholder="Select status..."
-                  />
-                </div>
-                <div>
-                  <label className="text-[9px] font-bold text-gray-500 uppercase">Nationality</label>
-                  <Combobox 
-                    options={NATIONALITY_OPTIONS}
-                    value={watch('nationality')}
-                    onChange={(val) => setValue('nationality', val)}
-                    placeholder="Select nationality..."
-                  />
-                </div>
-             </div>
-             <div>
-                <label className="text-[9px] font-bold text-gray-500 uppercase">Mobile Number</label>
-                <input {...register('phoneNumber')} className="w-full px-2 py-1.5 border border-gray-200 rounded text-xs focus:outline-none" placeholder="09xx-xxx-xxxx" />
-             </div>
-             <div>
-                <label className="text-[9px] font-bold text-gray-500 uppercase">Address</label>
-                <textarea {...register('address')} rows={2} className="w-full px-2 py-1.5 border border-gray-200 rounded text-xs focus:outline-none resize-none" />
-             </div>
+          <CollapsibleSection title="Personal details" isOpen={openSections.personal} onToggle={() => toggleSection('personal')}>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="saas-label">Birth date</label>
+                <input type="date" {...register('birthDate')} className="saas-input" />
+              </div>
+              <div>
+                <label className="saas-label">Sex</label>
+                <Combobox
+                  options={GENDER_OPTIONS}
+                  value={watch('gender')}
+                  onChange={(val) => setValue('gender', val)}
+                  placeholder="Select sex..."
+                />
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="saas-label">Civil status</label>
+                <Combobox
+                  options={CIVIL_STATUS_OPTIONS}
+                  value={watch('civilStatus')}
+                  onChange={(val) => setValue('civilStatus', val)}
+                  placeholder="Select status..."
+                />
+              </div>
+              <div>
+                <label className="saas-label">Nationality</label>
+                <Combobox
+                  options={NATIONALITY_OPTIONS}
+                  value={watch('nationality')}
+                  onChange={(val) => setValue('nationality', val)}
+                  placeholder="Select nationality..."
+                />
+              </div>
+            </div>
+            <div>
+              <label className="saas-label">Mobile number</label>
+              <input {...register('phoneNumber')} className="saas-input tabular-nums" placeholder="09xx-xxx-xxxx" />
+            </div>
+            <div>
+              <label className="saas-label">Address</label>
+              <textarea {...register('address')} rows={2} className="saas-input resize-none" />
+            </div>
           </CollapsibleSection>
 
           {/* Eligibility */}
-          <CollapsibleSection title="ELIGIBILITY & EDUCATION" isOpen={openSections.eligibility} onToggle={() => toggleSection('eligibility')}>
-             <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="text-[9px] font-bold text-gray-500 uppercase">Eligibility Type</label>
-                  <Combobox 
-                    options={ELIGIBILITY_TYPE_OPTIONS}
-                    value={watch('eligibilityType')}
-                    onChange={(val) => setValue('eligibilityType', val)}
-                    placeholder="Select type..."
-                  />
-                </div>
-                <div>
-                  <label className="text-[9px] font-bold text-gray-500 uppercase">License/Reg No.</label>
-                  <input {...register('eligibilityNumber')} className="w-full px-2 py-1.5 border border-gray-200 rounded text-xs focus:outline-none" />
-                </div>
-             </div>
-             <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="text-[9px] font-bold text-gray-500 uppercase">Eligibility Date</label>
-                  <input type="date" {...register('eligibilityDate')} className="w-full px-2 py-1.5 border border-gray-200 rounded text-xs focus:outline-none" />
-                </div>
-                <div>
-                  <label className="text-[9px] font-bold text-gray-500 uppercase">Exp. (Years)</label>
-                  <input type="number" {...register('yearsOfExperience', { valueAsNumber: true })} className="w-full px-2 py-1.5 border border-gray-200 rounded text-xs focus:outline-none" />
-                </div>
-             </div>
-             <div>
-                <label className="text-[9px] font-bold text-gray-500 uppercase">Highest Education</label>
-                <input {...register('educationalBackground')} className="w-full px-2 py-1.5 border border-gray-200 rounded text-xs focus:outline-none" placeholder="e.g. Master of Arts in Public Admin" />
-             </div>
+          <CollapsibleSection title="Eligibility and education" isOpen={openSections.eligibility} onToggle={() => toggleSection('eligibility')}>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="saas-label">Eligibility type</label>
+                <Combobox
+                  options={ELIGIBILITY_TYPE_OPTIONS}
+                  value={watch('eligibilityType')}
+                  onChange={(val) => setValue('eligibilityType', val)}
+                  placeholder="Select type..."
+                />
+              </div>
+              <div>
+                <label className="saas-label">License or registration no.</label>
+                <input {...register('eligibilityNumber')} className="saas-input saas-cell-mono" />
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="saas-label">Eligibility date</label>
+                <input type="date" {...register('eligibilityDate')} className="saas-input" />
+              </div>
+              <div>
+                <label className="saas-label">Experience (years)</label>
+                <input type="number" {...register('yearsOfExperience', { valueAsNumber: true })} className="saas-input tabular-nums" />
+              </div>
+            </div>
+            <div>
+              <label className="saas-label">Highest education</label>
+              <input {...register('educationalBackground')} className="saas-input" placeholder="e.g. Master of Arts in Public Admin" />
+            </div>
           </CollapsibleSection>
 
           {/* Gov't IDs */}
-          <CollapsibleSection title="GOVERNMENT IDENTIFICATION" isOpen={openSections.government} onToggle={() => toggleSection('government')}>
-             <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="text-[9px] font-bold text-gray-500 uppercase">GSIS BP No.</label>
-                  <input {...register('gsisNumber')} className="w-full px-2 py-1.5 border border-gray-200 rounded text-xs focus:outline-none" />
-                </div>
-                <div>
-                  <label className="text-[9px] font-bold text-gray-500 uppercase">PhilHealth No.</label>
-                  <input {...register('philhealthNumber')} className="w-full px-2 py-1.5 border border-gray-200 rounded text-xs focus:outline-none" />
-                </div>
-             </div>
-             <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="text-[9px] font-bold text-gray-500 uppercase">Pag-IBIG No.</label>
-                  <input {...register('pagibigNumber')} className="w-full px-2 py-1.5 border border-gray-200 rounded text-xs focus:outline-none" />
-                </div>
-                <div>
-                  <label className="text-[9px] font-bold text-gray-500 uppercase">TIN No.</label>
-                  <input {...register('tinNumber')} className="w-full px-2 py-1.5 border border-gray-200 rounded text-xs focus:outline-none" />
-                </div>
-             </div>
+          <CollapsibleSection title="Government identification" isOpen={openSections.government} onToggle={() => toggleSection('government')}>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="saas-label">GSIS BP no.</label>
+                <input {...register('gsisNumber')} className="saas-input saas-cell-mono" />
+              </div>
+              <div>
+                <label className="saas-label">PhilHealth no.</label>
+                <input {...register('philhealthNumber')} className="saas-input saas-cell-mono" />
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="saas-label">Pag-IBIG no.</label>
+                <input {...register('pagibigNumber')} className="saas-input saas-cell-mono" />
+              </div>
+              <div>
+                <label className="saas-label">TIN no.</label>
+                <input {...register('tinNumber')} className="saas-input saas-cell-mono" />
+              </div>
+            </div>
           </CollapsibleSection>
 
         </form>
 
-        <div className="p-6 bg-gray-50 border-t border-gray-100 flex gap-3">
-          <button 
+        <div className="saas-modal-footer">
+          <button
             type="button"
             onClick={onClose}
-            className="flex-1 px-4 py-2 border-2 border-gray-200 rounded-lg text-sm font-bold text-gray-600 hover:bg-gray-100 transition-all"
+            className="saas-btn saas-btn-secondary"
           >
             Cancel
           </button>
-          <button 
+          <button
             type="button"
             onClick={handleSubmit(handleFormSubmit)}
             disabled={updateMutation.isPending}
-            className="flex-1 px-4 py-2 bg-gray-900 text-white rounded-lg text-sm font-bold hover:bg-gray-800 transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-50"
+            className="saas-btn saas-btn-primary"
           >
-            {updateMutation.isPending && <Loader className="animate-spin" size={16} />}
-            Save Changes
+            {updateMutation.isPending && <Loader className="animate-spin w-4 h-4" />}
+            Save changes
           </button>
         </div>
       </div>

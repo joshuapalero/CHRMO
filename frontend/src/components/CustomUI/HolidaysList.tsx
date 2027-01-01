@@ -26,25 +26,25 @@ const HolidayItem = memo(({ title, date, type }: ItemProps) => {
   }, [type, title]);
 
   return (
-    <div className="group flex items-center gap-4 p-3 bg-white border border-gray-100 rounded-xl hover:shadow-md transition-all duration-300 hover:border-gray-200">
+    <div className="flex items-center gap-3.5 p-3 bg-white border border-zinc-200 rounded-sm hover:bg-zinc-50 transition-colors">
       {/* Calendar Leaf Date */}
-      <div className={`flex flex-col items-center justify-center w-12 h-12 rounded-lg border ${holidayConfig.bgColor} ${holidayConfig.borderColor} ${holidayConfig.textColor}`}>
-        <span className="text-[10px] font-bold uppercase tracking-wider">{month}</span>
-        <span className="text-lg font-bold leading-none">{day}</span>
+      <div className={`flex flex-col items-center justify-center w-12 h-12 rounded-sm border shrink-0 tabular-nums ${holidayConfig.bgColor} ${holidayConfig.borderColor} ${holidayConfig.textColor}`}>
+        <span className="text-[11px] font-medium leading-tight">{month}</span>
+        <span className="text-base font-semibold leading-tight">{day}</span>
       </div>
 
       <div className="flex-1 min-w-0">
-        <div className="flex items-center justify-between mb-1">
-          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wide ${holidayConfig.badgeBg} ${holidayConfig.badgeText}`}>
+        <div className="flex items-center gap-2 mb-0.5">
+          <span className={`text-xs font-medium px-1.5 py-0.5 rounded-sm border ${holidayConfig.badgeBg} ${holidayConfig.badgeText} border-current/15`}>
             {type}
           </span>
         </div>
-        <h5 className="text-sm font-semibold text-gray-800 truncate group-hover:text-blue-950 transition-colors">
+        <h5 className="text-sm font-semibold text-zinc-950 truncate">
           {title}
         </h5>
-        <div className="flex items-center gap-1 text-xs text-gray-500 mt-0.5">
-          <Clock className="w-3 h-3" />
-          <span>All Day</span>
+        <div className="flex items-center gap-1 text-xs text-zinc-600 mt-0.5">
+          <Clock className="w-3.5 h-3.5" />
+          <span>All day</span>
         </div>
       </div>
     </div>
@@ -60,25 +60,25 @@ interface HolidaysListProps {
 function HolidaysList({ holidays = [] }: HolidaysListProps) {
   if (!holidays.length) {
     return (
-      <div className="flex flex-col items-center justify-center py-12 text-center bg-gray-50 rounded-xl border border-dashed border-gray-200">
-        <div className="bg-white p-3 rounded-full shadow-sm mb-3">
-          <CalendarDays className="w-6 h-6 text-gray-400" />
+      <div className="flex flex-col items-center justify-center py-10 px-4 text-center bg-zinc-50/70 rounded-sm border border-dashed border-zinc-300">
+        <div className="bg-white p-2.5 rounded-sm border border-zinc-200 mb-2.5">
+          <CalendarDays className="w-5 h-5 text-zinc-500" strokeWidth={1.75} />
         </div>
-        <h4 className="text-sm font-medium text-gray-900">No Upcoming Holidays</h4>
-        <p className="text-xs text-gray-500 mt-1">Enjoy your workday!</p>
+        <h4 className="text-sm font-semibold text-zinc-900">No upcoming holidays</h4>
+        <p className="text-xs text-zinc-600 mt-0.5">Regular work schedule applies.</p>
       </div>
     );
   }
 
   return (
     <div className="space-y-3">
-      <div className="flex items-center justify-between mb-4">
-        <h4 className="text-sm font-semibold text-gray-700 flex items-center gap-2">
-          <Gift className="w-4 h-4 text-red-950" />
-          Upcoming Holidays
+      <div className="flex items-center justify-between mb-2">
+        <h4 className="text-sm font-semibold text-zinc-950 flex items-center gap-2">
+          <Gift className="w-4 h-4 text-emerald-700" strokeWidth={1.75} />
+          Upcoming holidays
         </h4>
       </div>
-      <div className="space-y-3 max-h-[300px] overflow-y-auto pr-2 custom-scrollbar">
+      <div className="space-y-2.5 max-h-[300px] overflow-y-auto pr-1 scrollbar-premium">
         {holidays.map((holiday, index) => (
           <HolidayItem
             key={holiday.id ? `${holiday.id}-${index}` : `holiday-${index}`}

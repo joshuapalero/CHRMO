@@ -51,7 +51,7 @@ const ApplicantDetailModal: React.FC<ApplicantDetailModalProps> = ({ isOpen, onC
     <div className="bg-white rounded-[var(--radius-lg)] border border-[var(--zed-border-light)] mb-8 overflow-hidden zed-shadow-sm">
       <div className="bg-[var(--zed-bg-surface)] px-8 py-4 border-b border-[var(--zed-border-light)] flex items-center gap-3">
         <Icon size={16} className="text-[var(--zed-primary)]" />
-        <h3 className="font-black text-[10px] text-[var(--zed-text-dark)] tracking-[0.2em] uppercase">{title}</h3>
+        <h3 className="font-black text-[10px] text-[var(--zed-text-dark)] tracking-[0.2em]">{title}</h3>
       </div>
       <div className="p-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {children}
@@ -61,11 +61,11 @@ const ApplicantDetailModal: React.FC<ApplicantDetailModalProps> = ({ isOpen, onC
 
   const DataField = ({ label, value, icon: Icon, fullWidth = false }: { label: string, value: string | null | undefined, icon?: LucideIcon, fullWidth?: boolean }) => (
     <div className={`space-y-2 ${fullWidth ? 'md:col-span-2 lg:col-span-3' : ''}`}>
-      <label className="text-[10px] font-black text-[var(--zed-text-muted)] tracking-[0.2em] flex items-center gap-2 uppercase ml-0.5">
+      <label className="text-[10px] font-black text-[var(--zed-text-muted)] tracking-[0.2em] flex items-center gap-2 ml-0.5">
         {label}
       </label>
       <div className="bg-[var(--zed-bg-surface)] px-5 py-3 rounded-[var(--radius-md)] border border-[var(--zed-border-light)] min-h-[48px] flex items-center">
-        <span className="text-xs font-bold text-[var(--zed-text-dark)] break-all leading-relaxed uppercase tracking-tight">
+        <span className="text-xs font-bold text-[var(--zed-text-dark)] break-all leading-relaxed tracking-tight">
           {value || <span className="text-[var(--zed-text-muted)] font-medium italic opacity-40 lowercase tracking-normal">Not provided</span>}
         </span>
       </div>
@@ -92,14 +92,14 @@ const ApplicantDetailModal: React.FC<ApplicantDetailModalProps> = ({ isOpen, onC
               <User size={28} />
             </div>
             <div>
-              <h2 className="text-2xl font-black text-[var(--zed-text-dark)] tracking-tight uppercase leading-none mb-2">
+              <h2 className="text-2xl font-black text-[var(--zed-text-dark)] tracking-tight leading-none mb-2">
                 {applicant.firstName} {applicant.lastName}
               </h2>
               <div className="flex items-center gap-4">
-                <span className="text-[10px] font-black text-[var(--zed-primary)] bg-[var(--zed-primary)]/5 px-3 py-1 rounded-[var(--radius-sm)] border border-[var(--zed-primary)]/10 tracking-[0.1em] uppercase">
+                <span className="text-[10px] font-black text-[var(--zed-primary)] bg-[var(--zed-primary)]/5 px-3 py-1 rounded-[var(--radius-sm)] border border-[var(--zed-primary)]/10 tracking-[0.1em]">
                   {applicant.jobTitle}
                 </span>
-                <span className="text-[10px] font-black text-[var(--zed-text-muted)] flex items-center gap-2 uppercase tracking-widest">
+                <span className="text-[10px] font-black text-[var(--zed-text-muted)] flex items-center gap-2 tracking-widest">
                    <Calendar size={14} className="opacity-40" /> {new Date(applicant.createdAt).toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' })}
                 </span>
               </div>
@@ -125,8 +125,8 @@ const ApplicantDetailModal: React.FC<ApplicantDetailModalProps> = ({ isOpen, onC
               { label: 'Acquisition Source', value: applicant.source }
             ].map((stat, i) => (
               <div key={i} className="bg-white p-5 rounded-[var(--radius-lg)] border border-[var(--zed-border-light)] shadow-sm">
-                <p className="text-[9px] font-black text-[var(--zed-text-muted)] tracking-[0.2em] mb-2 uppercase">{stat.label}</p>
-                <p className="text-sm font-black text-[var(--zed-text-dark)] uppercase truncate">{stat.value}</p>
+                <p className="text-[9px] font-black text-[var(--zed-text-muted)] tracking-[0.2em] mb-2">{stat.label}</p>
+                <p className="text-sm font-black text-[var(--zed-text-dark)] truncate">{stat.value}</p>
               </div>
             ))}
           </div>
@@ -143,7 +143,7 @@ const ApplicantDetailModal: React.FC<ApplicantDetailModalProps> = ({ isOpen, onC
                 </div>
                 
                 <div className="shrink-0 flex flex-col items-center">
-                    <label className="text-[10px] font-black text-[var(--zed-text-muted)] tracking-widest mb-3 uppercase">Profile Image</label>
+                    <label className="text-[10px] font-black text-[var(--zed-text-muted)] tracking-widest mb-3">Profile Image</label>
                     <div className="w-40 h-40 bg-[var(--zed-bg-surface)] rounded-[var(--radius-lg)] border border-[var(--zed-border-light)] overflow-hidden flex items-center justify-center shadow-inner relative group">
                         {applicant.photoPath ? (
                             <img src={`${apiUrl}/uploads/resumes/${applicant.photoPath}`} alt="Applicant" className="w-full h-full object-cover" />
@@ -166,9 +166,9 @@ const ApplicantDetailModal: React.FC<ApplicantDetailModalProps> = ({ isOpen, onC
 
           <DetailSection title="Residency & Contact Intel" icon={MapPin}>
             <div className="md:col-span-2 lg:col-span-3 mb-2">
-                <label className="text-[10px] font-black text-[var(--zed-text-muted)] tracking-widest uppercase">Local Residency Status</label>
+                <label className="text-[10px] font-black text-[var(--zed-text-muted)] tracking-widest">Local Residency Status</label>
                 <div className="mt-2">
-                    <span className={`px-4 py-1.5 rounded-[var(--radius-sm)] text-[10px] font-black border uppercase tracking-widest ${applicant.isMeycauayanResident ? 'bg-[var(--zed-success)]/10 text-[var(--zed-success)] border-[var(--zed-success)]/20' : 'bg-[var(--zed-bg-surface)] text-[var(--zed-text-muted)] border-[var(--zed-border-light)]'}`}>
+                    <span className={`px-4 py-1.5 rounded-[var(--radius-sm)] text-[10px] font-black border tracking-widest ${applicant.isMeycauayanResident ? 'bg-[var(--zed-success)]/10 text-[var(--zed-success)] border-[var(--zed-success)]/20' : 'bg-[var(--zed-bg-surface)] text-[var(--zed-text-muted)] border-[var(--zed-border-light)]'}`}>
                         {applicant.isMeycauayanResident ? 'Registered Resident' : 'Non-Resident'}
                     </span>
                 </div>
@@ -194,9 +194,9 @@ const ApplicantDetailModal: React.FC<ApplicantDetailModalProps> = ({ isOpen, onC
             <div className="bg-[var(--zed-bg-surface)] px-8 py-4 border-b border-[var(--zed-border-light)] flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <Paperclip size={16} className="text-[var(--zed-primary)]" />
-                <h3 className="font-black text-[10px] text-[var(--zed-text-dark)] tracking-[0.2em] uppercase">Uploaded Documentation Repository</h3>
+                <h3 className="font-black text-[10px] text-[var(--zed-text-dark)] tracking-[0.2em]">Uploaded Documentation Repository</h3>
               </div>
-              <span className="text-[9px] font-black text-[var(--zed-text-muted)] tracking-widest uppercase bg-white px-2 py-0.5 rounded border border-[var(--zed-border-light)]">
+              <span className="text-[9px] font-black text-[var(--zed-text-muted)] tracking-widest bg-white px-2 py-0.5 rounded border border-[var(--zed-border-light)]">
                 {docs.length} Verified Files
               </span>
             </div>
@@ -205,7 +205,7 @@ const ApplicantDetailModal: React.FC<ApplicantDetailModalProps> = ({ isOpen, onC
               {loadingDocs ? (
                 <div className="flex flex-col items-center justify-center py-10 gap-3">
                   <Loader2 size={24} className="animate-spin text-[var(--zed-primary)]" />
-                  <p className="text-[10px] font-black text-[var(--zed-text-muted)] uppercase tracking-widest">Synchronizing Archive...</p>
+                  <p className="text-[10px] font-black text-[var(--zed-text-muted)] tracking-widest">Synchronizing Archive...</p>
                 </div>
               ) : docs.length === 0 ? (
                 <div className="text-center py-10 bg-[var(--zed-bg-surface)]/50 rounded-[var(--radius-md)] border border-dashed border-[var(--zed-border-light)]">
@@ -220,21 +220,21 @@ const ApplicantDetailModal: React.FC<ApplicantDetailModalProps> = ({ isOpen, onC
                           <FileCode size={20} />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <p className="text-xs font-black text-[var(--zed-text-dark)] uppercase truncate mb-1 tracking-tight" title={doc.documentName}>
+                          <p className="text-xs font-black text-[var(--zed-text-dark)] truncate mb-1 tracking-tight" title={doc.documentName}>
                             {doc.documentName}
                           </p>
-                          <p className="text-[9px] font-bold text-[var(--zed-text-muted)] uppercase tracking-wider">
+                          <p className="text-[9px] font-bold text-[var(--zed-text-muted)] tracking-wider">
                             {doc.documentType || 'General Node'}
                           </p>
                         </div>
                       </div>
                       <div className="mt-4 flex items-center justify-between border-t border-[var(--zed-border-light)]/30 pt-4">
-                        <span className="text-[9px] font-black text-[var(--zed-text-muted)] opacity-40 uppercase tracking-tighter">
+                        <span className="text-[9px] font-black text-[var(--zed-text-muted)] opacity-40 tracking-tighter">
                           {new Date(doc.uploadedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}
                         </span>
                         <button 
                           onClick={() => handleOpenSecureUrl(`${apiUrl}/uploads/resumes/${doc.filePath}`)}
-                          className="flex items-center gap-2 px-3 py-1.5 bg-[var(--zed-bg-surface)] text-[var(--zed-text-dark)] text-[9px] font-black uppercase tracking-widest rounded-[var(--radius-sm)] border border-[var(--zed-border-light)] hover:bg-[var(--zed-primary)] hover:text-white hover:border-[var(--zed-primary)] transition-all active:scale-95 shadow-sm"
+                          className="flex items-center gap-2 px-3 py-1.5 bg-[var(--zed-bg-surface)] text-[var(--zed-text-dark)] text-[9px] font-black tracking-widest rounded-[var(--radius-sm)] border border-[var(--zed-border-light)] hover:bg-[var(--zed-primary)] hover:text-white hover:border-[var(--zed-primary)] transition-all active:scale-95 shadow-sm"
                         >
                           <Eye size={12} /> View Securely
                         </button>
@@ -248,7 +248,7 @@ const ApplicantDetailModal: React.FC<ApplicantDetailModalProps> = ({ isOpen, onC
 
           <DetailSection title="Professional Assessment" icon={BadgeCheck}>
             <div className="md:col-span-2 lg:col-span-3">
-              <h4 className="text-[10px] font-black text-[var(--zed-text-muted)] tracking-[0.2em] mb-5 uppercase">Eligibility & Certifications</h4>
+              <h4 className="text-[10px] font-black text-[var(--zed-text-muted)] tracking-[0.2em] mb-5">Eligibility & Certifications</h4>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <DataField label="License / Title" value={applicant.eligibility} />
                 <DataField label="Category" value={applicant.eligibilityType?.replace(/_/g, ' ')} />
@@ -274,21 +274,21 @@ const ApplicantDetailModal: React.FC<ApplicantDetailModalProps> = ({ isOpen, onC
              {applicant.resumePath && (
                <button 
                   onClick={() => handleOpenSecureUrl(`${apiUrl}/uploads/resumes/${applicant.resumePath}`)}
-                  className="flex items-center gap-3 px-6 py-3 rounded-[var(--radius-lg)] bg-[var(--zed-bg-surface)] text-[var(--zed-text-dark)] text-xs font-black uppercase tracking-widest hover:bg-[var(--zed-bg-light)] transition-all border border-[var(--zed-border-light)] zed-shadow-sm active:scale-95"
+                  className="flex items-center gap-3 px-6 py-3 rounded-[var(--radius-lg)] bg-[var(--zed-bg-surface)] text-[var(--zed-text-dark)] text-xs font-black tracking-widest hover:bg-[var(--zed-bg-light)] transition-all border border-[var(--zed-border-light)] zed-shadow-sm active:scale-95"
                >
                   <FileText size={16} className="text-[var(--zed-primary)]" /> View Resume
                </button>
              )}
              <button 
                 onClick={() => handleOpenSecureUrl(`${apiUrl}/api/recruitment/applicants/${applicant.id}/pdf`)}
-                className="flex items-center gap-3 px-6 py-3 rounded-[var(--radius-lg)] bg-[var(--zed-primary)] text-white text-xs font-black uppercase tracking-widest hover:brightness-110 transition-all zed-shadow-md active:scale-95"
+                className="flex items-center gap-3 px-6 py-3 rounded-[var(--radius-lg)] bg-[var(--zed-primary)] text-white text-xs font-black tracking-widest hover:brightness-110 transition-all zed-shadow-md active:scale-95"
              >
                 <Download size={16} /> Export Dossier (PDF)
              </button>
           </div>
           <button 
             onClick={onClose}
-            className="px-8 py-3 rounded-[var(--radius-lg)] bg-white text-[var(--zed-text-muted)] text-xs font-black uppercase tracking-widest hover:bg-[var(--zed-bg-surface)] transition-all border border-[var(--zed-border-light)] active:scale-95"
+            className="px-8 py-3 rounded-[var(--radius-lg)] bg-white text-[var(--zed-text-muted)] text-xs font-black tracking-widest hover:bg-[var(--zed-bg-surface)] transition-all border border-[var(--zed-border-light)] active:scale-95"
           >
             Close Profile
           </button>

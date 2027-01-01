@@ -142,7 +142,7 @@ export default function PerformancePieChart({ reportData = [], isLoading = false
             <text x="150" y="145" textAnchor="middle" className="text-3xl font-extrabold fill-gray-800" dy=".3em">
               {activeSegment ? `${activeSegment.percentage}%` : totalValue}
             </text>
-            <text x="150" y="172" textAnchor="middle" className="text-[11px] font-bold fill-gray-500 uppercase tracking-widest px-2">
+            <text x="150" y="172" textAnchor="middle" className="text-[11px] font-bold fill-gray-500 tracking-widest px-2">
               {activeSegment ? 'OF TOTAL' : 'REVIEWS'}
             </text>
           </g>
@@ -171,8 +171,8 @@ export default function PerformancePieChart({ reportData = [], isLoading = false
       {/* Detailed Legend */}
       <div className="w-full max-w-[260px] flex flex-col gap-2">
         <div className="flex justify-between items-center pb-2 border-b border-gray-100 mb-1">
-            <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Rating Category</span>
-            <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Count</span>
+            <span className="text-xs font-semibold text-gray-400 tracking-wider">Rating Category</span>
+            <span className="text-xs font-semibold text-gray-400 tracking-wider">Count</span>
         </div>
         {chartData.map((item, index) => {
              const percent = ((item.value / totalValue) * 100).toFixed(1);

@@ -40,78 +40,84 @@ const DepartmentFormModal: React.FC<DepartmentFormModalProps> = ({ isOpen, onClo
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+      <div className="saas-modal-backdrop">
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
+          initial={{ opacity: 0, scale: 0.98 }}
           animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.95 }}
-          className="bg-white rounded-xl shadow-2xl w-full max-w-md overflow-hidden border border-gray-100"
+          exit={{ opacity: 0, scale: 0.98 }}
+          transition={{ duration: 0.14, ease: "easeOut" }}
+          className="saas-modal max-w-md"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="department-form-title"
         >
-          {/* Header */}
-          <div className="flex justify-between items-center px-6 py-4">
-            <h2 className="text-xl font-bold text-gray-900">
-              {initialData ? 'Edit Department' : 'Add Department'}
+          <div className="saas-modal-header">
+            <h2 id="department-form-title" className="text-base font-semibold text-zinc-950">
+              {initialData ? 'Edit department' : 'Add department'}
             </h2>
-            <button onClick={onClose} className="text-gray-400 hover:text-gray-600 transition-colors p-1 rounded-full hover:bg-gray-100">
-              <X size={20} />
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close modal"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-sm text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 transition-colors"
+            >
+              <X className="w-4 h-4" />
             </button>
           </div>
 
-          {/* Body */}
           <form onSubmit={handleSubmit(onFormSubmit)}>
-            <div className="p-6 space-y-4">
+            <div className="saas-modal-body space-y-4">
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">
-                  Department Name <span className="text-red-500">*</span>
+                <label className="saas-label">
+                  Department name <span className="text-red-600">*</span>
                 </label>
                 <input
                   type="text"
                   {...register('name')}
-                  className={`w-full px-3 py-2 bg-gray-50 border rounded-lg text-sm focus:ring-2 focus:ring-gray-100 focus:border-gray-300 outline-none transition-all ${errors.name ? 'border-red-500' : 'border-gray-200'}`}
+                  className={`saas-input ${errors.name ? 'border-red-600' : ''}`}
                   placeholder="e.g. Human Resources"
                 />
-                {errors.name && <p className="text-xs text-red-500 mt-1">{errors.name.message}</p>}
+                {errors.name && <p className="text-xs text-red-600 mt-1">{errors.name.message}</p>}
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">Description</label>
+                <label className="saas-label">Description</label>
                 <textarea
                   {...register('description')}
-                  className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-gray-100 focus:border-gray-300 outline-none resize-none h-20 transition-all"
+                  className="saas-input resize-none h-24"
                   placeholder="Brief description..."
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">Head of Department</label>
+                <label className="saas-label">Head of department</label>
                 <input
                   type="text"
                   {...register('headOfDepartment')}
-                  className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-gray-100 focus:border-gray-300 outline-none transition-all"
-                  placeholder="e.g. John Doe"
+                  className="saas-input"
+                  placeholder="e.g. Juan Dela Cruz"
                 />
               </div>
             </div>
 
-            {/* Actions */}
-            <div className="flex gap-3 px-6 py-4 bg-gray-50 border-t border-gray-100">
+            <div className="saas-modal-footer">
               <button
                 type="button"
                 onClick={onClose}
-                className="flex-1 px-4 py-2 bg-white border border-gray-200 rounded-lg text-sm font-semibold text-gray-700 hover:bg-gray-50 hover:text-gray-900 transition-all shadow-sm"
+                className="saas-btn saas-btn-secondary"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="flex-1 px-4 py-2 bg-gray-900 rounded-lg text-sm font-bold text-white hover:bg-gray-800 transition-all shadow-md disabled:opacity-50 flex items-center justify-center gap-2"
+                className="saas-btn saas-btn-primary"
               >
                 {isSubmitting ? (
-                    <>
-                        <Loader className="animate-spin" size={16} /> Saving...
-                    </>
-                ) : 'Save Department'}
+                  <>
+                    <Loader className="animate-spin w-4 h-4" /> Saving...
+                  </>
+                ) : 'Save department'}
               </button>
             </div>
           </form>

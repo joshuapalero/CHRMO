@@ -89,7 +89,6 @@ const Home = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
                 className="text-5xl sm:text-6xl md:text-7xl font-bold text-[var(--zed-text-dark)] leading-tight mb-8"
-                style={{ fontFamily: "IBM Plex Sans, sans-serif" }}
               >
                 Public Service <span className="text-accent">Excellence</span>
               </motion.h1>
@@ -99,7 +98,6 @@ const Home = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
                 className="text-2xl text-gray-700 leading-relaxed mb-12 font-medium"
-                style={{ fontFamily: "IBM Plex Sans, sans-serif" }}
               >
                 CHRMO Mey is the official recruitment portal of the City
                 Government of Meycauayan. Start your journey in public service
@@ -115,7 +113,6 @@ const Home = () => {
                 <button
                   onClick={() => navigate("/careers/jobs")}
                   className="px-10 py-5 bg-accent hover:bg-accent-hover text-white rounded-[var(--radius-sm)] font-bold text-lg transition-all shadow-lg active:scale-95 inline-flex items-center gap-3"
-                  style={{ fontFamily: "IBM Plex Sans, sans-serif" }}
                 >
                   <Search size={22} />
                   Browse Jobs
@@ -123,7 +120,6 @@ const Home = () => {
                 <button
                   onClick={() => navigate("/careers/about")}
                   className="px-10 py-5 bg-white hover:bg-gray-50 text-[var(--zed-text-dark)] border-2 border-[var(--zed-border-light)] rounded-[var(--radius-sm)] font-bold text-lg transition-all active:scale-95 inline-flex items-center gap-3"
-                  style={{ fontFamily: "IBM Plex Sans, sans-serif" }}
                 >
                   Learn More
                   <ArrowRight size={22} />
@@ -168,7 +164,6 @@ const Home = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="text-4xl sm:text-5xl font-bold text-[var(--zed-text-dark)] mb-6"
-              style={{ fontFamily: "IBM Plex Sans, sans-serif" }}
             >
               Why choose our portal
             </motion.h2>
@@ -178,7 +173,6 @@ const Home = () => {
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
               className="text-xl text-[var(--zed-text-muted)] font-medium max-w-2xl mx-auto"
-              style={{ fontFamily: "IBM Plex Sans, sans-serif" }}
             >
               Modern tools designed to make your job application process
               seamless and efficient
@@ -204,13 +198,11 @@ const Home = () => {
                   </div>
                   <h3
                     className="text-2xl font-bold text-[var(--zed-text-dark)] mb-4"
-                    style={{ fontFamily: "IBM Plex Sans, sans-serif" }}
                   >
                     {feature.title}
                   </h3>
                   <p
                     className="text-base text-[var(--zed-text-muted)] leading-relaxed font-medium"
-                    style={{ fontFamily: "IBM Plex Sans, sans-serif" }}
                   >
                     {feature.description}
                   </p>
@@ -238,13 +230,11 @@ const Home = () => {
           >
             <h2
               className="text-4xl sm:text-5xl font-bold text-white mb-8"
-              style={{ fontFamily: "IBM Plex Sans, sans-serif" }}
             >
               Ready to serve your community?
             </h2>
             <p
               className="text-xl text-white/80 mb-12 font-medium max-w-2xl mx-auto leading-relaxed"
-              style={{ fontFamily: "IBM Plex Sans, sans-serif" }}
             >
               Join the City Government of Meycauayan and make a real difference
               in the lives of our citizens.
@@ -252,7 +242,6 @@ const Home = () => {
             <button
               onClick={() => navigate("/careers/jobs")}
               className="px-12 py-5 bg-white hover:bg-gray-50 text-[var(--zed-bg-dark)] rounded-[var(--radius-sm)] font-bold text-lg transition-all active:scale-95 shadow-lg inline-flex items-center gap-3"
-              style={{ fontFamily: "IBM Plex Sans, sans-serif" }}
             >
               View Open Positions
               <ArrowRight size={22} />

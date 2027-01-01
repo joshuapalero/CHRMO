@@ -75,7 +75,7 @@ const ColleaguesTable: React.FC<ColleaguesTableProps> = memo(({ colleagues }) =>
     <div className="overflow-x-auto">
       <table className="w-full">
         <thead>
-          <tr className="bg-gray-200 text-gray-600 text-xs uppercase tracking-wide shadow-sm">
+          <tr className="bg-gray-200 text-gray-600 text-xs tracking-wide shadow-sm">
             <th className="px-6 py-3 text-left font-semibold">Employee</th>
             <th className="px-6 py-3 text-left font-semibold">Position</th>
             <th className="px-6 py-3 text-left font-semibold">Email</th>

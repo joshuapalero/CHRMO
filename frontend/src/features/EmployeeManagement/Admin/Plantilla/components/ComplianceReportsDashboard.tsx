@@ -262,10 +262,10 @@ const ComplianceReportsDashboard: React.FC<ReportsDashboardProps> = memo(({ depa
       <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
         <div className="px-6 py-4 border-b border-gray-50 bg-gray-50/50 flex justify-between items-center">
             <div>
-                <h3 className="font-black text-gray-800 tracking-tight uppercase text-sm">
+                <h3 className="font-black text-gray-800 tracking-tight text-sm">
                     {reports.find(r => r.id === activeReport)?.title} - Preview
                 </h3>
-                <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest mt-0.5">
+                <p className="text-[10px] text-gray-400 font-bold tracking-widest mt-0.5">
                     Data extracted on {new Date().toLocaleString()}
                 </p>
             </div>
@@ -349,16 +349,16 @@ const TablePreview = ({ loading, headers, data }: { loading: boolean; headers: s
     return (
         <div className="overflow-x-auto bg-gray-50 rounded-lg">
             <table className="w-full min-w-[1000px]">
-                <thead className="bg-gray-200 shadow-md text-gray-700">
+                <thead className="bg-zinc-50 border-b border-zinc-200 text-gray-700">
                     <tr>
                         {headers.map(h => (
-                            <th key={h} className="px-6 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap uppercase">{h}</th>
+                            <th key={h} className="px-6 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap">{h}</th>
                         ))}
                     </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                     {data.map((row, i) => (
-                        <tr key={i} className="hover:bg-[#F8F9FA] hover:shadow-xl transition-colors group bg-white">
+                        <tr key={i} className="hover:bg-[#F8F9FA] hover:bg-zinc-50 transition-colors group bg-white">
                             {row.map((cell, j) => {
                                 // Specialized rendering for Status column if it's the last one in PSIPOP
                                 const isStatusColumn = headers[j] === 'Status';

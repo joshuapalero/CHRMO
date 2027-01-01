@@ -65,7 +65,7 @@ const AttendanceTable: React.FC<AttendanceTableProps> = memo(({ data, headers, i
     <div className="flex flex-col gap-4">
       <div className="overflow-x-auto bg-gray-50 rounded-lg scrollbar-bg-white">
         <table className="w-full min-w-[1000px]">
-          <thead className="bg-gray-200 shadow-md text-gray-700">
+          <thead className="bg-zinc-50 border-b border-zinc-200 text-gray-700">
             <tr>
               {headers.map((header, index) => (
                 <th key={index} className="px-6 py-4 text-left text-sm font-bold tracking-wide whitespace-nowrap">
@@ -76,7 +76,7 @@ const AttendanceTable: React.FC<AttendanceTableProps> = memo(({ data, headers, i
           </thead>
           <tbody className="divide-y divide-slate-100">
             {data.map((row) => (
-              <tr key={row.id || `${row.employeeId}-${row.date}`} className="hover:bg-[#F8F9FA] hover:shadow-xl transition-colors">
+              <tr key={row.id || `${row.employeeId}-${row.date}`} className="hover:bg-[#F8F9FA] hover:bg-zinc-50 transition-colors">
                 
                 {/* Employee */}
                 <td className="px-6 py-4">

@@ -104,7 +104,7 @@ export default function SystemPerformanceChart({ data = [] }: SystemPerformanceC
       <div className="flex justify-between w-full max-w-[300px] mt-4 px-2">
         {chartData.map((item) => (
           <div key={item.label} className="flex flex-col items-center text-center">
-            <span className="text-[10px] font-medium text-gray-500 uppercase tracking-wider truncate w-16">
+            <span className="text-[10px] font-medium text-gray-500 tracking-wider truncate w-16">
               {item.label}
             </span>
           </div>

@@ -31,7 +31,7 @@ const MyProfilePage: React.FC<MyProfilePageProps> = ({ hideHeader = false }) => 
             <div className="p-2 rounded-full group-hover:bg-gray-100 transition-all">
               <ArrowLeft size={18} className="group-hover:-translate-x-0.5 transition-transform" />
             </div>
-            <span className="font-black text-xs tracking-widest uppercase">Back to Dashboard</span>
+            <span className="font-black text-xs tracking-widest">Back to Dashboard</span>
           </button>
         </div>
       )}

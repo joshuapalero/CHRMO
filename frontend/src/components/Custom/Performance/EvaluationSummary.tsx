@@ -38,7 +38,7 @@ const EvaluationSummary: React.FC<EvaluationSummaryProps> = ({ stats }) => {
           className="bg-white p-6 rounded-xl border border-gray-200 hover:border-gray-300 transition-all group border-l-4 border-gray-300"
         >
           <div className="flex justify-between items-start mb-2">
-            <h3 className="text-gray-500 text-xs font-bold uppercase tracking-wider">{card.title}</h3>
+            <h3 className="text-gray-500 text-xs font-bold tracking-wider">{card.title}</h3>
             {card.icon && <card.icon size={20} className="text-gray-400" />}
           </div>
           <p className="text-3xl font-bold text-gray-800">{card.value}</p>

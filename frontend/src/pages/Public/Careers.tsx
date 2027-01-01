@@ -41,7 +41,6 @@ const Jobs = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
               className="text-5xl sm:text-6xl md:text-7xl font-bold text-[var(--zed-text-dark)] leading-tight mb-8"
-              style={{ fontFamily: "IBM Plex Sans, sans-serif" }}
             >
               Explore opportunities
             </motion.h1>
@@ -51,7 +50,6 @@ const Jobs = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
               className="text-2xl text-gray-700 leading-relaxed mb-10 font-medium"
-              style={{ fontFamily: "IBM Plex Sans, sans-serif" }}
             >
               Join the City of Meycauayan team. Browse positions across all
               departments.

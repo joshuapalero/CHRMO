@@ -141,7 +141,7 @@ const PublicInquiries: React.FC = () => {
                         <button
                             key={status}
                             onClick={() => setStatusFilter(status)}
-                            className={`px-5 py-2 rounded-[var(--radius-sm)] text-[10px] font-black tracking-widest uppercase transition-all ${
+                            className={`px-5 py-2 rounded-[var(--radius-sm)] text-[10px] font-black tracking-widest transition-all ${
                                 statusFilter === status
                                     ? 'bg-[var(--zed-primary)] text-white shadow-md'
                                     : 'text-[var(--zed-text-muted)] hover:text-[var(--zed-primary)] hover:bg-[var(--zed-bg-surface)]'
@@ -159,18 +159,18 @@ const PublicInquiries: React.FC = () => {
                 </div>
             ) : filteredInquiries.length === 0 ? (
                 <div className="text-center py-20 bg-white rounded-[var(--radius-lg)] border border-[var(--zed-border-light)] shadow-sm">
-                    <p className="text-xs font-black text-[var(--zed-text-muted)] uppercase tracking-[0.2em]">No inquiries found</p>
+                    <p className="text-xs font-black text-[var(--zed-text-muted)] tracking-[0.2em]">No inquiries found</p>
                 </div>
             ) : (
                 <div className="bg-white border border-[var(--zed-border-light)] rounded-[var(--radius-lg)] overflow-hidden shadow-sm">
                     <table className="w-full text-left border-collapse">
                         <thead>
                             <tr className="border-b border-[var(--zed-border-light)] bg-[var(--zed-bg-surface)]">
-                                <th className="px-8 py-5 text-[10px] font-black text-[var(--zed-text-dark)] tracking-[0.2em] uppercase">Sender Identification</th>
-                                <th className="px-8 py-5 text-[10px] font-black text-[var(--zed-text-dark)] tracking-[0.2em] uppercase">Communication Body</th>
-                                <th className="px-8 py-5 text-[10px] font-black text-[var(--zed-text-dark)] tracking-[0.2em] uppercase">Stage</th>
-                                <th className="px-8 py-5 text-[10px] font-black text-[var(--zed-text-dark)] tracking-[0.2em] uppercase whitespace-nowrap">Timestamp</th>
-                                <th className="px-8 py-5 text-[10px] font-black text-[var(--zed-text-dark)] tracking-[0.2em] uppercase text-center">Protocol</th>
+                                <th className="px-8 py-5 text-[10px] font-black text-[var(--zed-text-dark)] tracking-[0.2em]">Sender Identification</th>
+                                <th className="px-8 py-5 text-[10px] font-black text-[var(--zed-text-dark)] tracking-[0.2em]">Communication Body</th>
+                                <th className="px-8 py-5 text-[10px] font-black text-[var(--zed-text-dark)] tracking-[0.2em]">Stage</th>
+                                <th className="px-8 py-5 text-[10px] font-black text-[var(--zed-text-dark)] tracking-[0.2em] whitespace-nowrap">Timestamp</th>
+                                <th className="px-8 py-5 text-[10px] font-black text-[var(--zed-text-dark)] tracking-[0.2em] text-center">Protocol</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-[var(--zed-border-light)]/30">
@@ -178,7 +178,7 @@ const PublicInquiries: React.FC = () => {
                                 <tr key={inq.id} className="hover:bg-[var(--zed-bg-surface)]/50 transition-colors">
                                     <td className="px-8 py-6">
                                         <div className="min-w-0">
-                                            <p className="text-sm font-black text-[var(--zed-text-dark)] uppercase tracking-tight truncate">{inq.firstName} {inq.lastName}</p>
+                                            <p className="text-sm font-black text-[var(--zed-text-dark)] tracking-tight truncate">{inq.firstName} {inq.lastName}</p>
                                             <p className="text-[10px] font-bold text-[var(--zed-text-muted)] tracking-wide truncate mt-1 lowercase">{inq.email}</p>
                                         </div>
                                     </td>
@@ -195,7 +195,7 @@ const PublicInquiries: React.FC = () => {
                                         </div>
                                     </td>
                                     <td className="px-8 py-6">
-                                        <span className={`inline-flex items-center px-3 py-1 rounded-[var(--radius-sm)] text-[9px] font-black tracking-widest uppercase border ${
+                                        <span className={`inline-flex items-center px-3 py-1 rounded-[var(--radius-sm)] text-[9px] font-black tracking-widest border ${
                                             inq.status === 'Replied' ? 'bg-[var(--zed-success)]/10 text-[var(--zed-success)] border-[var(--zed-success)]/20' : 'bg-[var(--zed-bg-surface)] text-[var(--zed-text-muted)] border-[var(--zed-border-light)]'
                                         }`}>
                                             {inq.status}
@@ -204,7 +204,7 @@ const PublicInquiries: React.FC = () => {
                                     <td className="px-8 py-6">
                                         <div className="flex items-center gap-2 text-[var(--zed-text-muted)]">
                                             <Clock size={12} className="opacity-40" />
-                                            <span className="text-[10px] font-bold tracking-widest uppercase">
+                                            <span className="text-[10px] font-bold tracking-widest">
                                                 {new Date(inq.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}
                                             </span>
                                         </div>
@@ -214,7 +214,7 @@ const PublicInquiries: React.FC = () => {
                                             {inq.status === 'Pending' && (
                                                 <button 
                                                     onClick={() => handleUpdateStatus(inq.id, 'Read')}
-                                                    className="px-4 py-2 text-[10px] font-black uppercase tracking-widest text-[var(--zed-text-dark)] bg-white border border-[var(--zed-border-light)] rounded-[var(--radius-sm)] hover:bg-[var(--zed-bg-surface)] transition-all shadow-sm active:scale-95"
+                                                    className="px-4 py-2 text-[10px] font-black tracking-widest text-[var(--zed-text-dark)] bg-white border border-[var(--zed-border-light)] rounded-[var(--radius-sm)] hover:bg-[var(--zed-bg-surface)] transition-all shadow-sm active:scale-95"
                                                 >
                                                     Mark Read
                                                 </button>
@@ -222,7 +222,7 @@ const PublicInquiries: React.FC = () => {
                                             {inq.status !== 'Replied' && (
                                                 <button 
                                                     onClick={() => handleReply(inq)}
-                                                    className="px-4 py-2 text-[10px] font-black uppercase tracking-widest text-white bg-[var(--zed-primary)] border border-[var(--zed-primary)] rounded-[var(--radius-sm)] hover:brightness-110 transition-all flex items-center gap-2 shadow-md active:scale-95"
+                                                    className="px-4 py-2 text-[10px] font-black tracking-widest text-white bg-[var(--zed-primary)] border border-[var(--zed-primary)] rounded-[var(--radius-sm)] hover:brightness-110 transition-all flex items-center gap-2 shadow-md active:scale-95"
                                                 >
                                                     <Send size={12} />
                                                     Reply
@@ -261,7 +261,7 @@ const PublicInquiries: React.FC = () => {
                         <div className="absolute inset-0 bg-[linear-gradient(to_right,var(--zed-primary)_1px,transparent_1px),linear-gradient(to_bottom,var(--zed-primary)_1px,transparent_1px)] bg-[size:24px_24px] opacity-[0.01] pointer-events-none"></div>
                         
                         <div className="px-8 py-5 border-b border-[var(--zed-border-light)] flex justify-between items-center bg-[var(--zed-bg-surface)] relative z-10">
-                            <h3 className="font-black text-[var(--zed-text-dark)] uppercase tracking-widest text-sm">Response Protocol</h3>
+                            <h3 className="font-black text-[var(--zed-text-dark)] tracking-widest text-sm">Response Protocol</h3>
                             <button onClick={() => setReplyModal(prev => ({ ...prev, isOpen: false }))} className="text-[var(--zed-text-muted)] hover:text-[var(--zed-text-dark)] transition-all p-2 rounded-full active:scale-90">
                                 <X size={20} />
                             </button>
@@ -269,14 +269,14 @@ const PublicInquiries: React.FC = () => {
                         <div className="p-8 space-y-6 relative z-10">
                             <div className="bg-[var(--zed-bg-surface)] p-6 rounded-[var(--radius-lg)] border border-[var(--zed-border-light)] shadow-inner">
                                 <div className="flex justify-between items-start mb-3">
-                                    <p className="text-[9px] font-black text-[var(--zed-text-muted)] tracking-[0.2em] uppercase">Original Communication</p>
-                                    <p className="text-[9px] font-black text-[var(--zed-primary)] tracking-widest uppercase">{replyModal.name}</p>
+                                    <p className="text-[9px] font-black text-[var(--zed-text-muted)] tracking-[0.2em]">Original Communication</p>
+                                    <p className="text-[9px] font-black text-[var(--zed-primary)] tracking-widest">{replyModal.name}</p>
                                 </div>
                                 <p className="text-xs font-medium text-[var(--zed-text-dark)] italic leading-relaxed">"{replyModal.message}"</p>
                             </div>
                             
                             <div className="space-y-3">
-                                <label className="text-[10px] font-black text-[var(--zed-text-dark)] tracking-[0.2em] uppercase ml-1">Official Response</label>
+                                <label className="text-[10px] font-black text-[var(--zed-text-dark)] tracking-[0.2em] ml-1">Official Response</label>
                                 <textarea
                                     autoFocus
                                     placeholder="Compose your reply here..."
@@ -289,14 +289,14 @@ const PublicInquiries: React.FC = () => {
                         <div className="px-8 py-5 bg-[var(--zed-bg-surface)] border-t border-[var(--zed-border-light)] flex justify-end gap-4 relative z-10">
                             <button 
                                 onClick={() => setReplyModal(prev => ({ ...prev, isOpen: false }))}
-                                className="px-6 py-2.5 text-[10px] font-black text-[var(--zed-text-muted)] uppercase tracking-widest hover:text-[var(--zed-text-dark)] transition-colors"
+                                className="px-6 py-2.5 text-[10px] font-black text-[var(--zed-text-muted)] tracking-widest hover:text-[var(--zed-text-dark)] transition-colors"
                             >
                                 Abandon
                             </button>
                             <button 
                                 disabled={replying || !replyModal.replyText.trim()}
                                 onClick={confirmReply}
-                                className="px-8 py-2.5 bg-[var(--zed-primary)] text-white text-[10px] font-black uppercase tracking-widest rounded-[var(--radius-sm)] hover:brightness-110 disabled:opacity-30 disabled:cursor-not-allowed transition-all shadow-md flex items-center gap-3 active:scale-95"
+                                className="px-8 py-2.5 bg-[var(--zed-primary)] text-white text-[10px] font-black tracking-widest rounded-[var(--radius-sm)] hover:brightness-110 disabled:opacity-30 disabled:cursor-not-allowed transition-all shadow-md flex items-center gap-3 active:scale-95"
                             >
                                 {replying ? <Loader2 size={14} className="animate-spin" /> : <Send size={14} />}
                                 {replying ? 'Transmitting...' : 'Dispatch Reply'}
